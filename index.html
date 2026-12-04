@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B2545" />
+  <meta name="description" content="ប្រព័ន្ធឯកសារ និងសេវាកម្មឌីជីថល អង្គភាពសម្របសម្រួលសហគ្រាសធុនតូច និងមធ្យម (អ.ស.ត.ម.) — គម្រោងសាប៊ូ" />
+  <link rel="icon" type="image/png" href="./registration/icon-192.png" />
+  <title>អង្គភាពសម្របសម្រួលសហគ្រាសធុនតូច និងមធ្យម (អ.ស.ត.ម.) — គម្រោងសាប៊ូ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Moul&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0B2545;
+      --navy-mid: #123660;
+      --teal: #0F766E;
+      --teal-soft: #E6F6F5;
+      --gold: #C89B3C;
+      --bg: #F3F6FA;
+      --surface: #FFFFFF;
+      --text: #1E293B;
+      --muted: #5C6F84;
+      --border: #DCE4EE;
+      --shadow-sm: 0 2px 10px rgba(11, 37, 69, 0.06);
+      --shadow-lg: 0 14px 32px rgba(11, 37, 69, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Kantumruy Pro', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .top-accent {
+      height: 4px;
+      background: linear-gradient(90deg, var(--gold) 0%, #E0B85A 45%, var(--teal) 100%);
+    }
+
+    header {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #091E3A 0%, var(--navy-mid) 58%, #0E5566 100%);
+      color: #FFFFFF;
+      padding: 36px 20px 56px;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 86% 18%, rgba(200, 155, 60, 0.18), transparent 40%),
+        radial-gradient(circle at 12% 88%, rgba(15, 118, 110, 0.25), transparent 45%);
+      pointer-events: none;
+    }
+
+    .container {
+      width: min(100% - 32px, 1080px);
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-icon svg {
+      width: 26px;
+      height: 26px;
+      color: #FCD34D;
+    }
+
+    .brand-org {
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+
+    .brand-en {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #F8FAFC;
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34D399;
+    }
+
+    .hero {
+      margin-top: 26px;
+      max-width: 760px;
+    }
+
+    .hero h1 {
+      font-family: 'Moul', serif;
+      font-weight: 400;
+      font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+      line-height: 1.75;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 0.96rem;
+    }
+
+    main {
+      flex: 1;
+      padding: 36px 0 56px;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .section-label h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .section-label span {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .card:hover,
+    .card:focus-visible {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: #93C5FD;
+      outline: none;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .card-icon svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .icon-blue { background: #E0F2FE; color: #0369A1; }
+    .icon-teal { background: var(--teal-soft); color: var(--teal); }
+    .icon-indigo { background: #E0E7FF; color: #3730A3; }
+    .icon-amber { background: #FEF3C7; color: #B45309; }
+
+    .tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      color: #475569;
+      white-space: nowrap;
+    }
+
+    .card h3 {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.45;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .card-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--teal);
+      margin-top: 4px;
+    }
+
+    .card:hover .card-cta {
+      gap: 10px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 20px 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-accent" aria-hidden="true"></div>
+
+  <header>
+    <div class="container">
+      <div class="brand-row">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+            </svg>
+          </div>
+          <div>
+            <div class="brand-org">អង្គភាពសម្របសម្រួលសហគ្រាសធុនតូច និងមធ្យម (អ.ស.ត.ម.)</div>
+            <div class="brand-en">SME Coordination Unit (SME-CU)</div>
+          </div>
+        </div>
+        <div class="pill">
+          <span class="pill-dot" aria-hidden="true"></span>
+          <span>គម្រោងសាប៊ូ • ប្រព័ន្ធឯកសារឌីជីថល</span>
+        </div>
+      </div>
+
+      <div class="hero">
+        <h1>ប្រព័ន្ធព័ត៌មាន និងសេវាកម្មសម្របសម្រួលអាជីវកម្ម</h1>
+        <p>ជ្រើសរើសកម្មវិធី ឬទម្រង់ខាងក្រោម ដើម្បីពិនិត្យព័ត៌មានចុះបញ្ជី ផ្ទៀងផ្ទាត់សំណុំឯកសារតម្រូវ មើលរំហូរការងារ ឬដាក់ពាក្យបណ្ដឹងអតិថិជន។</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="section-label">
+        <h2>កម្មវិធី និងទម្រង់សេវាកម្ម (៤ ផ្នែក)</h2>
+        <span>ចុចលើកាតនីមួយៗដើម្បីបើកប្រើប្រាស់</span>
+      </div>
+
+      <div class="grid">
+        <a class="card" href="./registration/">
+          <div class="card-top">
+            <div class="card-icon icon-blue" aria-hidden="true">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+            </div>
+            <span class="tag">PWA • ទម្រង់ ៣+១+N</span>
+          </div>
+          <h3>ព័ត៌មានពាក់ព័ន្ធនឹងការចុះបញ្ជី</h3>
+          <p>ប្រព័ន្ធជំនួយកំណត់ខ្នាតអាជីវកម្ម ផ្ទៀងផ្ទាត់តម្រូវការអាជ្ញាបណ្ណ រយៈពេល កម្រៃសេវា និងសំណុំឯកសារតម្រូវសម្រាប់គម្រោងសាប៊ូ។</p>
+          <span class="card-cta">បើកកម្មវិធី →</span>
+        </a>
+
+        <a class="card" href="./checklist.html">
+          <div class="card-top">
+            <div class="card-icon icon-teal" aria-hidden="true">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+              </svg>
+            </div>
+            <span class="tag">A4 Print Ready</span>
+          </div>
+          <h3>ទម្រង់ Checklist ឯកសារតម្រូវ</h3>
+          <p>តារាងផ្ទៀងផ្ទាត់សំណុំឯកសារ ១២ ផ្នែក សម្រាប់ការចុះបញ្ជី និងស្នើសុំអាជ្ញាបណ្ណផលិតកម្មសាប៊ូ អាចធីកតាមដាន និងបោះពុម្ពជាទម្រង់ A4។</p>
+          <span class="card-cta">បើកទម្រង់ Checklist →</span>
+        </a>
+
+        <a class="card" href="./workflow.html">
+          <div class="card-top">
+            <div class="card-icon icon-indigo" aria-hidden="true">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z" />
+              </svg>
+            </div>
+            <span class="tag">Interactive Flow</span>
+          </div>
+          <h3>រំហូរនៃការស្នើសុំគម្រោងសាប៊ូ</h3>
+          <p>ដ្យាក្រាមអន្តរកម្មបង្ហាញរំហូរការងារ ១២ ជំហាន ចាប់ពីការស្នើសុំ ការផ្តល់ព័ត៌មាន ការបំពេញពាក្យ ការទូទាត់ប្រាក់ រហូតដល់ការទទួលលទ្ធផល។</p>
+          <span class="card-cta">មើលរំហូរការងារ →</span>
+        </a>
+
+        <a class="card" href="./complaint-form.html">
+          <div class="card-top">
+            <div class="card-icon icon-amber" aria-hidden="true">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" />
+              </svg>
+            </div>
+            <span class="tag">សេវាបម្រើអតិថិជន</span>
+          </div>
+          <h3>ទម្រង់ពាក្យបណ្ដឹងអតិថិជន</h3>
+          <p>ទម្រង់សម្រាប់អតិថិជនដាក់ពាក្យបណ្ដឹង ឬផ្តល់មតិយោបល់ពាក់ព័ន្ធនឹងសេវាកម្ម និងការគាំទ្រការចុះបញ្ជីរបស់អង្គភាព។</p>
+          <span class="card-cta">បើកទម្រង់បណ្ដឹង →</span>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© អង្គភាពសម្របសម្រួលសហគ្រាសធុនតូច និងមធ្យម (អ.ស.ត.ម.)</span>
+      <span>គម្រោងសាប៊ូ — SME-CU Digital Docs</span>
+    </div>
+  </footer>
+</body>
+</html>

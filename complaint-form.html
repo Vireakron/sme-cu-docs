@@ -1,0 +1,2338 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ទម្រង់គំរូសម្រាប់ដាក់ពាក្យបណ្ដឹងរបស់អតិថិជន - អង្គភាពសម្របសម្រួលសហគ្រាសធុនតូចនិងមធ្យម">
+<title>ទម្រង់ពាក្យបណ្ដឹងអតិថិជន | អង្គភាពសម្របសម្រួលសហគ្រាសធុនតូចនិងមធ្យម</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== CUSTOMIZE: THEME ===== */
+:root {
+  --primary: #102F54;
+  --primary-dark: #0A203B;
+  --primary-soft: #EBF2FA;
+  --accent: #0D8486;
+  --accent-soft: #E6F6F6;
+  --gold: #C89B3C;
+  --bg: #F3F6FA;
+  --surface: #FFFFFF;
+  --surface-alt: #F8FAFC;
+  --text: #1E2D3D;
+  --muted: #5C6F84;
+  --border: #D9E2EC;
+  --border-strong: #BCC9D8;
+  --error: #B42318;
+  --error-bg: #FEF3F2;
+  --success: #147A4C;
+  --success-bg: #ECFDF3;
+  --warn: #8A5A10;
+  --warn-bg: #FFF8E7;
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 2px 8px rgba(16, 47, 84, 0.05);
+  --shadow: 0 10px 30px rgba(16, 47, 84, 0.08);
+  --font: "Kantumruy Pro", "Noto Sans Khmer", "Khmer OS Battambang", "Leelawadee UI", system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.container {
+  width: min(100% - 32px, 1100px);
+  margin: 0 auto;
+}
+
+/* ===== HEADER ===== */
+.top-accent {
+  height: 4px;
+  background: linear-gradient(90deg, var(--gold) 0%, #E0B85A 45%, var(--accent) 100%);
+}
+
+header {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0C2340 0%, #123660 55%, #0E5566 100%);
+  color: #FFFFFF;
+  padding: 28px 0 64px;
+}
+
+header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 85% 20%, rgba(200, 155, 60, 0.16), transparent 42%),
+              radial-gradient(circle at 12% 90%, rgba(13, 132, 134, 0.22), transparent 45%);
+  pointer-events: none;
+}
+
+header .container {
+  position: relative;
+  z-index: 1;
+}
+
+.header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  flex: none;
+}
+
+.brand-name {
+  font-size: clamp(16px, 2.3vw, 20px);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.brand-sub {
+  font-size: 13px;
+  color: #CFE0F2;
+  line-height: 1.5;
+}
+
+.header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 13px;
+  color: #EAF3FC;
+}
+
+.header-badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4ADE80;
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.25);
+}
+
+.hero-copy {
+  padding-top: 24px;
+  max-width: 720px;
+}
+
+.hero-copy h1 {
+  margin: 0 0 10px;
+  font-size: clamp(24px, 3.8vw, 34px);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.hero-copy p {
+  margin: 0;
+  color: #D7E5F4;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* ===== MAIN TWO-COLUMN LAYOUT ===== */
+main {
+  margin-top: -36px;
+  padding-bottom: 64px;
+  position: relative;
+  z-index: 2;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.sidebar {
+  position: sticky;
+  top: 20px;
+  display: grid;
+  gap: 18px;
+}
+
+.side-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.side-title {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.step-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.step-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--text);
+  border: 1px solid transparent;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.step-link:hover {
+  background: var(--surface-alt);
+  border-color: var(--border);
+}
+
+.step-link.is-active {
+  background: var(--primary-soft);
+  border-color: #C7DBF0;
+}
+
+.step-link.is-complete .step-badge {
+  background: var(--success);
+  color: #FFFFFF;
+}
+
+.step-badge {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+  flex: none;
+}
+
+.step-link.is-active .step-badge {
+  background: var(--primary);
+  color: #FFFFFF;
+}
+
+.step-text strong {
+  display: block;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--primary);
+}
+
+.step-text small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.info-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.info-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.info-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  flex: none;
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.support-meta {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.support-meta span {
+  color: var(--muted);
+}
+
+/* ===== MAIN CARD & FORM ===== */
+.main-col {
+  min-width: 0;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.form-header {
+  padding: 24px 30px 20px;
+  background: linear-gradient(180deg, #F9FBFD 0%, #FFFFFF 100%);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.form-header h2 {
+  margin: 0 0 4px;
+  color: var(--primary);
+  font-size: 21px;
+  line-height: 1.45;
+}
+
+.form-header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.required-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--error-bg);
+  border: 1px solid #FECDCA;
+  font-size: 12.5px;
+  color: var(--error);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.req {
+  color: var(--error);
+  font-weight: 700;
+}
+
+.form-body {
+  padding: 28px 30px 32px;
+}
+
+.section {
+  border: 0;
+  padding: 0 0 30px;
+  margin: 0 0 30px;
+  border-bottom: 1px solid var(--border);
+  min-width: 0;
+  scroll-margin-top: 24px;
+}
+
+.section:last-of-type {
+  border-bottom: 0;
+  padding-bottom: 6px;
+  margin-bottom: 10px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.num {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 15px;
+  flex: none;
+}
+
+.section-header h3 {
+  margin: 0;
+  font-size: 18px;
+  color: var(--primary);
+  line-height: 1.4;
+}
+
+.section-header p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 18px;
+}
+
+.field {
+  min-width: 0;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.field label,
+.radio-group legend {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 7px;
+  line-height: 1.55;
+}
+
+.optional-tag {
+  font-weight: 400;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.field input:not([type=radio]):not([type=checkbox]):not([type=file]),
+.field select,
+.field textarea {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: #FFFFFF;
+  color: var(--text);
+  line-height: 1.65;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #8A9BB0;
+}
+
+.field textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.field input:hover:not(:focus),
+.field select:hover:not(:focus),
+.field textarea:hover:not(:focus) {
+  border-color: #93A8C0;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(13, 132, 134, 0.15);
+  outline: none;
+}
+
+.field [aria-invalid="true"] {
+  border-color: var(--error) !important;
+  background: #FFFAFA !important;
+  box-shadow: 0 0 0 3px rgba(180, 35, 24, 0.1);
+}
+
+.hint {
+  display: block;
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 6px;
+  line-height: 1.6;
+}
+
+.field-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.field-meta .hint {
+  margin-top: 0;
+}
+
+.counter {
+  flex: none;
+  color: var(--muted);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+.error {
+  display: block;
+  color: var(--error);
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 6px;
+  line-height: 1.55;
+}
+
+.error::before {
+  content: "⚠ ";
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ===== OPTION CARDS (RADIO GROUPS) ===== */
+.radio-group {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.option-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.option-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: #FFFFFF;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.option-card:hover {
+  border-color: var(--accent);
+  background: var(--surface-alt);
+}
+
+.option-card:has(input:checked) {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 600;
+  box-shadow: 0 0 0 1px var(--primary);
+}
+
+.option-card input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--primary);
+  margin: 0;
+  flex: none;
+}
+
+.priority-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+  margin-left: auto;
+}
+
+.dot-low { background: #16A34A; }
+.dot-medium { background: #D97706; }
+.dot-high { background: #DC2626; }
+
+/* ===== FILE UPLOAD DROPZONE ===== */
+.upload {
+  padding: 20px;
+  border: 1.5px dashed #A5B8CD;
+  border-radius: var(--radius);
+  background: var(--surface-alt);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.upload.is-dragover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.upload-trigger {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+.upload-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+}
+
+.upload-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.upload-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.upload-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: #FFFFFF;
+  color: var(--primary);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.upload-btn:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+}
+
+.upload:focus-within .upload-btn {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.file-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.file-list:empty {
+  display: none;
+}
+
+.file-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: #FFFFFF;
+}
+
+.file-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.file-ext {
+  display: inline-grid;
+  place-items: center;
+  min-width: 42px;
+  height: 32px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  flex: none;
+}
+
+.file-info {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.file-info strong {
+  display: block;
+}
+
+.file-info small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.remove {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid #F3C6C3;
+  border-radius: 6px;
+  background: #FFF7F6;
+  color: var(--error);
+  font-size: 13px;
+  font-weight: 600;
+  flex: none;
+}
+
+.remove:hover {
+  background: #FDECEB;
+}
+
+/* ===== CONSENT & ACTIONS ===== */
+.consent-box {
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-alt);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.consent-box:has(input:checked) {
+  border-color: #9DD6B7;
+  background: #F4FBF7;
+}
+
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 1.75;
+  cursor: pointer;
+}
+
+.consent input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--primary);
+  flex: none;
+  margin-top: 3px;
+}
+
+.actions,
+.success-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 11px 24px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 14.5px;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.1s ease;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.primary {
+  background: var(--primary);
+  color: #FFFFFF;
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--primary-dark);
+}
+
+.secondary {
+  background: #FFFFFF;
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.secondary:hover {
+  background: var(--surface-alt);
+  border-color: #9AAEC4;
+}
+
+.accent {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+.accent:hover {
+  background: #0A6D6F;
+}
+
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 15px 16px;
+  border: 1px solid #D4E4F2;
+  border-radius: var(--radius);
+  background: #F1F7FC;
+  color: #34526D;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.notice-icon {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #DCEBFA;
+  color: var(--primary);
+  font-weight: 700;
+  flex: none;
+  margin-top: 2px;
+}
+
+.notice strong {
+  color: var(--primary);
+}
+
+/* ===== ERROR SUMMARY ===== */
+.summary-error {
+  padding: 18px 20px;
+  margin-bottom: 20px;
+  border: 1px solid #F3B3AE;
+  border-left: 5px solid var(--error);
+  border-radius: var(--radius);
+  background: var(--error-bg);
+}
+
+.summary-error h2 {
+  margin: 0 0 6px;
+  color: var(--error);
+  font-size: 17px;
+}
+
+.summary-error p {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: #7A271A;
+}
+
+.summary-error ul {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 4px;
+}
+
+.summary-error a {
+  color: #912018;
+  font-weight: 600;
+  font-size: 13.5px;
+}
+
+/* ===== SUCCESS PANEL ===== */
+.success-card {
+  border-top: 5px solid var(--success);
+}
+
+.success-banner {
+  padding: 28px 30px 24px;
+  background: linear-gradient(180deg, #F0FBF5 0%, #FFFFFF 100%);
+  border-bottom: 1px solid var(--border);
+}
+
+.success-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--success-bg);
+  border: 1px solid #B6E4CB;
+  color: var(--success);
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.success-card h2 {
+  color: var(--primary);
+  font-size: 24px;
+  margin: 0 0 6px;
+  line-height: 1.4;
+}
+
+.success-message {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14.5px;
+}
+
+.success-body {
+  padding: 26px 30px 32px;
+}
+
+.ticket {
+  padding: 18px 20px;
+  border: 1px solid #B4DEC7;
+  border-radius: var(--radius);
+  background: var(--success-bg);
+}
+
+.ticket-label {
+  display: block;
+  font-size: 12.5px;
+  color: #2B6247;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.ticket-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ticket-ref {
+  font-size: clamp(20px, 3.6vw, 26px);
+  font-weight: 700;
+  color: #105533;
+  letter-spacing: 0.03em;
+  overflow-wrap: anywhere;
+}
+
+.copy {
+  min-height: 40px;
+  padding: 8px 16px;
+  background: #FFFFFF;
+  border: 1px solid #9ECAB1;
+  border-radius: var(--radius-sm);
+  color: #105533;
+  font-weight: 600;
+  font-size: 13.5px;
+}
+
+.copy:hover {
+  background: #F4FBF7;
+}
+
+.success-summary h3 {
+  margin: 26px 0 14px;
+  font-size: 17px;
+  color: var(--primary);
+}
+
+.summary-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 20px;
+  margin: 0;
+  padding: 18px 20px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.summary-item {
+  min-width: 0;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+}
+
+.summary-item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.summary-item dt {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.summary-item dd {
+  margin: 3px 0 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.summary-item.wide {
+  grid-column: 1 / -1;
+}
+
+.prototype-note {
+  margin-top: 22px;
+  padding: 14px 16px;
+  border: 1px solid #F2DBAD;
+  border-radius: var(--radius-sm);
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+.honeypot {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  padding: 28px 0;
+  background: #FFFFFF;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+footer p {
+  margin: 4px 0;
+}
+
+footer strong {
+  color: var(--primary);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 920px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+  }
+
+  .step-nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .step-link {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .support-card {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  header {
+    padding: 22px 0 54px;
+  }
+
+  .step-nav {
+    grid-template-columns: 1fr;
+  }
+
+  .step-link {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .form-header,
+  .form-body,
+  .success-banner,
+  .success-body {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .grid,
+  .option-grid,
+  .summary-list {
+    grid-template-columns: 1fr;
+  }
+
+  .full,
+  .summary-item.wide {
+    grid-column: auto;
+  }
+
+  .actions,
+  .success-actions {
+    flex-direction: column;
+  }
+
+  .actions .btn,
+  .success-actions .btn {
+    width: 100%;
+  }
+
+  .field-meta {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media print {
+  body {
+    background: #FFFFFF;
+    color: #000000;
+  }
+
+  .top-accent,
+  header,
+  footer,
+  .sidebar,
+  #complaintForm,
+  #errorSummary,
+  .success-actions,
+  .copy,
+  .notice {
+    display: none !important;
+  }
+
+  main {
+    margin: 0;
+    padding: 0;
+  }
+
+  .container {
+    width: 100%;
+    max-width: none;
+  }
+
+  .layout {
+    display: block;
+  }
+
+  .success-card {
+    border: 0;
+    box-shadow: none;
+  }
+
+  .success-banner,
+  .success-body {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .prototype-note,
+  .ticket,
+  .summary-list {
+    background: #FFFFFF;
+    color: #000000;
+    border: 1px solid #CCCCCC;
+  }
+}
+</style>
+</head>
+<body>
+<div class="top-accent" aria-hidden="true"></div>
+
+<!-- CUSTOMIZE: ឈ្មោះអង្គភាព ស្លាកសញ្ញា និងខ្លឹមសារណែនាំ -->
+<header>
+  <div class="container">
+    <div class="header-bar">
+      <div class="brand">
+        <div class="mark" aria-hidden="true">SME</div>
+        <div>
+          <div class="brand-name">អង្គភាពសម្របសម្រួលសហគ្រាសធុនតូចនិងមធ្យម</div>
+          <div class="brand-sub">សេវាបម្រើអតិថិជន និងការគាំទ្រការចុះបញ្ជី</div>
+        </div>
+      </div>
+      <div class="header-badge">
+        <span class="header-badge-dot" aria-hidden="true"></span>
+        <span>ប្រព័ន្ធទទួលពាក្យបណ្ដឹងអនឡាញ</span>
+      </div>
+    </div>
+    <div class="hero-copy">
+      <h1>ទម្រង់ដាក់ពាក្យបណ្ដឹងអតិថិជន</h1>
+      <p>យើងខ្ញុំផ្តល់តម្លៃដល់មតិយោបល់របស់លោកអ្នក។ សូមបំពេញទម្រង់ខាងក្រោម ដើម្បីជម្រាបជូនយើងខ្ញុំអំពីបញ្ហាដែលលោកអ្នកបានជួបប្រទះក្នុងការប្រើប្រាស់សេវាកម្មរបស់យើងខ្ញុំ។</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <div class="layout">
+      <!-- SIDEBAR: ជំហាន និងព័ត៌មានជំនួយ -->
+      <aside class="sidebar" aria-label="ផ្នែកនៃទម្រង់ និងព័ត៌មានជំនួយ">
+        <nav class="side-card" aria-label="ជំហានបំពេញទម្រង់">
+          <h2 class="side-title">ជំហានបំពេញទម្រង់</h2>
+          <ol class="step-nav">
+            <li>
+              <a href="#section-details" class="step-link is-active" id="stepLink1">
+                <span class="step-badge" aria-hidden="true">០១</span>
+                <span class="step-text">
+                  <strong>ព័ត៌មានរបស់លោកអ្នក</strong>
+                  <small>ព័ត៌មានទំនាក់ទំនង និងក្រុមហ៊ុន</small>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="#section-complaint" class="step-link" id="stepLink2">
+                <span class="step-badge" aria-hidden="true">០២</span>
+                <span class="step-text">
+                  <strong>ព័ត៌មានលម្អិតនៃបណ្ដឹង</strong>
+                  <small>ប្រភេទ ហេតុការណ៍ និងឯកសារ</small>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="#section-consent" class="step-link" id="stepLink3">
+                <span class="step-badge" aria-hidden="true">០៣</span>
+                <span class="step-text">
+                  <strong>ការពិនិត្យ និងការយល់ព្រម</strong>
+                  <small>បញ្ជាក់ភាពត្រឹមត្រូវ និងដាក់ស្នើ</small>
+                </span>
+              </a>
+            </li>
+          </ol>
+        </nav>
+
+        <div class="side-card support-card">
+          <h2 class="side-title">ការគាំទ្រ និងការរក្សាការសម្ងាត់</h2>
+          <ul class="info-list">
+            <li>
+              <span class="info-icon" aria-hidden="true">✓</span>
+              <span>រាល់ព័ត៌មានផ្ទាល់ខ្លួន និងព័ត៌មានក្រុមហ៊ុនត្រូវបានរក្សាទុកជាការសម្ងាត់។</span>
+            </li>
+            <li>
+              <span class="info-icon" aria-hidden="true">✓</span>
+              <span>សូមភ្ជាប់ឯកសារ ឬរូបភាពពាក់ព័ន្ធ ដើម្បីជួយពន្លឿនការពិនិត្យដោះស្រាយ។</span>
+            </li>
+            <li>
+              <span class="info-icon" aria-hidden="true">✓</span>
+              <span>លោកអ្នកនឹងទទួលបានលេខយោងភ្លាមៗ បន្ទាប់ពីដាក់ស្នើពាក្យបណ្ដឹង។</span>
+            </li>
+          </ul>
+          <div class="support-meta">
+            <div><span>ម៉ោងធ្វើការ៖</span> ចន្ទ – សុក្រ (០៨:០០ – ១៧:០០)</div>
+            <div><span>ទូរស័ព្ទ៖</span> +855 XX XXX XXX</div>
+            <div><span>អ៊ីមែល៖</span> info@example.com</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN FORM & SUCCESS COLUMN -->
+      <div class="main-col">
+        <div id="errorSummary" class="summary-error hidden" tabindex="-1" role="alert" aria-labelledby="errorTitle">
+          <h2 id="errorTitle">មានបញ្ហាមួយចំនួនត្រូវកែតម្រូវ</h2>
+          <p>សូមកែតម្រូវកំហុសខាងក្រោមមុននឹងដាក់ស្នើពាក្យបណ្ដឹង៖</p>
+          <ul id="errorList"></ul>
+        </div>
+
+        <form id="complaintForm" class="card" novalidate>
+          <div class="form-header">
+            <div>
+              <h2>ដាក់ស្នើពាក្យបណ្ដឹង</h2>
+              <p>សូមផ្តល់ព័ត៌មានឱ្យបានត្រឹមត្រូវ និងច្បាស់លាស់ ដើម្បីឱ្យយើងខ្ញុំអាចដោះស្រាយកង្វល់របស់លោកអ្នកបានទាន់ពេលវេលា។</p>
+            </div>
+            <div class="required-pill"><span class="req">*</span> ប្រអប់ដែលចាំបាច់ត្រូវបំពេញ</div>
+          </div>
+
+          <div class="form-body">
+            <!-- SECTION 01 -->
+            <fieldset class="section" id="section-details">
+              <div class="section-header">
+                <span class="num" aria-hidden="true">០១</span>
+                <div>
+                  <h3>ព័ត៌មានរបស់លោកអ្នក</h3>
+                  <p>បញ្ចូលព័ត៌មានផ្ទាល់ខ្លួន និងក្រុមហ៊ុនដើម្បីងាយស្រួលទំនាក់ទំនងត្រឡប់</p>
+                </div>
+              </div>
+
+              <div class="grid">
+                <div class="field full">
+                  <label for="fullName">គោត្តនាម និងនាម <span class="req">*</span></label>
+                  <input id="fullName" name="fullName" required minlength="2" maxlength="100" autocomplete="name" placeholder="បញ្ចូលគោត្តនាម និងនាមរបស់លោកអ្នក">
+                  <span id="fullNameError" class="error hidden"></span>
+                </div>
+
+                <div class="field">
+                  <label for="companyName">ឈ្មោះក្រុមហ៊ុន ឬសហគ្រាស <span class="req">*</span></label>
+                  <input id="companyName" name="companyName" required maxlength="150" autocomplete="organization" placeholder="បញ្ចូលឈ្មោះក្រុមហ៊ុន ឬសហគ្រាស">
+                  <span id="companyNameError" class="error hidden"></span>
+                </div>
+
+                <div class="field">
+                  <label for="registrationNumber">លេខចុះបញ្ជីក្រុមហ៊ុន <span class="optional-tag">(ជាជម្រើស)</span></label>
+                  <input id="registrationNumber" name="registrationNumber" maxlength="50" placeholder="ឧ. 12345-ABC">
+                  <span class="hint">ប្រើតែអក្សរឡាតាំង លេខ និងសញ្ញាដក (-) ប៉ុណ្ណោះ។</span>
+                  <span id="registrationNumberError" class="error hidden"></span>
+                </div>
+
+                <div class="field">
+                  <label for="email">អាសយដ្ឋានអ៊ីមែល <span class="req">*</span></label>
+                  <input type="email" id="email" name="email" required maxlength="254" autocomplete="email" placeholder="name@company.com">
+                  <span id="emailError" class="error hidden"></span>
+                </div>
+
+                <div class="field">
+                  <label for="phone">លេខទូរស័ព្ទ <span class="req">*</span></label>
+                  <input type="tel" id="phone" name="phone" required minlength="7" maxlength="20" autocomplete="tel" placeholder="+855 12 345 678">
+                  <span class="hint">ចំនួន ៧–២០ តួអក្សរ។ អាចប្រើលេខ ដកឃ្លា +, - និងវង់ក្រចក។</span>
+                  <span id="phoneError" class="error hidden"></span>
+                </div>
+
+                <div class="field full">
+                  <fieldset class="radio-group" id="contactMethodGroup">
+                    <legend>មធ្យោបាយទំនាក់ទំនងដែលចង់បាន <span class="req">*</span></legend>
+                    <div class="option-grid">
+                      <label class="option-card">
+                        <input type="radio" name="contactMethod" value="អ៊ីមែល" checked>
+                        <span>អ៊ីមែល</span>
+                      </label>
+                      <label class="option-card">
+                        <input type="radio" name="contactMethod" value="ទូរស័ព្ទ">
+                        <span>ទូរស័ព្ទ</span>
+                      </label>
+                      <label class="option-card">
+                        <input type="radio" name="contactMethod" value="Telegram">
+                        <span>Telegram</span>
+                      </label>
+                    </div>
+                  </fieldset>
+                  <span id="contactMethodError" class="error hidden"></span>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- SECTION 02 -->
+            <fieldset class="section" id="section-complaint">
+              <div class="section-header">
+                <span class="num" aria-hidden="true">០២</span>
+                <div>
+                  <h3>ព័ត៌មានលម្អិតនៃពាក្យបណ្ដឹង</h3>
+                  <p>រៀបរាប់អំពីប្រភេទបញ្ហា កាលបរិច្ឆេទ និងភ្ជាប់ឯកសារពាក់ព័ន្ធប្រសិនបើមាន</p>
+                </div>
+              </div>
+
+              <div class="grid">
+                <div class="field full">
+                  <label for="complaintCategory">ប្រភេទនៃពាក្យបណ្ដឹង <span class="req">*</span></label>
+                  <select id="complaintCategory" name="complaintCategory" required>
+                    <option value="">ជ្រើសរើសប្រភេទពាក្យបណ្ដឹង</option>
+                    <option value="ការយឺតយ៉ាវក្នុងការដំណើរការ">ការយឺតយ៉ាវក្នុងការដំណើរការ</option>
+                    <option value="បញ្ហាវិក្កយបត្រ ឬកម្រៃសេវា">បញ្ហាវិក្កយបត្រ ឬកម្រៃសេវា</option>
+                    <option value="ឥរិយាបថរបស់បុគ្គលិក">ឥរិយាបថរបស់បុគ្គលិក</option>
+                    <option value="កំហុសឆ្គងលើឯកសារ">កំហុសឆ្គងលើឯកសារ</option>
+                    <option value="សំណើសុំបង្វិលប្រាក់វិញ">សំណើសុំបង្វិលប្រាក់វិញ</option>
+                    <option value="ផ្សេងៗ">ផ្សេងៗ</option>
+                  </select>
+                  <span id="complaintCategoryError" class="error hidden"></span>
+                </div>
+
+                <div id="otherCategoryField" class="field full hidden">
+                  <label for="otherCategory">សូមបញ្ជាក់ប្រភេទបន្ថែម <span class="req">*</span></label>
+                  <input id="otherCategory" name="otherCategory" maxlength="120" placeholder="សូមបញ្ជាក់ប្រភេទនៃពាក្យបណ្ដឹងរបស់លោកអ្នក">
+                  <span id="otherCategoryError" class="error hidden"></span>
+                </div>
+
+                <div class="field">
+                  <label for="referenceNumber">លេខយោងសេវាកម្ម / ពាក្យស្នើសុំ <span class="optional-tag">(ជាជម្រើស)</span></label>
+                  <input id="referenceNumber" name="referenceNumber" maxlength="50" placeholder="បញ្ចូលលេខយោង">
+                  <span class="hint">ឧ. លេខកូដសំណុំរឿងនៅលើបង្កាន់ដៃទទួលពាក្យចុះបញ្ជី</span>
+                  <span id="referenceNumberError" class="error hidden"></span>
+                </div>
+
+                <div class="field">
+                  <label for="incidentDate">កាលបរិច្ឆេទនៃហេតុការណ៍ <span class="req">*</span></label>
+                  <input type="date" id="incidentDate" name="incidentDate" required>
+                  <span class="hint">កាលបរិច្ឆេទនៃហេតុការណ៍មិនអាចស្ថិតនៅថ្ងៃអនាគតបានទេ។</span>
+                  <span id="incidentDateError" class="error hidden"></span>
+                </div>
+
+                <div class="field full">
+                  <fieldset class="radio-group" id="priorityGroup">
+                    <legend>កម្រិតអាទិភាព <span class="req">*</span></legend>
+                    <div class="option-grid">
+                      <label class="option-card">
+                        <input type="radio" name="priority" value="ទាប">
+                        <span>ទាប</span>
+                        <span class="priority-dot dot-low" aria-hidden="true"></span>
+                      </label>
+                      <label class="option-card">
+                        <input type="radio" name="priority" value="មធ្យម" checked>
+                        <span>មធ្យម</span>
+                        <span class="priority-dot dot-medium" aria-hidden="true"></span>
+                      </label>
+                      <label class="option-card">
+                        <input type="radio" name="priority" value="ខ្ពស់">
+                        <span>ខ្ពស់</span>
+                        <span class="priority-dot dot-high" aria-hidden="true"></span>
+                      </label>
+                    </div>
+                  </fieldset>
+                  <span id="priorityError" class="error hidden"></span>
+                </div>
+
+                <div class="field full">
+                  <label for="subject">ប្រធានបទ <span class="req">*</span></label>
+                  <input id="subject" name="subject" required minlength="5" maxlength="120" placeholder="សង្ខេបខ្លីអំពីបញ្ហាដែលបានជួបប្រទះ">
+                  <span id="subjectError" class="error hidden"></span>
+                </div>
+
+                <div class="field full">
+                  <label for="description">ការពិពណ៌នាលម្អិត <span class="req">*</span></label>
+                  <textarea id="description" name="description" required minlength="30" maxlength="2000" placeholder="សូមពន្យល់អំពីហេតុការណ៍ដែលបានកើតឡើង កាលបរិច្ឆេទ សេវាកម្មពាក់ព័ន្ធ និងដំណោះស្រាយដែលលោកអ្នករំពឹងទុក។" aria-describedby="descriptionHint descriptionCounter"></textarea>
+                  <div class="field-meta">
+                    <span id="descriptionHint" class="hint">សូមបញ្ចូលកាលបរិច្ឆេទ ព្រឹត្តិការណ៍ អ្នកពាក់ព័ន្ធ (ប្រសិនបើមាន) និងវិធានការដែលបានអនុវត្តកន្លងមក។</span>
+                    <div id="descriptionCounter" class="counter" aria-live="polite">0 / 2000 តួអក្សរ</div>
+                  </div>
+                  <span id="descriptionError" class="error hidden"></span>
+                </div>
+
+                <div class="field full">
+                  <label for="attachments">ឯកសារភ្ជាប់ <span class="optional-tag">(ជាជម្រើស)</span></label>
+                  <div class="upload" id="uploadDropzone">
+                    <div class="upload-trigger">
+                      <div class="upload-icon" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                          <polyline points="17 8 12 3 7 8"/>
+                          <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                      </div>
+                      <div class="upload-title">ជ្រើសរើសឯកសារ ឬអូសទម្លាក់ឯកសារនៅទីនេះ</div>
+                      <input type="file" id="attachments" name="attachments" class="upload-input" multiple accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" aria-describedby="attachmentHint">
+                      <label for="attachments" class="upload-btn">ជ្រើសរើសឯកសារ</label>
+                      <span id="attachmentHint" class="hint">ទម្រង់ដែលអនុញ្ញាត៖ PDF, JPG, JPEG និង PNG។ អតិបរមា ៣ ឯកសារ និងទំហំមិនលើសពី 5 MB ក្នុងមួយឯកសារ។</span>
+                    </div>
+                    <div id="fileList" class="file-list" aria-live="polite" aria-label="បញ្ជីឯកសារដែលបានជ្រើសរើស"></div>
+                    <span id="attachmentsError" class="error hidden"></span>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- SECTION 03 -->
+            <fieldset class="section" id="section-consent">
+              <div class="section-header">
+                <span class="num" aria-hidden="true">០៣</span>
+                <div>
+                  <h3>ការពិនិត្យ និងការយល់ព្រម</h3>
+                  <p>សូមផ្ទៀងផ្ទាត់ព័ត៌មានឡើងវិញ និងបញ្ជាក់ការយល់ព្រមមុននឹងដាក់ស្នើ</p>
+                </div>
+              </div>
+
+              <div class="consent-box">
+                <label class="consent" for="consent">
+                  <input type="checkbox" id="consent" name="consent" required>
+                  <span>ខ្ញុំបាទ/នាងខ្ញុំសូមបញ្ជាក់ថា ព័ត៌មានដែលបានផ្តល់ជូនខាងលើគឺត្រឹមត្រូវ និងពេញលេញតាមការពិត ហើយខ្ញុំបាទ/នាងខ្ញុំយល់ព្រមឱ្យប្រើប្រាស់ព័ត៌មាននេះសម្រាប់គោលបំណងនៃការពិនិត្យ និងដោះស្រាយពាក្យបណ្ដឹងរបស់ខ្ញុំ។</span>
+                </label>
+                <!-- CUSTOMIZE: ប្ដូរខ្លឹមសារគោលការណ៍ឯកជនភាព និងការយល់ព្រមតាមការអនុម័តរបស់អង្គភាព។ -->
+                <span id="consentError" class="error hidden"></span>
+              </div>
+            </fieldset>
+
+            <div class="honeypot" aria-hidden="true">
+              <label for="website">ទុកប្រអប់នេះឱ្យនៅទំនេរ</label>
+              <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="actions">
+              <button type="submit" id="submitButton" class="btn primary">ដាក់ស្នើពាក្យបណ្ដឹង</button>
+              <button type="reset" class="btn secondary">សម្អាតទម្រង់</button>
+            </div>
+
+            <div class="notice">
+              <span class="notice-icon" aria-hidden="true">i</span>
+              <div><strong>សម្គាល់អំពីទម្រង់គំរូ៖</strong> នេះគ្រាន់តែជាទម្រង់សម្រាប់បង្ហាញគំរូប៉ុណ្ណោះ។ ពាក្យបណ្ដឹងរបស់លោកអ្នកនឹងមិនត្រូវបានបញ្ជូនទៅអង្គភាព ឬស្ថាប័នរដ្ឋាភិបាលណាមួយឡើយ។ ទិន្នន័យត្រូវបានរក្សាទុកតែនៅក្នុងកម្មវិធីរុករក (Browser) របស់លោកអ្នកប៉ុណ្ណោះ នៅពេលមានមុខងារផ្ទុកទិន្នន័យក្នុងម៉ាស៊ីន។</div>
+            </div>
+          </div>
+        </form>
+
+        <!-- SUCCESS PANEL -->
+        <section id="successPanel" class="card success-card hidden" aria-labelledby="successHeading">
+          <div class="success-banner">
+            <div class="success-icon" aria-hidden="true">✓</div>
+            <h2 id="successHeading" tabindex="-1">ពាក្យបណ្ដឹងត្រូវបានដាក់ស្នើដោយជោគជ័យ</h2>
+            <p class="success-message">ពាក្យបណ្ដឹងរបស់លោកអ្នកត្រូវបានកត់ត្រានៅក្នុងប្រព័ន្ធគំរូនេះរួចរាល់ហើយ។ សូមរក្សាទុកលេខយោងខាងក្រោមសម្រាប់តាមដាន។</p>
+          </div>
+
+          <div class="success-body">
+            <div class="ticket">
+              <span class="ticket-label">លេខយោងពាក្យបណ្ដឹងរបស់លោកអ្នក</span>
+              <div class="ticket-row">
+                <span id="ticketReference" class="ticket-ref"></span>
+                <button type="button" id="copyButton" class="copy">ចម្លងលេខយោង</button>
+              </div>
+            </div>
+
+            <div class="success-summary">
+              <h3>សេចក្ដីសង្ខេបនៃការដាក់ស្នើ</h3>
+              <dl id="successSummary" class="summary-list"></dl>
+            </div>
+
+            <div class="success-actions">
+              <button type="button" id="downloadButton" class="btn primary">ទាញយកច្បាប់ចម្លង</button>
+              <button type="button" id="printButton" class="btn secondary">បោះពុម្ពទំព័រនេះ</button>
+              <button type="button" id="anotherButton" class="btn accent">ដាក់ពាក្យបណ្ដឹងថ្មីមួយទៀត</button>
+            </div>
+
+            <div class="prototype-note">
+              <strong>សំខាន់៖</strong> នេះជាទម្រង់គំរូសម្រាប់ការបង្ហាញប៉ុណ្ណោះ។ គ្មានពាក្យបណ្ដឹងណាមួយត្រូវបានបញ្ជូន ទទួល ឬដំណើរការជាផ្លូវការឡើយ។ លេខយោងនេះត្រូវបានបង្កើតឡើងក្នុងម៉ាស៊ីនផ្ទាល់ និងមិនមែនជាលេខតាមដានផ្លូវការទេ។
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- CUSTOMIZE: ប្ដូរឈ្មោះអង្គភាព និងព័ត៌មានទំនាក់ទំនង -->
+<footer>
+  <div class="container">
+    <p><strong>អង្គភាពសម្របសម្រួលសហគ្រាសធុនតូចនិងមធ្យម</strong></p>
+    <p>ទំនាក់ទំនង៖ info@example.com | ទូរស័ព្ទ៖ +855 XX XXX XXX</p>
+    <p>&copy; <span id="currentYear"></span> អង្គភាពសម្របសម្រួលសហគ្រាសធុនតូចនិងមធ្យម។ រក្សាសិទ្ធិគ្រប់យ៉ាង។</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  "use strict";
+
+  const CONFIG = {
+    storageKey: "complaintSubmissions",
+    maxFiles: 3,
+    maxFileSize: 5 * 1024 * 1024,
+    extensions: ["pdf", "jpg", "jpeg", "png"],
+    mimeTypes: ["application/pdf", "image/jpeg", "image/png"],
+    otherCategoryValue: "ផ្សេងៗ"
+  };
+
+  const $ = id => document.getElementById(id);
+  const form = $("complaintForm");
+  const errorSummary = $("errorSummary");
+  const errorList = $("errorList");
+  const successPanel = $("successPanel");
+  const category = $("complaintCategory");
+  const otherField = $("otherCategoryField");
+  const otherInput = $("otherCategory");
+  const description = $("description");
+  const fileInput = $("attachments");
+  const dropzone = $("uploadDropzone");
+
+  let selectedFiles = [];
+  let currentSubmission = null;
+  let submitting = false;
+
+  const definitions = [
+    {
+      id: "fullName",
+      label: "គោត្តនាម និងនាម",
+      check: v => !v
+        ? "សូមបញ្ចូលគោត្តនាម និងនាមរបស់លោកអ្នក។"
+        : v.length < 2
+          ? "គោត្តនាម និងនាមត្រូវមានយ៉ាងតិច ២ តួអក្សរ។"
+          : v.length > 100
+            ? "គោត្តនាម និងនាមមិនអាចលើសពី ១០០ តួអក្សរបានទេ។"
+            : null
+    },
+    {
+      id: "companyName",
+      label: "ឈ្មោះក្រុមហ៊ុន ឬសហគ្រាស",
+      check: v => !v
+        ? "សូមបញ្ចូលឈ្មោះក្រុមហ៊ុន ឬសហគ្រាសរបស់លោកអ្នក។"
+        : v.length > 150
+          ? "ឈ្មោះក្រុមហ៊ុនមិនអាចលើសពី ១៥០ តួអក្សរបានទេ។"
+          : null
+    },
+    {
+      id: "registrationNumber",
+      label: "លេខចុះបញ្ជីក្រុមហ៊ុន",
+      check: v => !v
+        ? null
+        : v.length > 50
+          ? "លេខចុះបញ្ជីមិនអាចលើសពី ៥០ តួអក្សរបានទេ។"
+          : !/^[A-Za-z0-9-]+$/.test(v)
+            ? "សូមប្រើតែអក្សរឡាតាំង លេខ និងសញ្ញាដក (-) ប៉ុណ្ណោះ។"
+            : null
+    },
+    {
+      id: "email",
+      label: "អាសយដ្ឋានអ៊ីមែល",
+      check: v => !v
+        ? "សូមបញ្ចូលអាសយដ្ឋានអ៊ីមែលរបស់លោកអ្នក។"
+        : v.length > 254
+          ? "អាសយដ្ឋានអ៊ីមែលមិនអាចលើសពី ២៥៤ តួអក្សរបានទេ។"
+          : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)
+            ? "សូមបញ្ចូលអាសយដ្ឋានអ៊ីមែលឱ្យបានត្រឹមត្រូវ។"
+            : null
+    },
+    {
+      id: "phone",
+      label: "លេខទូរស័ព្ទ",
+      check: v => !v
+        ? "សូមបញ្ចូលលេខទូរស័ព្ទរបស់លោកអ្នក។"
+        : v.length < 7 || v.length > 20
+          ? "លេខទូរស័ព្ទត្រូវមានចន្លោះពី ៧ ដល់ ២០ តួអក្សរ។"
+          : !/^[0-9+() -]+$/.test(v)
+            ? "សូមប្រើតែលេខ ដកឃ្លា +, - និងវង់ក្រចកប៉ុណ្ណោះ។"
+            : !/[0-9]/.test(v)
+              ? "លេខទូរស័ព្ទត្រូវមានលេខយ៉ាងតិចមួយខ្ទង់។"
+              : null
+    },
+    {
+      id: "complaintCategory",
+      label: "ប្រភេទនៃពាក្យបណ្ដឹង",
+      check: v => !v ? "សូមជ្រើសរើសប្រភេទនៃពាក្យបណ្ដឹង។" : null
+    },
+    {
+      id: "otherCategory",
+      label: "សូមបញ្ជាក់ប្រភេទបន្ថែម",
+      check: v => category.value !== CONFIG.otherCategoryValue
+        ? null
+        : !v
+          ? "សូមបញ្ជាក់ប្រភេទនៃពាក្យបណ្ដឹងរបស់លោកអ្នក។"
+          : v.length > 120
+            ? "ការបញ្ជាក់បន្ថែមមិនអាចលើសពី ១២០ តួអក្សរបានទេ។"
+            : null
+    },
+    {
+      id: "subject",
+      label: "ប្រធានបទ",
+      check: v => !v
+        ? "សូមបញ្ចូលប្រធានបទនៃពាក្យបណ្ដឹង។"
+        : v.length < 5
+          ? "ប្រធានបទត្រូវមានយ៉ាងតិច ៥ តួអក្សរ។"
+          : v.length > 120
+            ? "ប្រធានបទមិនអាចលើសពី ១២០ តួអក្សរបានទេ។"
+            : null
+    },
+    {
+      id: "description",
+      label: "ការពិពណ៌នាលម្អិត",
+      check: v => !v
+        ? "សូមបញ្ចូលការពិពណ៌នាលម្អិតអំពីពាក្យបណ្ដឹងរបស់លោកអ្នក។"
+        : v.length < 30
+          ? "ការពិពណ៌នាលម្អិតត្រូវមានយ៉ាងតិច ៣០ តួអក្សរ។"
+          : v.length > 2000
+            ? "ការពិពណ៌នាលម្អិតមិនអាចលើសពី ២០០០ តួអក្សរបានទេ។"
+            : null
+    },
+    {
+      id: "incidentDate",
+      label: "កាលបរិច្ឆេទនៃហេតុការណ៍",
+      check: v => !v
+        ? "សូមជ្រើសរើសកាលបរិច្ឆេទនៃហេតុការណ៍។"
+        : v > localDate()
+          ? "កាលបរិច្ឆេទនៃហេតុការណ៍មិនអាចស្ថិតនៅថ្ងៃអនាគតបានទេ។"
+          : null
+    }
+  ];
+
+  function localDate() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  function value(id) {
+    return $(id).value.trim();
+  }
+
+  function radio(name) {
+    return form.querySelector(`input[name="${name}"]:checked`)?.value || "";
+  }
+
+  function setFieldError(el, message) {
+    const e = $(el.id + "Error");
+    el.setAttribute("aria-invalid", "true");
+    if (e) {
+      e.textContent = message;
+      e.classList.remove("hidden");
+      const ids = (el.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+      if (!ids.includes(e.id)) ids.push(e.id);
+      el.setAttribute("aria-describedby", ids.join(" "));
+    }
+  }
+
+  function clearFieldError(el) {
+    const e = $(el.id + "Error");
+    el.removeAttribute("aria-invalid");
+    if (e) {
+      e.textContent = "";
+      e.classList.add("hidden");
+      const ids = (el.getAttribute("aria-describedby") || "").split(/\s+/).filter(id => id && id !== e.id);
+      if (ids.length) el.setAttribute("aria-describedby", ids.join(" "));
+      else el.removeAttribute("aria-describedby");
+    }
+  }
+
+  function validateField(def) {
+    const el = $(def.id);
+    const message = def.check(value(def.id));
+    if (message) {
+      setFieldError(el, message);
+      return message;
+    }
+    clearFieldError(el);
+    return null;
+  }
+
+  function standaloneError(el, id, message) {
+    el.setAttribute("aria-invalid", "true");
+    $(id).textContent = message;
+    $(id).classList.remove("hidden");
+  }
+
+  function clearStandalone(el, id) {
+    el.removeAttribute("aria-invalid");
+    $(id).textContent = "";
+    $(id).classList.add("hidden");
+  }
+
+  function validateRadio(name, label, groupId, errorId, errorMsg) {
+    const group = $(groupId);
+    const v = radio(name);
+    const e = $(errorId);
+    if (!v) {
+      group.setAttribute("aria-invalid", "true");
+      e.textContent = errorMsg;
+      e.classList.remove("hidden");
+      return { label, message: errorMsg, element: group };
+    }
+    group.removeAttribute("aria-invalid");
+    e.textContent = "";
+    e.classList.add("hidden");
+    return null;
+  }
+
+  function extension(name) {
+    return name.includes(".") ? name.split(".").pop().toLowerCase() : "";
+  }
+
+  function fileSize(n) {
+    return n < 1048576 ? `${(n / 1024).toFixed(1)} KB` : `${(n / 1048576).toFixed(1)} MB`;
+  }
+
+  function clearFileError() {
+    $("attachmentsError").textContent = "";
+    $("attachmentsError").classList.add("hidden");
+    fileInput.removeAttribute("aria-invalid");
+  }
+
+  function fileValidation(file) {
+    if (!CONFIG.extensions.includes(extension(file.name))) {
+      return `${file.name}៖ ទម្រង់ឯកសារមិនត្រូវបានគាំទ្រទេ។ សូមប្រើ PDF, JPG ឬ PNG។`;
+    }
+    if (!CONFIG.mimeTypes.includes(file.type)) {
+      return `${file.name}៖ មិនអាចផ្ទៀងផ្ទាត់ប្រភេទឯកសារបានទេ។ សូមជ្រើសរើសឯកសារ PDF, JPG ឬ PNG ដែលត្រឹមត្រូវ។`;
+    }
+    if (file.size > CONFIG.maxFileSize) {
+      return `${file.name}៖ ទំហំឯកសារលើសពីកំណត់ 5 MB។`;
+    }
+    return null;
+  }
+
+  function validateFiles() {
+    clearFileError();
+    if (selectedFiles.length > CONFIG.maxFiles) {
+      return "លោកអ្នកអាចភ្ជាប់ឯកសារបានអតិបរមា ៣ ឯកសារប៉ុណ្ណោះ។";
+    }
+    for (const f of selectedFiles) {
+      const m = fileValidation(f);
+      if (m) return m;
+    }
+    return null;
+  }
+
+  function validateConsent() {
+    const el = $("consent");
+    if (!el.checked) {
+      const msg = "លោកអ្នកត្រូវតែបញ្ជាក់ និងផ្តល់ការយល់ព្រមមុននឹងដាក់ស្នើ។";
+      standaloneError(el, "consentError", msg);
+      return { label: "ការយល់ព្រម", message: msg, element: el };
+    }
+    clearStandalone(el, "consentError");
+    return null;
+  }
+
+  function validateAll() {
+    const errors = [];
+    definitions.forEach(d => {
+      const m = validateField(d);
+      if (m) errors.push({ label: d.label, message: m, element: $(d.id) });
+    });
+
+    const c = validateRadio(
+      "contactMethod",
+      "មធ្យោបាយទំនាក់ទំនង",
+      "contactMethodGroup",
+      "contactMethodError",
+      "សូមជ្រើសរើសមធ្យោបាយទំនាក់ទំនងដែលចង់បាន។"
+    );
+    if (c) errors.push(c);
+
+    const p = validateRadio(
+      "priority",
+      "កម្រិតអាទិភាព",
+      "priorityGroup",
+      "priorityError",
+      "សូមជ្រើសរើសកម្រិតអាទិភាព។"
+    );
+    if (p) errors.push(p);
+
+    const f = validateFiles();
+    if (f) {
+      standaloneError(fileInput, "attachmentsError", f);
+      errors.push({ label: "ឯកសារភ្ជាប់", message: f, element: fileInput });
+    }
+
+    const consent = validateConsent();
+    if (consent) errors.push(consent);
+
+    return errors;
+  }
+
+  function updateStepProgress() {
+    const step1Ids = ["fullName", "companyName", "registrationNumber", "email", "phone"];
+    const step2Ids = ["complaintCategory", "otherCategory", "subject", "description", "incidentDate"];
+
+    const step1Done = step1Ids.every(id => !definitions.find(d => d.id === id).check(value(id))) && Boolean(radio("contactMethod"));
+    const step2Done = step2Ids.every(id => !definitions.find(d => d.id === id).check(value(id))) && Boolean(radio("priority"));
+    const step3Done = $("consent").checked;
+
+    const states = [
+      { link: $("stepLink1"), done: step1Done, num: "០១" },
+      { link: $("stepLink2"), done: step2Done, num: "០២" },
+      { link: $("stepLink3"), done: step3Done, num: "០៣" }
+    ];
+
+    states.forEach(s => {
+      s.link.classList.toggle("is-complete", s.done);
+      s.link.querySelector(".step-badge").textContent = s.done ? "✓" : s.num;
+    });
+
+    const activeIndex = !step1Done ? 0 : !step2Done ? 1 : 2;
+    states.forEach((s, idx) => s.link.classList.toggle("is-active", idx === activeIndex));
+  }
+
+  function showErrors(errors) {
+    errorList.replaceChildren();
+    errors.forEach(err => {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      const target = err.element.id ? err.element : err.element.querySelector("input");
+      a.href = "#" + (target?.id || "");
+      a.textContent = `${err.label}៖ ${err.message}`;
+      a.addEventListener("click", ev => {
+        ev.preventDefault();
+        err.element.scrollIntoView({ behavior: "smooth", block: "center" });
+        (target || err.element).focus();
+      });
+      li.append(a);
+      errorList.append(li);
+    });
+    errorSummary.classList.remove("hidden");
+    errorSummary.scrollIntoView({ behavior: "smooth", block: "start" });
+    errorSummary.focus();
+  }
+
+  function toggleOther() {
+    const show = category.value === CONFIG.otherCategoryValue;
+    otherField.classList.toggle("hidden", !show);
+    otherInput.required = show;
+    if (!show) {
+      otherInput.value = "";
+      clearFieldError(otherInput);
+    }
+  }
+
+  function updateCounter() {
+    $("descriptionCounter").textContent = `${description.value.length} / 2000 តួអក្សរ`;
+  }
+
+  function renderFiles() {
+    const list = $("fileList");
+    list.replaceChildren();
+    selectedFiles.forEach((file, index) => {
+      const item = document.createElement("div");
+      item.className = "file-item";
+
+      const meta = document.createElement("div");
+      meta.className = "file-meta";
+
+      const ext = document.createElement("span");
+      ext.className = "file-ext";
+      ext.textContent = extension(file.name) || "FILE";
+
+      const info = document.createElement("div");
+      info.className = "file-info";
+
+      const name = document.createElement("strong");
+      name.textContent = file.name;
+
+      const size = document.createElement("small");
+      size.textContent = fileSize(file.size);
+
+      info.append(name, size);
+      meta.append(ext, info);
+
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "remove";
+      remove.textContent = "លុបចេញ";
+      remove.setAttribute("aria-label", `លុបឯកសារ ${file.name}`);
+      remove.addEventListener("click", () => {
+        selectedFiles.splice(index, 1);
+        clearFileError();
+        renderFiles();
+      });
+
+      item.append(meta, remove);
+      list.append(item);
+    });
+  }
+
+  function addFiles(files) {
+    clearFileError();
+    const errors = [];
+    Array.from(files).forEach(file => {
+      if (selectedFiles.length >= CONFIG.maxFiles) {
+        errors.push("អនុញ្ញាតឱ្យភ្ជាប់ឯកសារអតិបរមា ៣ ឯកសារប៉ុណ្ណោះ។");
+        return;
+      }
+      const msg = fileValidation(file);
+      if (msg) {
+        errors.push(msg);
+        return;
+      }
+      if (selectedFiles.some(f => f.name === file.name && f.size === file.size && f.lastModified === file.lastModified)) {
+        errors.push(`${file.name}៖ ឯកសារនេះត្រូវបានជ្រើសរើសរួចហើយ។`);
+        return;
+      }
+      selectedFiles.push(file);
+    });
+    if (errors.length) standaloneError(fileInput, "attachmentsError", errors.join(" "));
+    fileInput.value = "";
+    renderFiles();
+  }
+
+  function ticket() {
+    const d = new Date();
+    const date = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
+    const hex = Array.from({ length: 4 }, () => Math.floor(Math.random() * 16).toString(16)).join("").toUpperCase();
+    return `CMP-${date}-${hex}`;
+  }
+
+  function buildSubmission() {
+    const cat = value("complaintCategory");
+    return {
+      ticketRef: ticket(),
+      fullName: value("fullName"),
+      companyName: value("companyName"),
+      registrationNumber: value("registrationNumber"),
+      email: value("email"),
+      phone: value("phone"),
+      contactMethod: radio("contactMethod"),
+      referenceNumber: value("referenceNumber"),
+      complaintCategory: cat === CONFIG.otherCategoryValue ? `${CONFIG.otherCategoryValue}៖ ${value("otherCategory")}` : cat,
+      otherCategory: cat === CONFIG.otherCategoryValue ? value("otherCategory") : "",
+      subject: value("subject"),
+      description: value("description"),
+      incidentDate: value("incidentDate"),
+      priority: radio("priority"),
+      consent: $("consent").checked,
+      attachments: selectedFiles.map(f => ({ name: f.name, size: f.size, type: f.type })),
+      submittedAt: new Date().toISOString()
+    };
+  }
+
+  function persist(data) {
+    try {
+      let records = [];
+      try {
+        const old = localStorage.getItem(CONFIG.storageKey);
+        const parsed = old ? JSON.parse(old) : [];
+        if (Array.isArray(parsed)) records = parsed;
+      } catch (_) {
+        records = [];
+      }
+      records.push(data);
+      localStorage.setItem(CONFIG.storageKey, JSON.stringify(records));
+    } catch (_) {
+      /* Storage may be blocked for file://; submission still works. */
+    }
+  }
+
+  function addSummary(dl, label, val, wide = false) {
+    const wrap = document.createElement("div");
+    wrap.className = "summary-item" + (wide ? " wide" : "");
+    const dt = document.createElement("dt");
+    const dd = document.createElement("dd");
+    dt.textContent = label;
+    dd.textContent = val || "មិនបានផ្តល់ជូន";
+    wrap.append(dt, dd);
+    dl.append(wrap);
+  }
+
+  function renderSuccess(data) {
+    $("ticketReference").textContent = data.ticketRef;
+    const dl = $("successSummary");
+    dl.replaceChildren();
+    [
+      ["គោត្តនាម និងនាម", data.fullName],
+      ["ឈ្មោះក្រុមហ៊ុន / សហគ្រាស", data.companyName],
+      ["អាសយដ្ឋានអ៊ីមែល", data.email],
+      ["លេខទូរស័ព្ទ", data.phone],
+      ["ប្រភេទនៃពាក្យបណ្ដឹង", data.complaintCategory],
+      ["ប្រធានបទ", data.subject],
+      ["កាលបរិច្ឆេទនៃហេតុការណ៍", data.incidentDate],
+      ["កម្រិតអាទិភាព", data.priority],
+      ["ការពិពណ៌នាលម្អិត", data.description, true],
+      ["លេខយោងសេវាកម្ម / ពាក្យស្នើសុំ", data.referenceNumber],
+      ["មធ្យោបាយទំនាក់ទំនង", data.contactMethod],
+      ["ឯកសារភ្ជាប់", data.attachments.length ? data.attachments.map(f => f.name).join(", ") : "គ្មាន", true]
+    ].forEach(([label, val, wide]) => addSummary(dl, label, val, wide));
+
+    form.classList.add("hidden");
+    successPanel.classList.remove("hidden");
+    successPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    $("successHeading").focus();
+  }
+
+  function saveReset() {
+    form.reset();
+    selectedFiles = [];
+    currentSubmission = null;
+    submitting = false;
+    $("submitButton").disabled = false;
+    $("submitButton").textContent = "ដាក់ស្នើពាក្យបណ្ដឹង";
+    definitions.forEach(d => clearFieldError($(d.id)));
+    clearStandalone($("consent"), "consentError");
+    ["contactMethodGroup", "priorityGroup"].forEach(id => $(id).removeAttribute("aria-invalid"));
+    ["contactMethodError", "priorityError"].forEach(id => {
+      $(id).textContent = "";
+      $(id).classList.add("hidden");
+    });
+    clearFileError();
+    errorSummary.classList.add("hidden");
+    errorList.replaceChildren();
+    renderFiles();
+    updateCounter();
+    toggleOther();
+    updateStepProgress();
+    successPanel.classList.add("hidden");
+    form.classList.remove("hidden");
+  }
+
+  async function submit(ev) {
+    ev.preventDefault();
+    if (submitting) return;
+    errorSummary.classList.add("hidden");
+    const errors = validateAll();
+    if (errors.length) {
+      showErrors(errors);
+      return;
+    }
+    if ($("website").value.trim()) {
+      currentSubmission = {
+        ticketRef: ticket(),
+        fullName: "",
+        companyName: "",
+        email: "",
+        phone: "",
+        contactMethod: "",
+        complaintCategory: "",
+        subject: "",
+        description: "",
+        incidentDate: "",
+        priority: "",
+        attachments: [],
+        submittedAt: new Date().toISOString(),
+        consent: false
+      };
+      renderSuccess(currentSubmission);
+      return;
+    }
+
+    submitting = true;
+    $("submitButton").disabled = true;
+    $("submitButton").textContent = "កំពុងដាក់ស្នើ…";
+    await new Promise(resolve => setTimeout(resolve, 450));
+    currentSubmission = buildSubmission();
+    persist(currentSubmission);
+    console.log("Complaint submission:", currentSubmission);
+    submitting = false;
+    renderSuccess(currentSubmission);
+  }
+
+  async function copyReference() {
+    const text = currentSubmission.ticketRef;
+    const button = $("copyButton");
+    try {
+      if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(text);
+      else fallbackCopy(text);
+      button.textContent = "បានចម្លង!";
+    } catch (_) {
+      try {
+        fallbackCopy(text);
+        button.textContent = "បានចម្លង!";
+      } catch (__) {
+        button.textContent = "មិនអាចចម្លងបានទេ";
+      }
+    }
+    setTimeout(() => {
+      button.textContent = "ចម្លងលេខយោង";
+    }, 2000);
+  }
+
+  function fallbackCopy(text) {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "absolute";
+    area.style.left = "-9999px";
+    document.body.append(area);
+    area.select();
+    const ok = document.execCommand("copy");
+    area.remove();
+    if (!ok) throw new Error("Copy failed");
+  }
+
+  function download() {
+    if (!currentSubmission) return;
+    const d = currentSubmission;
+    const content = "\uFEFF" + [
+      "ពាក្យបណ្ដឹងអតិថិជន - អង្គភាពសម្របសម្រួលសហគ្រាសធុនតូចនិងមធ្យម",
+      "================================================================",
+      `លេខយោងពាក្យបណ្ដឹង៖ ${d.ticketRef}`,
+      `កាលបរិច្ឆេទដាក់ស្នើ៖ ${d.submittedAt}`,
+      "",
+      "១. ព័ត៌មានរបស់អ្នកដាក់ពាក្យ",
+      `គោត្តនាម និងនាម៖ ${d.fullName}`,
+      `ឈ្មោះក្រុមហ៊ុន / សហគ្រាស៖ ${d.companyName}`,
+      `លេខចុះបញ្ជីក្រុមហ៊ុន៖ ${d.registrationNumber || "មិនបានផ្តល់ជូន"}`,
+      `អាសយដ្ឋានអ៊ីមែល៖ ${d.email}`,
+      `លេខទូរស័ព្ទ៖ ${d.phone}`,
+      `មធ្យោបាយទំនាក់ទំនង៖ ${d.contactMethod}`,
+      "",
+      "២. ព័ត៌មានលម្អិតនៃពាក្យបណ្ដឹង",
+      `លេខយោងសេវាកម្ម / ពាក្យស្នើសុំ៖ ${d.referenceNumber || "មិនបានផ្តល់ជូន"}`,
+      `ប្រភេទនៃពាក្យបណ្ដឹង៖ ${d.complaintCategory}`,
+      `ប្រធានបទ៖ ${d.subject}`,
+      `កាលបរិច្ឆេទនៃហេតុការណ៍៖ ${d.incidentDate}`,
+      `កម្រិតអាទិភាព៖ ${d.priority}`,
+      "",
+      "ការពិពណ៌នាលម្អិត៖",
+      d.description,
+      "",
+      "ឯកសារភ្ជាប់៖",
+      d.attachments.length ? d.attachments.map(f => `- ${f.name} (${fileSize(f.size)})`).join("\n") : "គ្មាន",
+      "",
+      "សម្គាល់អំពីទម្រង់គំរូ",
+      "នេះជាទម្រង់គំរូសម្រាប់បង្ហាញប៉ុណ្ណោះ។ គ្មានពាក្យបណ្ដឹងណាមួយត្រូវបានបញ្ជូន ឬទទួលជាផ្លូវការឡើយ។"
+    ].join("\n");
+
+    const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${d.ticketRef}.txt`;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  definitions.forEach(def => {
+    const el = $(def.id);
+    el.addEventListener("blur", () => {
+      validateField(def);
+      updateStepProgress();
+    });
+    el.addEventListener("input", () => {
+      if (el.getAttribute("aria-invalid") === "true") validateField(def);
+      updateStepProgress();
+    });
+    el.addEventListener("change", () => {
+      if (el.getAttribute("aria-invalid") === "true") validateField(def);
+      updateStepProgress();
+    });
+  });
+
+  category.addEventListener("change", () => {
+    toggleOther();
+    validateField(definitions.find(d => d.id === "complaintCategory"));
+    updateStepProgress();
+  });
+
+  description.addEventListener("input", updateCounter);
+  fileInput.addEventListener("change", () => addFiles(fileInput.files));
+
+  ["dragenter", "dragover"].forEach(evt => {
+    dropzone.addEventListener(evt, e => {
+      e.preventDefault();
+      dropzone.classList.add("is-dragover");
+    });
+  });
+
+  ["dragleave", "drop"].forEach(evt => {
+    dropzone.addEventListener(evt, e => {
+      e.preventDefault();
+      dropzone.classList.remove("is-dragover");
+    });
+  });
+
+  dropzone.addEventListener("drop", e => {
+    if (e.dataTransfer?.files?.length) addFiles(e.dataTransfer.files);
+  });
+
+  ["contactMethod", "priority"].forEach(name => {
+    form.querySelectorAll(`input[name="${name}"]`).forEach(r => {
+      r.addEventListener("change", () => {
+        if (name === "contactMethod") {
+          validateRadio(name, "មធ្យោបាយទំនាក់ទំនង", "contactMethodGroup", "contactMethodError", "សូមជ្រើសរើសមធ្យោបាយទំនាក់ទំនងដែលចង់បាន។");
+        } else {
+          validateRadio(name, "កម្រិតអាទិភាព", "priorityGroup", "priorityError", "សូមជ្រើសរើសកម្រិតអាទិភាព។");
+        }
+        updateStepProgress();
+      });
+    });
+  });
+
+  $("consent").addEventListener("change", () => {
+    if ($("consent").checked) clearStandalone($("consent"), "consentError");
+    updateStepProgress();
+  });
+
+  form.addEventListener("submit", submit);
+  form.addEventListener("reset", () => setTimeout(saveReset, 0));
+  $("copyButton").addEventListener("click", copyReference);
+  $("downloadButton").addEventListener("click", download);
+  $("printButton").addEventListener("click", () => window.print());
+  $("anotherButton").addEventListener("click", () => {
+    saveReset();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    $("fullName").focus();
+  });
+
+  $("incidentDate").max = localDate();
+  $("currentYear").textContent = new Date().getFullYear();
+  updateCounter();
+  toggleOther();
+  renderFiles();
+  updateStepProgress();
+})();
+</script>
+</body>
+</html>

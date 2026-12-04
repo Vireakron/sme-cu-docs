@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ទម្រង់ Checklist ឯកសារតម្រូវ — អ.ស.ត.ម. (ផលិតកម្មសាប៊ូ)</title>
+
+  <!-- Google Fonts: Kantumruy Pro (UI & Body) and Moul (Official Letterhead) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Moul&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            khmer: ['"Kantumruy Pro"', 'sans-serif'],
+            moul: ['"Moul"', 'serif'],
+          },
+          colors: {
+            portal: {
+              dark: '#0B2545',
+              light: '#133C6D',
+              soft: '#EEF4FB',
+            },
+            docgreen: {
+              dark: '#115E59',
+              main: '#0F766E',
+              soft: '#F0FDFA',
+              border: '#99F6E4',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base Typography */
+    body {
+      font-family: 'Kantumruy Pro', sans-serif;
+      background-color: #F3F4F6;
+      color: #111827;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-moul {
+      font-family: 'Moul', serif;
+    }
+
+    /* Custom Print-Friendly Checkbox */
+    .doc-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid #374151;
+      border-radius: 3px;
+      background-color: #FFFFFF;
+      display: inline-grid;
+      place-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      vertical-align: middle;
+    }
+
+    .doc-checkbox:hover {
+      border-color: #0F766E;
+      background-color: #F0FDFA;
+    }
+
+    .doc-checkbox:checked {
+      background-color: #0F766E;
+      border-color: #0F766E;
+    }
+
+    .doc-checkbox:checked::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+      background-color: #FFFFFF;
+    }
+
+    /* Dotted underline inputs for document form */
+    .doc-input {
+      background: transparent;
+      border: none;
+      border-bottom: 1px dotted #6B7280;
+      padding: 2px 4px;
+      font-family: 'Kantumruy Pro', sans-serif;
+      color: #111827;
+      width: 100%;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .doc-input:focus {
+      outline: none;
+      border-bottom: 1.5px solid #0B2545;
+      background-color: #F9FAFB;
+    }
+
+    #metaSignDate {
+      border-bottom: none !important;
+    }
+
+    /* A4 Sheet Preview Styling on Screen */
+    .a4-sheet {
+      background: #FFFFFF;
+      max-width: 210mm;
+      margin: 0 auto;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+      border: 1px solid #E5E7EB;
+    }
+
+    /* Strict Single-Page A4 Print Styles */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 7mm 9mm;
+      }
+
+      html,
+      body {
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      /* Hide UI elements */
+      .no-print {
+        display: none !important;
+      }
+
+      /* Reset layout containers for full-width single-page print */
+      .print-reset {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow: visible !important;
+      }
+
+      .a4-sheet {
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        page-break-after: avoid !important;
+        break-after: avoid !important;
+      }
+
+      /* Compact Letterhead for 1-page A4 */
+      .print-lh {
+        margin-bottom: 6px !important;
+      }
+
+      .print-lh h1 {
+        font-size: 13px !important;
+        line-height: 1.5 !important;
+      }
+
+      .print-lh #lhSubDisplay {
+        font-size: 11px !important;
+        line-height: 1.35 !important;
+        margin-top: 1px !important;
+      }
+
+      /* Compact Title Banner */
+      .print-banner {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        padding: 6px 10px !important;
+        margin-bottom: 6px !important;
+        border-radius: 6px !important;
+      }
+
+      .print-banner .banner-title {
+        font-size: 12px !important;
+        line-height: 1.3 !important;
+      }
+
+      .print-banner .banner-sub {
+        font-size: 10px !important;
+        line-height: 1.3 !important;
+        margin-top: 1px !important;
+      }
+
+      .print-banner .banner-right {
+        text-align: right !important;
+      }
+
+      /* Compact Metadata Box with enforced horizontal grids */
+      .print-meta {
+        padding: 6px 8px !important;
+        margin-bottom: 6px !important;
+        font-size: 10.5px !important;
+        border-radius: 6px !important;
+      }
+
+      .print-grid-3 {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 4px 10px !important;
+      }
+
+      .print-grid-2 {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 4px 12px !important;
+      }
+
+      .print-meta-row2 {
+        margin-top: 4px !important;
+        padding-top: 4px !important;
+      }
+
+      .print-meta-legend {
+        margin-top: 4px !important;
+        padding-top: 4px !important;
+        font-size: 10px !important;
+      }
+
+      /* Clean input appearance in print */
+      .doc-input,
+      .doc-textarea {
+        border-bottom: 1px dotted #4B5563 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        resize: none !important;
+        font-size: 10.5px !important;
+        padding: 1px 3px !important;
+      }
+
+      .doc-textarea {
+        height: 40px !important;
+        border: 1px solid #D1D5DB !important;
+        padding: 3px 5px !important;
+        line-height: 1.35 !important;
+      }
+
+      /* Compact Table to guarantee 1 A4 page even on Step 3 (23 items) */
+      table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        font-size: 10.5px !important;
+      }
+
+      thead {
+        display: table-header-group !important;
+      }
+
+      th {
+        padding: 4px 6px !important;
+        font-size: 10.5px !important;
+        line-height: 1.3 !important;
+      }
+
+      td {
+        padding: 2.5px 6px !important;
+        font-size: 10.5px !important;
+        line-height: 1.38 !important;
+      }
+
+      tr.section-header-row td {
+        padding: 3px 6px !important;
+        font-size: 10.5px !important;
+        line-height: 1.35 !important;
+      }
+
+      tr {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+
+      /* Compact Footer */
+      .print-footer {
+        margin-top: 6px !important;
+        padding: 6px 8px !important;
+        font-size: 10.5px !important;
+        border-radius: 6px !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+
+      .print-footer-result {
+        padding-bottom: 5px !important;
+        margin-bottom: 5px !important;
+        gap: 4px 12px !important;
+      }
+
+      .print-footer-right {
+        padding-left: 10px !important;
+        border-left: 1px solid #E5E7EB !important;
+      }
+
+      .print-avoid-break {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+
+      /* Crisp compact checkboxes in print */
+      .doc-checkbox {
+        border: 1.5px solid #111827 !important;
+        width: 13px !important;
+        height: 13px !important;
+      }
+
+      .doc-checkbox:checked {
+        background-color: #0F766E !important;
+        border-color: #0F766E !important;
+      }
+
+      .doc-checkbox:checked::before {
+        width: 8px !important;
+        height: 8px !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== TOP PORTAL NAVBAR (Hidden in Print) ==================== -->
+  <header class="no-print sticky top-0 z-30 bg-[#0B2545] text-white shadow-md">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Left: Mobile Drawer Toggle + Portal Brand -->
+      <div class="flex items-center gap-3 min-w-0">
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          class="lg:hidden p-2 rounded-lg hover:bg-white/15 focus:outline-none focus:ring-2 focus:ring-white/40 transition"
+          aria-label="បើកម៉ឺនុយ"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+
+        <!-- Portal Emblem -->
+        <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0 shadow-sm">
+          <svg class="w-6 h-6 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+          </svg>
+        </div>
+
+        <div class="truncate">
+          <div class="text-sm sm:text-base font-bold leading-tight truncate">
+            ទម្រង់ Checklist ឯកសារតម្រូវ
+          </div>
+          <div id="navCaseSubtitle" class="text-xs text-blue-100 truncate">
+            អង្គភាពសម្របសម្រួលសហគ្រាសធុនតូច និងមធ្យម (អ.ស.ត.ម.) — ផលិតក្នុងស្រុក (ផលិតកម្មសាប៊ូ)
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Overall Progress Pill -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="hidden md:flex items-center gap-2 bg-white/15 border border-white/20 rounded-full px-3.5 py-1.5 text-xs">
+          <span class="text-blue-100">វឌ្ឍនភាពសរុប (បានទទួល)៖</span>
+          <span id="globalProgressText" class="font-bold text-amber-300">0 / 47</span>
+        </div>
+        <button
+          onclick="printCurrentPart()"
+          type="button"
+          class="inline-flex items-center gap-1.5 bg-white text-[#0B2545] hover:bg-blue-50 font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow-sm transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          <span class="hidden sm:inline">បោះពុម្ពផ្នែកនេះ</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN LAYOUT ==================== -->
+  <div class="flex-1 flex max-w-[1600px] w-full mx-auto relative print-reset">
+
+    <!-- Mobile Backdrop -->
+    <div id="mobileBackdrop" class="no-print fixed inset-0 bg-black/40 z-30 hidden lg:hidden backdrop-blur-[1px]"></div>
+
+    <!-- ==================== LEFT SIDEBAR MENU (Hidden in Print) ==================== -->
+    <aside
+      id="sidebar"
+      class="no-print fixed lg:sticky top-16 left-0 z-40 h-[calc(100vh-4rem)] w-80 bg-white border-r border-gray-200 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out shrink-0"
+    >
+      <div class="p-4 border-b border-gray-100 flex items-center justify-between">
+        <div>
+          <h2 class="text-sm font-bold text-gray-800">ម៉ឺនុយត្រួតពិនិត្យ</h2>
+          <p class="text-xs text-gray-500 mt-0.5">ជ្រើសរើសករណី និងផ្នែកដើម្បីមើល និងបោះពុម្ព</p>
+        </div>
+        <button id="closeSidebarBtn" type="button" class="lg:hidden p-1.5 rounded-lg text-gray-500 hover:bg-gray-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Case Filter Tabs -->
+      <div class="p-3 border-b border-gray-100 bg-gray-50/70">
+        <div class="text-[11px] font-semibold text-gray-500 mb-2">ប្រភេទករណី (Filter)៖</div>
+        <div id="caseFilterTabs" class="grid grid-cols-1 gap-1.5">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+
+      <!-- Dynamic Sidebar Menu List -->
+      <nav id="sidebarNav" class="flex-1 overflow-y-auto p-3 space-y-1.5">
+        <!-- Populated by JavaScript -->
+      </nav>
+
+      <!-- Sidebar Footer Legend -->
+      <div class="p-4 border-t border-gray-100 bg-gray-50/80 text-xs space-y-2">
+        <div class="font-semibold text-gray-700">សម្គាល់ពណ៌ឯកសារ៖</div>
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded-sm bg-[#1D4ED8] shrink-0"></span>
+          <span class="text-[#1D4ED8] font-semibold">[ប្រព័ន្ធ] ទាញចេញពីប្រព័ន្ធ</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded-sm bg-[#111827] shrink-0"></span>
+          <span class="text-gray-800">ឯកសារបន្ថែមថ្មី</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN WORKSPACE ==================== -->
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 overflow-x-hidden print-reset">
+
+      <!-- Action Toolbar (Hidden in Print) -->
+      <div class="no-print max-w-[210mm] mx-auto mb-5 bg-white rounded-2xl border border-gray-200 p-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            onclick="printCurrentPart()"
+            type="button"
+            class="inline-flex items-center gap-2 bg-[#0B2545] hover:bg-[#071A33] text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-sm transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            បោះពុម្ពផ្នែកនេះ
+          </button>
+
+          <button
+            id="editLetterheadBtn"
+            onclick="toggleLetterheadEdit()"
+            type="button"
+            class="inline-flex items-center gap-1.5 bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs sm:text-sm font-medium px-3.5 py-2.5 rounded-xl transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+            </svg>
+            <span id="editLetterheadLabel">កែសម្រួលក្បាលលិខិត</span>
+          </button>
+        </div>
+
+        <button
+          onclick="openResetModal()"
+          type="button"
+          class="inline-flex items-center gap-1.5 bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs sm:text-sm font-medium px-3.5 py-2.5 rounded-xl transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+          </svg>
+          សម្អាតទិន្នន័យ
+        </button>
+      </div>
+
+      <!-- Inline Letterhead Editor Panel (Hidden by default & Hidden in Print) -->
+      <div id="letterheadEditorPanel" class="no-print hidden max-w-[210mm] mx-auto mb-5 bg-blue-50 border border-blue-200 rounded-2xl p-4 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-bold text-[#0B2545]">កែសម្រួលព័ត៌មានក្បាលលិខិត (Official Letterhead)</h3>
+          <button onclick="toggleLetterheadEdit()" type="button" class="text-xs text-[#0B2545] hover:underline font-medium">រួចរាល់</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <div>
+            <label class="block text-xs font-medium text-gray-600 mb-1">ឈ្មោះអង្គភាព / ក្រសួង (ជួរទី ១)</label>
+            <input id="lhOrgInput" type="text" class="w-full rounded-lg border border-blue-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#0B2545]" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-600 mb-1">ឈ្មោះសេវា / នាយកដ្ឋាន (ជួរទី ២)</label>
+            <input id="lhSubInput" type="text" class="w-full rounded-lg border border-blue-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#0B2545]" />
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== PRINTABLE A4 DOCUMENT SHEET ==================== -->
+      <article id="printableSheet" class="a4-sheet rounded-2xl p-5 sm:p-8 print:p-0">
+
+        <!-- 1. OFFICIAL LETTERHEAD -->
+        <div class="mb-4 print-lh text-center">
+          <h1 id="lhOrgDisplay" class="font-moul text-sm sm:text-base text-[#115E59] tracking-wide leading-relaxed">
+            អង្គភាពសម្របសម្រួលសហគ្រាសធុនតូច និងមធ្យម (អ.ស.ត.ម.)
+          </h1>
+          <div id="lhSubDisplay" class="text-xs sm:text-sm font-bold text-[#0F766E] mt-0.5">
+            ទម្រង់ Checklist ឯកសារតម្រូវ
+          </div>
+        </div>
+
+        <!-- 2. DOCUMENT TITLE BANNER (Green Accent) -->
+        <div class="print-banner bg-[#115E59] text-white rounded-lg px-4 py-3 mb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border border-[#0F766E]">
+          <div>
+            <div class="banner-title text-sm sm:text-base font-bold leading-snug">
+              សហគ្រាសធុនតូច និងមធ្យម
+            </div>
+            <div id="docCaseSubtitle" class="banner-sub text-xs text-teal-100 mt-0.5">
+              ករណី៖ ផលិតក្នុងស្រុក (ផលិតកម្មសាប៊ូ)
+            </div>
+          </div>
+          <div class="banner-right sm:text-right">
+            <div class="banner-title text-sm sm:text-base font-bold leading-snug">
+              បញ្ជីត្រួតពិនិត្យឯកសារតម្រូវ
+            </div>
+            <div id="docPartSubtitle" class="banner-sub text-xs text-amber-200 font-medium mt-0.5">
+              ផ្នែក៖ ការចុះបញ្ជីអាជីវកម្ម
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. EDITABLE DOCUMENT METADATA HEADER GRID -->
+        <div class="print-meta border border-gray-300 rounded-lg p-3 mb-3 text-xs sm:text-[13px] bg-gray-50/40">
+          <div class="print-grid-2 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2">
+            <div class="flex items-baseline gap-1.5">
+              <label for="metaClient" class="font-semibold text-gray-700 shrink-0">ឈ្មោះអតិថិជន៖</label>
+              <input id="metaClient" data-meta="client" type="text" placeholder="..................................." class="doc-input text-xs sm:text-[13px]" />
+            </div>
+            <div class="flex items-baseline gap-1.5">
+              <label for="metaPhone" class="font-semibold text-gray-700 shrink-0">ទូរស័ព្ទ៖</label>
+              <input id="metaPhone" data-meta="phone" type="text" placeholder="......................." class="doc-input text-xs sm:text-[13px]" />
+            </div>
+          </div>
+
+          <div class="print-grid-2 print-meta-row2 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 mt-2 pt-2 border-t border-gray-200/80 items-center">
+            <div class="flex items-baseline gap-1.5">
+              <label for="metaFileNo" class="font-semibold text-gray-700 shrink-0">លេខសំណុំឯកសារ៖</label>
+              <input id="metaFileNo" data-meta="fileNo" type="text" placeholder="......................." class="doc-input text-xs sm:text-[13px]" />
+            </div>
+            <div class="flex items-center gap-4 text-gray-700">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer select-none font-medium">
+                <input id="metaTelegram" type="checkbox" class="doc-checkbox" onchange="toggleMetaCheckbox('telegram', this.checked)" />
+                <span>Telegram</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer select-none font-medium">
+                <input id="metaWhatsapp" type="checkbox" class="doc-checkbox" onchange="toggleMetaCheckbox('whatsapp', this.checked)" />
+                <span>WhatsApp</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Legend Bar -->
+          <div class="print-meta-legend mt-2 pt-2 border-t border-gray-200/80 text-[11px] sm:text-xs flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span class="font-semibold text-gray-700">សម្គាល់៖</span>
+            <span class="text-[#1D4ED8] font-bold">■ [ប្រព័ន្ធ] ពណ៌ខៀវដិត៖ ទាញចេញពីប្រព័ន្ធ</span>
+            <span class="text-gray-400">|</span>
+            <span class="text-[#111827] font-medium">■ ពណ៌ខ្មៅ៖ បន្ថែមថ្មី</span>
+          </div>
+        </div>
+
+        <!-- 4. CHECKLIST TABLE -->
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse border border-gray-300 text-xs sm:text-[13px]">
+            <thead>
+              <tr class="bg-[#0F766E] text-white">
+                <th class="border border-gray-300 px-3 py-2 text-left font-bold">
+                  ដំណាក់កាល / ឯកសារតម្រូវ
+                </th>
+                <th class="border border-gray-300 px-2 py-2 text-center font-bold w-24 sm:w-28">
+                  បានទទួល
+                </th>
+              </tr>
+            </thead>
+            <tbody id="checklistTableBody">
+              <!-- Populated dynamically by JavaScript -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 5. DOCUMENT FOOTER -->
+        <div class="print-footer mt-4 border border-gray-300 rounded-lg p-3.5 text-xs sm:text-[13px] print-avoid-break">
+          <!-- Notes & Officer Grid -->
+          <div class="print-grid-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Left Column: Additional Notes -->
+            <div class="flex flex-col">
+              <label for="metaNotes" class="font-semibold text-gray-800 mb-1">កំណត់ត្រាបន្ថែម៖</label>
+              <textarea
+                id="metaNotes"
+                data-meta="notes"
+                rows="3"
+                placeholder="..................................................................................................."
+                class="doc-textarea w-full rounded border border-gray-200 p-2 text-xs sm:text-[13px] focus:outline-none focus:border-[#0B2545] bg-gray-50/40"
+              ></textarea>
+            </div>
+
+            <!-- Right Column: Date & Officer Name -->
+            <div class="print-footer-right space-y-2.5 sm:pl-4 sm:border-l sm:border-gray-200 flex flex-col justify-center">
+              <div>
+                <input
+                  id="metaSignDate"
+                  data-meta="signDate"
+                  type="text"
+                  value="ភ្នំពេញ, ថ្ងៃទី........ ខែ.................. ឆ្នាំ២០២....."
+                  class="doc-input text-xs sm:text-[13px] text-center font-medium"
+                />
+              </div>
+              <div class="flex items-baseline gap-1.5">
+                <label for="metaOfficer" class="font-semibold text-gray-800 shrink-0">មន្ត្រីផ្តល់សេវាជួរមុខ៖</label>
+                <input
+                  id="metaOfficer"
+                  data-meta="officer"
+                  type="text"
+                  placeholder="..........................................."
+                  class="doc-input text-xs sm:text-[13px]"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </article>
+    </main>
+  </div>
+
+  <!-- ==================== CUSTOM RESET CONFIRMATION MODAL (No confirm()) ==================== -->
+  <div id="resetModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4 backdrop-blur-[1px]">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-gray-100">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-10 h-10 rounded-full bg-red-100 text-red-600 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <h3 class="text-base font-bold text-gray-900">បញ្ជាក់ការសម្អាតទិន្នន័យ</h3>
+      </div>
+      <p class="text-sm text-gray-600 mb-5 leading-relaxed">
+        តើអ្នកពិតជាចង់សម្អាតប្រអប់ធីកទាំងអស់ និងព័ត៌មានអតិថិជនដែលបានបំពេញមែនឬទេ? សកម្មភាពនេះមិនអាចត្រឡប់ក្រោយបានទេ។
+      </p>
+      <div class="flex items-center justify-end gap-2.5">
+        <button
+          onclick="closeResetModal()"
+          type="button"
+          class="px-4 py-2 rounded-xl text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 transition cursor-pointer"
+        >
+          បោះបង់
+        </button>
+        <button
+          onclick="confirmReset()"
+          type="button"
+          class="px-4 py-2 rounded-xl text-sm font-medium text-white bg-red-600 hover:bg-red-700 transition cursor-pointer"
+        >
+          សម្អាតទាំងអស់
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. EXACT CHECKLIST DATA (Verbatim Khmer)
+    // =========================================================================
+    const CHECKLIST_SECTIONS = [
+      {
+        id: 'sec-1a',
+        stepId: 'step-1',
+        title: 'ការចុះបញ្ជីអាជីវកម្ម',
+        items: [
+          '– អត្តសញ្ញាណប័ណ្ណ/លិខិតឆ្លងដែន (ម្ចាស់/សហកម្មសិទ្ធិករ និងអ្នកគ្រប់គ្រង)',
+          '– រូបថតបច្ចុប្បន្ន ៤×៦ ផ្ទៃស (≤ ៣ខែ, មិនពាក់មួក មិនពាក់វែនតា)',
+          '– ឯកសារទីតាំង (កម្មសិទ្ធិ/ជួល-ទិញ/ទឹក-ភ្លើង/អាជ្ញាធរ មានកូអ័រដោនេ-Google Map)',
+          '– កិច្ចសន្យាបង្កើតក្រុមហ៊ុនសហកម្មសិទ្ធិ (សម្រាប់សហកម្មសិទ្ធិ, ហត្ថលេខា ឬផ្តិតមេដៃ)',
+          '– លិខិតផ្ទេរសិទ្ធិ (សម្រាប់ភ្នាក់ងារ-មានអត្តសញ្ញាណបណ្ណ, កម្មវត្ថុនៃការផ្ទេរសិទ្ធិ)'
+        ]
+      },
+      {
+        id: 'sec-1b',
+        stepId: 'step-1',
+        title: 'ការចុះបញ្ជីពន្ធដារ',
+        items: [
+          '– [ប្រព័ន្ធ] លិខិតបញ្ជាក់ការចុះបញ្ជីពីក្រសួងពាណិជ្ជកម្ម',
+          '– [ប្រព័ន្ធ] កិច្ចសន្យាក្រុមហ៊ុនសហកម្មសិទ្ធិ (សម្រាប់សហកម្មសិទ្ធិ)',
+          '– [ប្រព័ន្ធ] អត្តសញ្ញាណប័ណ្ណសញ្ជាតិខ្មែរ ឬលិខិតឆ្លងដែន',
+          '– [ប្រព័ន្ធ] រូបថតបច្ចុប្បន្ន ៤×៦ ផ្ទៃស (≤ ៣ខែ)',
+          '– [ប្រព័ន្ធ] ប័ណ្ណកម្មសិទ្ធិ ឬកិច្ចសន្យាជួលទីតាំង (មាននិយាមការទីតាំង)',
+          '– លិខិតផ្ទេរសិទ្ធិ ករណីអ្នកតំណាងបំពេញពាក្យ (តាមចាំបាច់)',
+          '– លិខិតបញ្ជាក់គណនីធនាគារសហគ្រាស (ផ្តល់ក្រោយអនុញ្ញាតចុះបញ្ជីពន្ធដារ)'
+        ]
+      },
+      {
+        id: 'sec-2a',
+        stepId: 'step-2',
+        title: 'ប្រកាសបង្កើតសហគ្រាស',
+        items: [
+          '– [ប្រព័ន្ធ] វិញ្ញាបនបត្រចុះបញ្ជីក្រុមហ៊ុន',
+          '– [ប្រព័ន្ធ] បណ្ណប៉ាតង់',
+          '– [ប្រព័ន្ធ] វិញ្ញាបនបត្រសម្គាល់ចំណាត់ថ្នាក់សហគ្រាស',
+          '– [ប្រព័ន្ធ] អត្តសញ្ញាណប័ណ្ណ ឬលិខិតឆ្លងដែន',
+          '– [ប្រព័ន្ធ] ទិដ្ឋាការសម្រាប់ជនបរទេស (តាមចាំបាច់)',
+          '– [ប្រព័ន្ធ] លិខិតប្រគល់សិទ្ធិ និងអត្តសញ្ញាណប័ណ្ណ (តាមចាំបាច់)',
+          '– កិច្ចសន្យាជួល ឬកម្មសិទ្ធិទីតាំងផលិតកម្ម (ទីតាំងផលិតកម្ម)',
+          '– ប្លង់រួម'
+        ]
+      },
+      {
+        id: 'sec-3a',
+        stepId: 'step-3',
+        title: 'វិញ្ញាបនបត្រដំណើរការ',
+        items: [
+          '– [ប្រព័ន្ធ] ប្រកាសបង្កើតសហគ្រាស',
+          '– [ប្រព័ន្ធ] កិច្ចសន្យាជួល ឬឯកសារកម្មសិទ្ធិ',
+          '– [ប្រព័ន្ធ] ប្លង់រួម',
+          '– [ប្រព័ន្ធ] លិខិតប្រគល់សិទ្ធិ និងអត្តសញ្ញាណប័ណ្ណ (ភ្នាក់ងារ/តំណាង)',
+          '– គំនូសបំព្រួញផលិតកម្ម',
+          '– រូបភាពស្លាក ទីតាំង គ្រឿងចក្រ និងខ្សែច្រវាក់ផលិតកម្ម (ពេលបំពេញ)',
+          '– របាយការណ៍ត្រួតពិនិត្យ (ក្រោយពេលចុះពិនិត្យទីតាំង)'
+        ]
+      },
+      {
+        id: 'sec-3b',
+        stepId: 'step-3',
+        title: 'អាជ្ញាបណ្ណផលិតសាប៊ូជាគ្រឿងសម្អាង (សុខាភិបាល)',
+        items: [
+          '– [ប្រព័ន្ធ] វិញ្ញាបនបត្រចុះបញ្ជីពាណិជ្ជកម្ម និងសម្រង់ក្រុមហ៊ុន',
+          '– [ប្រព័ន្ធ] លក្ខន្តិកៈក្រុមហ៊ុន (មិនត្រូវការសម្រាប់ឯកបុគ្គល)',
+          '– [ប្រព័ន្ធ] អត្តសញ្ញាណប័ណ្ណ/លិខិតឆ្លងដែន និង Visa ម្ចាស់ទុន (បរទេស)',
+          '– [ប្រព័ន្ធ] ប្លង់ខ្សែច្រវាក់ផលិតកម្ម / គំនូសបំព្រួញផលិតកម្ម',
+          '– [ប្រព័ន្ធ] លិខិតប្រគល់សិទ្ធិបំពេញបែបបទស្នើសុំ (តាមចាំបាច់)',
+          '– [ប្រព័ន្ធ] រូបថតម្ចាស់ទុន ៤×៦ ទើបថតថ្មី (សម្រាប់ ក ផលិតតែសាប៊ូ)',
+          '– ប្រវត្តិរូបសង្ខេបម្ចាស់ទុន (និងឱសថការី)',
+          '– លិខិតអនុញ្ញាតដាក់ទីតាំង (បញ្ជាក់ពីអាជ្ញាធរឃុំ/សង្កាត់)',
+          '– រូបថតអគារមានជាប់ស្លាកឈ្មោះ, គ្រឿងម៉ាស៊ីន និងបន្ទប់ផលិត (ពេលបំពេញ)',
+          '– កិច្ចសន្យាជាមួយក្រសួងសុខាភិបាល',
+          '– លិខិតប្រគល់សិទ្ធិជូនតំណាងម្ចាស់ទុនចុះកិច្ចសន្យា (តាមចាំបាច់)'
+        ]
+      },
+      {
+        id: 'sec-3c',
+        stepId: 'step-3',
+        title: 'អាជ្ញាបណ្ណផលិតសាប៊ូ និងគ្រឿងសម្អាងផ្សេងៗ',
+        items: [
+          '– [ប្រព័ន្ធ] វិញ្ញាបនបត្រចុះបញ្ជីពាណិជ្ជកម្ម និងសម្រង់ក្រុមហ៊ុន',
+          '– [ប្រព័ន្ធ] លក្ខន្តិកៈក្រុមហ៊ុន (មិនត្រូវការសម្រាប់ឯកបុគ្គល)',
+          '– [ប្រព័ន្ធ] អត្តសញ្ញាណប័ណ្ណ/លិខិតឆ្លងដែន និង Visa ម្ចាស់ទុន (បរទេស)',
+          '– [ប្រព័ន្ធ] ប្លង់ខ្សែច្រវាក់ផលិតកម្ម / គំនូសបំព្រួញផលិតកម្ម',
+          '– [ប្រព័ន្ធ] លិខិតប្រគល់សិទ្ធិបំពេញបែបបទស្នើសុំ (តាមចាំបាច់)',
+          '– [ប្រព័ន្ធ] រូបថតម្ចាស់ទុន ៤×៦ ទើបថតថ្មី (សម្រាប់ ក ផលិតតែសាប៊ូ)',
+          '– ប្រវត្តិរូបសង្ខេបម្ចាស់ទុន (និងឱសថការី)',
+          '– លិខិតអនុញ្ញាតដាក់ទីតាំង (បញ្ជាក់ពីអាជ្ញាធរឃុំ/សង្កាត់)',
+          '– រូបថតអគារមានជាប់ស្លាកឈ្មោះ, គ្រឿងម៉ាស៊ីន និងបន្ទប់ផលិត (ពេលបំពេញ)',
+          '– កិច្ចសន្យាជាមួយក្រសួងសុខាភិបាល',
+          '– លិខិតប្រគល់សិទ្ធិជូនតំណាងម្ចាស់ទុនចុះកិច្ចសន្យា (តាមចាំបាច់)',
+          '– សញ្ញាបត្រឱសថការីមាននីត្យានុកូលកម្ម',
+          '– អត្តសញ្ញាណប័ណ្ណ ឬលិខិតឆ្លងដែនឱសថការី',
+          '– អាជ្ញាបណ្ណឱសថការី (ច្បាប់ដើម)',
+          '– លិខិតបិទ/ប្តូរឱសថការី ឬអះអាងពុំធ្លាប់ទទួលបន្ទុកបច្ចេកទេស',
+          '– រូបថតឱសថការី ៤×៦ ស.ម (ទើបថតថ្មី)'
+        ]
+      },
+      {
+        id: 'sec-4a',
+        stepId: 'step-4',
+        title: 'ចុះបញ្ជីផលិតផល (ចបផ)',
+        items: [
+          '– [ប្រព័ន្ធ] ប្រកាសបង្កើតសហគ្រាស',
+          '– [ប្រព័ន្ធ] វិញ្ញាបនបត្រដំណើរការសហគ្រាស',
+          '– [ប្រព័ន្ធ] ប្លង់ទីតាំងរោងចក្រផលិតកម្ម (ចាំបាច់)',
+          '– [ប្រព័ន្ធ] លិខិតផ្ទេរសិទ្ធិ (ច្បាប់ដើម)',
+          '– គំរូស្លាកសញ្ញាអនុលោម CS001-2000 (ពណ៌ធម្មជាតិ ១ច្បាប់)',
+          '– វិញ្ញាបនបត្រវិភាគផលិតផល (សុពលភាពមុន ៦ខែ)',
+          '– ឯកសារផ្សេងទៀតបើចាំបាច់'
+        ]
+      },
+      {
+        id: 'sec-4b',
+        caseId: 'local',
+        title: 'ប្រវេទន៍ផលិតផលក្នុងស្រុក',
+        items: [
+          '– [ប្រព័ន្ធ] សេចក្តីសម្រេចស្តីពីការបើកគ្រឹះស្ថានផលិតគ្រឿងសម្អាង',
+          '– [ប្រព័ន្ធ] លិខិតប្រគល់សិទ្ធិ បំពេញបែបបទស្នើសុំ (តាមចាំបាច់)',
+          '– [ប្រព័ន្ធ] លិខិតប្រគល់សិទ្ធិជូនតំណាងម្ចាស់ទុនចុះកិច្ចសន្យា (តាមចាំបាច់)',
+          '– បញ្ជីសារធាតុផ្សំ (Ingredient List / Formulation Form)',
+          '– រូបភាពជាក់ស្តែងរបស់ផលិតផល'
+        ]
+      },
+      // ---- IMPORT CASE: នាំចូល (សាប៊ូនាំចូល) ----
+      {
+        id: 'imp-a',
+        caseId: 'import',
+        title: 'ការចុះបញ្ជីអាជីវកម្ម (ទម្រង់ «៣» — ឯកបុគ្គល/សហកម្មសិទ្ធិ)',
+        items: [
+          '– អត្តសញ្ញាណប័ណ្ណ/លិខិតឆ្លងដែន (ម្ចាស់/សហកម្មសិទ្ធិករ និងអ្នកគ្រប់គ្រង)',
+          '– រូបថតបច្ចុប្បន្ន ៤×៦ ផ្ទៃស (≤ ៣ខែ)',
+          '– ឯកសារទីតាំង (កម្មសិទ្ធិ/ជួល-ទិញ/ទឹក-ភ្លើង/អាជ្ញាធរ មានកូអ័រដោនេ)',
+          '– កិច្ចសន្យាបង្កើតក្រុមហ៊ុនសហកម្មសិទ្ធិ (សម្រាប់សហកម្មសិទ្ធិ)',
+          '– លិខិតផ្ទេរសិទ្ធិ (សម្រាប់ភ្នាក់ងារ-មានអត្តសញ្ញាណបណ្ណ, កម្មវត្ថុនៃការផ្ទេរសិទ្ធិ)'
+        ]
+      },
+      {
+        id: 'imp-b',
+        caseId: 'import',
+        title: 'ចុះបញ្ជីផលិតផល (សម្រាប់ផលិតផលនាំចូល)',
+        items: [
+          '– [ប្រព័ន្ធ] ឯកសារក្រុមហ៊ុន (ប៉ាតង់ដែលមានសុពលភាព)',
+          '– គំរូស្លាកសញ្ញាអនុលោមតាម CS001-2000 (ពណ៌ធម្មជាតិ ១ច្បាប់)',
+          '– វិញ្ញាបនបត្រវិភាគផលិតផល (សុពលភាពចាប់ពីថ្ងៃចេញ ≤ ៦ខែ)',
+          '– សិទ្ធិនាំចូលចែកចាយផ្តាច់មុខ ឬលិខិតមានតម្លៃស្មើ'
+        ]
+      },
+      {
+        id: 'imp-c',
+        caseId: 'import',
+        title: 'អាជ្ញាបណ្ណអាហរ័ណ នីហរ័ណគ្រឿងសម្អាង',
+        items: [
+          '– [ប្រព័ន្ធ] វិញ្ញាបនបត្រចុះបញ្ជីពាណិជ្ជកម្ម និងសម្រង់ក្រុមហ៊ុន',
+          '– [ប្រព័ន្ធ] លក្ខន្តិកៈសហគ្រាស (មិនត្រូវការសម្រាប់ឯកបុគ្គល)',
+          '– [ប្រព័ន្ធ] អត្តសញ្ញាណប័ណ្ណ/លិខិតឆ្លងដែន និង Visa ម្ចាស់ទុន (បរទេស)',
+          '– [ប្រព័ន្ធ] រូបថតម្ចាស់ទុន ៤×៦ ស.ម (ទើបថតថ្មី)',
+          '– [ប្រព័ន្ធ] លិខិតប្រគល់សិទ្ធិ បំពេញបែបបទស្នើសុំ (តាមចាំបាច់)',
+          '– លិខិតអនុញ្ញាតដាក់ទីតាំង (បញ្ជាក់ពីអាជ្ញាធរឃុំ/សង្កាត់)',
+          '– រូបថតជាប់ស្លាកយីហោ ទីចាត់ការ និងឃ្លាំងស្តុក',
+          '– លិខិតអះអាង និងកិច្ចសន្យាចំពោះក្រសួងសុខាភិបាល',
+          '– លិខិតប្រគល់សិទ្ធិ ជូនតំណាងម្ចាស់ទុនចុះកិច្ចសន្យា (តាមចាំបាច់)'
+        ]
+      },
+      {
+        id: 'imp-d',
+        caseId: 'import',
+        title: 'ប្រវេទន៍ (ផលិតផលគ្រឿងសម្អាងនាំចូល)',
+        items: [
+          '– [ប្រព័ន្ធ] វិញ្ញាបនបត្រចុះបញ្ជីពាណិជ្ជកម្ម និងសម្រង់ក្រុមហ៊ុន',
+          '– [ប្រព័ន្ធ] អាជ្ញាបណ្ណអាហរ័ណ នីហរ័ណគ្រឿងសម្អាង',
+          '– [ប្រព័ន្ធ] លិខិតប្រគល់សិទ្ធិ បំពេញបែបបទស្នើសុំ (តាមចាំបាច់)',
+          '– [ប្រព័ន្ធ] លិខិតប្រគល់សិទ្ធិ ជូនតំណាងម្ចាស់ទុនចុះកិច្ចសន្យា (តាមចាំបាច់)',
+          '– វិញ្ញាបនបត្រលក់ដោយសេរីនៅប្រទេសដើម (Free Sale Certificate)',
+          '– លិខិតផ្តល់សិទ្ធិនាំចូល / ចែកចាយពីរោងចក្រ ឬ Wholesaler (LOA)',
+          '– បញ្ជីសារធាតុផ្សំពីគ្រឹះស្ថានផលិត (Ingredient / Formulation)',
+          '– រូបភាពជាក់ស្តែងរបស់ផលិតផល'
+        ]
+      }
+    ];
+
+    // Case Filter Configuration
+    const CASE_FILTERS = [
+      {
+        id: 'local',
+        label: 'ផលិតក្នុងស្រុក (ផលិតកម្មសាប៊ូ)',
+        bannerText: 'ករណី៖ ផលិតក្នុងស្រុក (ផលិតកម្មសាប៊ូ)'
+      },
+      {
+        id: 'import',
+        label: 'នាំចូល (សាប៊ូនាំចូល)',
+        bannerText: 'ករណី៖ នាំចូល (សាប៊ូនាំចូល)'
+      }
+    ];
+
+    // Sidebar Menu Configuration
+    const MENU_ITEMS = [
+      {
+        id: 'step-1',
+        caseId: 'local',
+        title: 'ការចុះបញ្ជីអាជីវកម្ម',
+        subtitle: 'ផ្នែក៖ ការចុះបញ្ជីអាជីវកម្ម',
+        sectionIds: ['sec-1a', 'sec-1b']
+      },
+      {
+        id: 'step-2',
+        caseId: 'local',
+        title: 'ប្រកាសបង្កើតសហគ្រាស',
+        subtitle: 'ផ្នែក៖ ប្រកាសបង្កើតសហគ្រាស',
+        sectionIds: ['sec-2a']
+      },
+      {
+        id: 'step-3',
+        caseId: 'local',
+        title: 'ដំណើរការសហគ្រាស',
+        subtitle: 'ផ្នែក៖ ដំណើរការសហគ្រាស',
+        sectionIds: ['sec-3a']
+      },
+      {
+        id: 'step-4',
+        caseId: 'local',
+        title: 'ចុះបញ្ជីផលិតផល',
+        subtitle: 'ផ្នែក៖ ចុះបញ្ជីផលិតផល',
+        sectionIds: ['sec-4a']
+      },
+      {
+        id: 'step-3b',
+        caseId: 'local',
+        title: 'អាជ្ញាបណ្ណផលិតគ្រឿងសម្អាងជាសាប៊ូ',
+        subtitle: 'ផ្នែក៖ អាជ្ញាបណ្ណផលិតគ្រឿងសម្អាងជាសាប៊ូ',
+        sectionIds: ['sec-3b']
+      },
+      {
+        id: 'step-3c',
+        caseId: 'local',
+        title: 'អាជ្ញាបណ្ណផលិតសាប៊ូ និងគ្រឿងសម្អាងផ្សេងៗ',
+        subtitle: 'ផ្នែក៖ អាជ្ញាបណ្ណផលិតសាប៊ូ និងគ្រឿងសម្អាងផ្សេងៗ',
+        sectionIds: ['sec-3c']
+      },
+      {
+        id: 'step-4b',
+        caseId: 'local',
+        title: 'ប្រវេទន៍ (ក្នុងស្រុក)',
+        subtitle: 'ផ្នែក៖ ប្រវេទន៍ (ក្នុងស្រុក)',
+        sectionIds: ['sec-4b']
+      },
+      {
+        id: 'imp-non-cosmetic',
+        caseId: 'import',
+        title: 'ករណីសាប៊ូ មិនមែនគ្រឿងសម្អាង',
+        subtitle: 'ផ្នែក៖ ករណីសាប៊ូ មិនមែនគ្រឿងសម្អាង',
+        sectionIds: ['imp-a', 'imp-b']
+      },
+      {
+        id: 'imp-cosmetic',
+        caseId: 'import',
+        title: 'ករណីសាប៊ូ ជាគ្រឿងសម្អាង ',
+        subtitle: 'ផ្នែក៖ ករណីសាប៊ូ ជាគ្រឿងសម្អាង',
+        sectionIds: ['imp-c', 'imp-d']
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & STORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'sme_soap_checklist_state_v1';
+    const DEFAULT_LETTERHEAD = {
+      org: 'អង្គភាពសម្របសម្រួលសហគ្រាសធុនតូច និងមធ្យម (អ.ស.ត.ម.)',
+      sub: 'ទម្រង់ Checklist ឯកសារតម្រូវ'
+    };
+
+    let state = {
+      activeCaseId: 'local',
+      selectedByCase: {
+        local: ['step-1'],
+        import: ['imp-non-cosmetic']
+      },
+      checks: {}, // key: `${secId}-${idx}-has` or `${secId}-${idx}-recv` => boolean
+      meta: {
+        client: '',
+        company: '',
+        phone: '',
+        fileNo: '',
+        telegram: false,
+        whatsapp: false,
+        notes: '',
+        signDate: 'ភ្នំពេញ, ថ្ងៃទី........ ខែ.................. ឆ្នាំ២០២.....',
+        officer: ''
+      },
+      letterhead: { ...DEFAULT_LETTERHEAD }
+    };
+
+    function getSelectedMenuIds(caseId = state.activeCaseId) {
+      const validIds = MENU_ITEMS.filter(m => m.caseId === caseId).map(m => m.id);
+      const list = (state.selectedByCase && Array.isArray(state.selectedByCase[caseId]))
+        ? state.selectedByCase[caseId].filter(id => validIds.includes(id))
+        : [];
+      return list;
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state = {
+            ...state,
+            ...parsed,
+            selectedByCase: {
+              ...state.selectedByCase,
+              ...(parsed.selectedByCase || {})
+            },
+            meta: { ...state.meta, ...(parsed.meta || {}) },
+            letterhead: { ...state.letterhead, ...(parsed.letterhead || {}) }
+          };
+
+          if (!CASE_FILTERS.some(c => c.id === state.activeCaseId)) {
+            state.activeCaseId = CASE_FILTERS[0].id;
+          }
+
+          // Migrate legacy single activeMenuId if selectedByCase was not yet saved
+          if (!parsed.selectedByCase && parsed.activeMenuId) {
+            const matched = MENU_ITEMS.find(m => m.id === parsed.activeMenuId);
+            if (matched) {
+              state.selectedByCase[matched.caseId] = [matched.id];
+            }
+          }
+
+          // Migrate legacy default letterhead values if present in saved state
+          if (state.letterhead.org === 'អង្គភាពសម្របសម្រួលសហគ្រាសធុនតូច និងមធ្យម (អ.ស.ធ.ម.)') {
+            state.letterhead.org = DEFAULT_LETTERHEAD.org;
+          }
+          if (state.letterhead.sub === 'សេវាអេឡិចត្រូនិកសម្រាប់ធុរកិច្ច') {
+            state.letterhead.sub = DEFAULT_LETTERHEAD.sub;
+          }
+        }
+      } catch (e) {
+        console.warn('Could not load saved state:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Could not save state:', e);
+      }
+    }
+
+    // =========================================================================
+    // 3. RENDER FUNCTIONS
+    // =========================================================================
+    function getSectionProgress(sectionIds) {
+      let total = 0;
+      let received = 0;
+      sectionIds.forEach(secId => {
+        const sec = CHECKLIST_SECTIONS.find(s => s.id === secId);
+        if (!sec) return;
+        total += sec.items.length;
+        sec.items.forEach((_, idx) => {
+          if (state.checks[`${secId}-${idx}-recv`]) received++;
+        });
+      });
+      return { total, received };
+    }
+
+    function renderSidebar() {
+      // 1. Render Case Filter Tabs
+      const tabsEl = document.getElementById('caseFilterTabs');
+      if (tabsEl) {
+        tabsEl.innerHTML = '';
+        CASE_FILTERS.forEach(cf => {
+          const isSelected = state.activeCaseId === cf.id;
+          const tabBtn = document.createElement('button');
+          tabBtn.type = 'button';
+          tabBtn.onclick = () => selectCase(cf.id);
+          tabBtn.className = `w-full text-left px-3 py-2 rounded-lg text-xs font-bold transition-all duration-150 cursor-pointer flex items-center justify-between gap-2 ${
+            isSelected
+              ? 'bg-[#0B2545] text-white shadow-sm'
+              : 'bg-white text-gray-700 border border-gray-200 hover:bg-blue-50 hover:border-blue-200'
+          }`;
+          tabBtn.innerHTML = `
+            <span class="truncate">${cf.label}</span>
+            ${isSelected ? '<span class="w-2 h-2 rounded-full bg-amber-300 shrink-0"></span>' : ''}
+          `;
+          tabsEl.appendChild(tabBtn);
+        });
+      }
+
+      // 2. Render Filtered Sidebar Menu Items as Checkboxes for Active Case
+      const nav = document.getElementById('sidebarNav');
+      nav.innerHTML = '';
+
+      const filteredMenus = MENU_ITEMS.filter(m => m.caseId === state.activeCaseId);
+      const selectedIds = getSelectedMenuIds(state.activeCaseId);
+
+      filteredMenus.forEach(item => {
+        const isChecked = selectedIds.includes(item.id);
+        const { total, received } = getSectionProgress(item.sectionIds);
+        const isComplete = total > 0 && received === total;
+
+        const label = document.createElement('label');
+        label.className = `w-full text-left p-3 rounded-xl border transition-all duration-150 cursor-pointer flex items-center gap-2.5 select-none ${
+          isChecked
+            ? 'bg-[#EEF4FB] border-[#0B2545] shadow-sm'
+            : 'bg-white border-gray-100 hover:bg-gray-50 hover:border-gray-200'
+        }`;
+
+        label.innerHTML = `
+          <input
+            type="checkbox"
+            class="w-4 h-4 rounded border-gray-300 accent-[#0B2545] cursor-pointer shrink-0"
+            ${isChecked ? 'checked' : ''}
+            onchange="toggleMenu('${item.id}', this.checked)"
+          />
+          <div class="flex items-center justify-between gap-2 w-full min-w-0">
+            <div class="text-sm font-semibold leading-snug ${
+              isChecked ? 'text-[#0B2545]' : 'text-gray-800'
+            }">${item.title}</div>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full shrink-0 ${
+              isComplete
+                ? 'bg-blue-100 text-blue-800'
+                : isChecked
+                  ? 'bg-blue-100 text-[#0B2545]'
+                  : 'bg-gray-100 text-gray-600'
+            }">${received}/${total}</span>
+          </div>
+        `;
+
+        nav.appendChild(label);
+      });
+
+      // Update Progress Pill in Header for Currently Checked Items
+      const checkedMenus = filteredMenus.filter(m => selectedIds.includes(m.id));
+      const checkedSecIds = [...new Set(checkedMenus.flatMap(m => m.sectionIds))];
+      const caseProg = getSectionProgress(checkedSecIds);
+      const globalEl = document.getElementById('globalProgressText');
+      if (globalEl) {
+        globalEl.textContent = `${caseProg.received} / ${caseProg.total}`;
+      }
+    }
+
+    function renderChecklistTable() {
+      const tbody = document.getElementById('checklistTableBody');
+      tbody.innerHTML = '';
+
+      const activeCase = CASE_FILTERS.find(c => c.id === state.activeCaseId) || CASE_FILTERS[0];
+      const caseMenus = MENU_ITEMS.filter(m => m.caseId === activeCase.id);
+      const selectedIds = getSelectedMenuIds(activeCase.id);
+      const activeMenus = caseMenus.filter(m => selectedIds.includes(m.id));
+
+      document.getElementById('docCaseSubtitle').textContent = activeCase.bannerText;
+      if (activeMenus.length === 0) {
+        document.getElementById('docPartSubtitle').textContent = 'ផ្នែក៖ មិនទាន់បានជ្រើសរើស';
+      } else if (activeMenus.length === 1) {
+        document.getElementById('docPartSubtitle').textContent = activeMenus[0].subtitle;
+      } else {
+        document.getElementById('docPartSubtitle').textContent =
+          'ផ្នែក៖ ' + activeMenus.map(m => m.title.trim()).join(' + ');
+      }
+
+      const navSub = document.getElementById('navCaseSubtitle');
+      if (navSub) {
+        navSub.textContent = `អង្គភាពសម្របសម្រួលសហគ្រាសធុនតូច និងមធ្យម (អ.ស.ត.ម.) — ${activeCase.label}`;
+      }
+
+      if (activeMenus.length === 0) {
+        const emptyRow = document.createElement('tr');
+        emptyRow.innerHTML = `
+          <td colspan="2" class="border border-gray-300 px-4 py-8 text-center text-gray-500 text-xs sm:text-sm">
+            សូមធីកជ្រើសរើសយ៉ាងតិច ១ ផ្នែកនៅម៉ឺនុយខាងឆ្វេង ដើម្បីបង្ហាញបញ្ជីឯកសារតម្រូវ។
+          </td>
+        `;
+        tbody.appendChild(emptyRow);
+        return;
+      }
+
+      const activeSectionIds = [...new Set(activeMenus.flatMap(m => m.sectionIds))];
+      const visibleSections = CHECKLIST_SECTIONS.filter(sec => activeSectionIds.includes(sec.id));
+
+      visibleSections.forEach(sec => {
+        // Section Header Row
+        const secRow = document.createElement('tr');
+        secRow.className = 'section-header-row bg-[#CCFBF1]';
+        secRow.innerHTML = `
+          <td colspan="2" class="border border-gray-300 px-3 py-2 font-bold text-[#115E59] text-xs sm:text-[13px]">
+            ${sec.title}
+          </td>
+        `;
+        tbody.appendChild(secRow);
+
+        // Item Rows
+        sec.items.forEach((text, idx) => {
+          const isSystem = text.includes('[ប្រព័ន្ធ]');
+          const recvKey = `${sec.id}-${idx}-recv`;
+
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-gray-50/80 transition-colors';
+
+          tr.innerHTML = `
+            <td class="border border-gray-300 px-3 py-2 leading-relaxed ${
+              isSystem ? 'text-[#1D4ED8] font-bold' : 'text-[#111827] font-normal'
+            }">
+              ${text}
+            </td>
+            <td class="border border-gray-300 px-2 py-2 text-center">
+              <input
+                type="checkbox"
+                class="doc-checkbox"
+                aria-label="បានទទួល - ${text}"
+                ${state.checks[recvKey] ? 'checked' : ''}
+                onchange="toggleCheck('${recvKey}', this.checked)"
+              />
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      });
+    }
+
+    function syncFormFieldsFromState() {
+      document.querySelectorAll('[data-meta]').forEach(el => {
+        const key = el.getAttribute('data-meta');
+        if (state.meta[key] !== undefined) {
+          el.value = state.meta[key];
+        }
+      });
+
+      const tgEl = document.getElementById('metaTelegram');
+      if (tgEl) tgEl.checked = Boolean(state.meta.telegram);
+      const waEl = document.getElementById('metaWhatsapp');
+      if (waEl) waEl.checked = Boolean(state.meta.whatsapp);
+
+      // Letterhead
+      document.getElementById('lhOrgDisplay').textContent = state.letterhead.org;
+      document.getElementById('lhSubDisplay').textContent = state.letterhead.sub;
+      document.getElementById('lhOrgInput').value = state.letterhead.org;
+      document.getElementById('lhSubInput').value = state.letterhead.sub;
+    }
+
+    // =========================================================================
+    // 4. INTERACTIONS & EVENT HANDLERS
+    // =========================================================================
+    function selectCase(caseId) {
+      if (state.activeCaseId === caseId) return;
+      state.activeCaseId = caseId;
+      if (getSelectedMenuIds(caseId).length === 0) {
+        const firstMenu = MENU_ITEMS.find(m => m.caseId === caseId);
+        if (firstMenu) {
+          state.selectedByCase[caseId] = [firstMenu.id];
+        }
+      }
+      saveState();
+      renderSidebar();
+      renderChecklistTable();
+    }
+
+    function toggleMenu(menuId, isChecked) {
+      const caseId = state.activeCaseId;
+      const current = new Set(getSelectedMenuIds(caseId));
+      if (isChecked) {
+        current.add(menuId);
+      } else {
+        current.delete(menuId);
+      }
+      state.selectedByCase[caseId] = [...current];
+      saveState();
+      renderSidebar();
+      renderChecklistTable();
+    }
+
+    function toggleCheck(key, isChecked) {
+      state.checks[key] = isChecked;
+      saveState();
+      renderSidebar();
+    }
+
+    function toggleMetaCheckbox(key, isChecked) {
+      state.meta[key] = isChecked;
+      saveState();
+    }
+
+    function toggleLetterheadEdit() {
+      const panel = document.getElementById('letterheadEditorPanel');
+      const label = document.getElementById('editLetterheadLabel');
+      const isHidden = panel.classList.contains('hidden');
+      if (isHidden) {
+        panel.classList.remove('hidden');
+        label.textContent = 'បិទការកែសម្រួល';
+      } else {
+        panel.classList.add('hidden');
+        label.textContent = 'កែសម្រួលក្បាលលិខិត';
+      }
+    }
+
+    // =========================================================================
+    // 5. PRINT FUNCTIONS (Strictly 1 A4 Page)
+    // =========================================================================
+    function printCurrentPart() {
+      window.print();
+    }
+
+    // =========================================================================
+    // 6. RESET MODAL & MOBILE DRAWER
+    // =========================================================================
+    function openResetModal() {
+      const modal = document.getElementById('resetModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('resetModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmReset() {
+      state.checks = {};
+      state.meta = {
+        client: '',
+        company: '',
+        phone: '',
+        fileNo: '',
+        telegram: false,
+        whatsapp: false,
+        notes: '',
+        signDate: 'ភ្នំពេញ, ថ្ងៃទី........ ខែ.................. ឆ្នាំ២០២.....',
+        officer: ''
+      };
+      saveState();
+      syncFormFieldsFromState();
+      renderSidebar();
+      renderChecklistTable();
+      closeResetModal();
+    }
+
+    function openMobileDrawer() {
+      document.getElementById('sidebar').classList.remove('-translate-x-full');
+      document.getElementById('mobileBackdrop').classList.remove('hidden');
+    }
+
+    function closeMobileDrawer() {
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+      document.getElementById('mobileBackdrop').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 7. INITIALIZATION
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      syncFormFieldsFromState();
+      renderSidebar();
+      renderChecklistTable();
+
+      // Bind metadata inputs for live persistence
+      document.querySelectorAll('[data-meta]').forEach(el => {
+        el.addEventListener('input', (e) => {
+          const key = e.target.getAttribute('data-meta');
+          state.meta[key] = e.target.value;
+          saveState();
+        });
+      });
+
+      // Bind letterhead inputs
+      document.getElementById('lhOrgInput').addEventListener('input', (e) => {
+        state.letterhead.org = e.target.value;
+        document.getElementById('lhOrgDisplay').textContent = e.target.value;
+        saveState();
+      });
+
+      document.getElementById('lhSubInput').addEventListener('input', (e) => {
+        state.letterhead.sub = e.target.value;
+        document.getElementById('lhSubDisplay').textContent = e.target.value;
+        saveState();
+      });
+
+      // Mobile drawer listeners
+      document.getElementById('mobileMenuBtn').addEventListener('click', openMobileDrawer);
+      document.getElementById('closeSidebarBtn').addEventListener('click', closeMobileDrawer);
+      document.getElementById('mobileBackdrop').addEventListener('click', closeMobileDrawer);
+    });
+  </script>
+</body>
+</html>

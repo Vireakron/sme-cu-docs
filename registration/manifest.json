@@ -1,0 +1,25 @@
+{
+  "name": "ព័ត៌មានពាក់ព័ន្ធនឹងការចុះបញ្ជី - អ.ស.ត.ម.",
+  "short_name": "អ.ស.ត.ម.",
+  "description": "ប្រព័ន្ធជំនួយកំណត់ខ្នាតអាជីវកម្ម ផ្ទៀងផ្ទាត់អាជ្ញាបណ្ណ និងសំណុំឯកសារតម្រូវ (គម្រោងសាប៊ូ)",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0c4a6e",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

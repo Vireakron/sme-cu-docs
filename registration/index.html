@@ -1,0 +1,3037 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0c4a6e" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="អ.ស.ត.ម." />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <title>ព័ត៌មានពាក់ព័ន្ធនឹងការចុះបញ្ជី - គម្រោងសាប៊ូ (អ.ស.ត.ម.)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kantumruy+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Moul&family=Noto+Sans+Khmer:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              blue: '#12355B',
+              blueDark: '#0C2542',
+              blueLight: '#EEF3F8',
+              teal: '#0F8B8D',
+              tealDark: '#0B6B6D',
+              tealLight: '#E8F5F5',
+              canvas: '#F6F8FA',
+              border: '#E2E8F0',
+              muted: '#64748B',
+              text: '#1E293B'
+            }
+          },
+          fontFamily: {
+            sans: ['"Kantumruy Pro"', '"Noto Sans Khmer"', '"Inter"', 'sans-serif'],
+            moul: ['"Moul"', 'serif'],
+            inter: ['"Inter"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Kantumruy Pro', 'Noto Sans Khmer', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .font-kh-moul {
+      font-family: 'Moul', serif;
+      line-height: 1.65;
+    }
+    .card-lift {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-4px);
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-view {
+      animation: fadeSlideUp 0.28s ease-out forwards;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    select.custom-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23475569' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.875rem center;
+      background-size: 1rem;
+    }
+    .drawer-backdrop {
+      transition: opacity 0.22s ease;
+    }
+    .drawer-panel {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    @media print {
+      body {
+        background-color: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      header, footer, .no-print {
+        display: none !important;
+      }
+      main {
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+      .card-lift {
+        break-inside: avoid;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800 antialiased selection:bg-sky-100 selection:text-sky-900">
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-3 gap-3">
+        <!-- Brand & Title -->
+        <div class="flex items-center justify-between">
+          <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0c4a6e] to-sky-600 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+              </svg>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] font-bold tracking-wide text-[#0c4a6e] bg-[#f2f8fb] px-2 py-0.5 rounded-md border border-sky-200">
+                  អ.ស.ត.ម. (SME CU) • គម្រោងសាប៊ូ
+                </span>
+                <span class="text-[11px] font-semibold text-[#0c4a6e] bg-[#f2f8fb] px-2 py-0.5 rounded-md border border-sky-200">
+                  ទម្រង់ ៣ + ១ + N
+                </span>
+              </div>
+              <h1 class="text-base sm:text-lg font-bold text-[#0c4a6e] leading-snug mt-0.5">
+                ព័ត៌មានពាក់ព័ន្ធនឹងការចុះបញ្ជី
+              </h1>
+            </div>
+          </button>
+
+          <!-- Mobile Quick Home Button -->
+          <button id="mobileHomeBtn" onclick="navigateTo('home')" class="hidden lg:hidden inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            ផ្ទាំងដើម
+          </button>
+        </div>
+
+        <!-- Quick-Jump Navigation Tabs -->
+        <nav class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0" aria-label="Primary Navigation">
+          <button onclick="navigateTo('home')" data-nav="home" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            <span>ផ្ទាំងដើម</span>
+          </button>
+          <button onclick="navigateTo('size')" data-nav="size" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-full bg-sky-100 text-[#0c4a6e] text-xs flex items-center justify-center font-bold">១</span>
+            <span>កំណត់ខ្នាតអាជីវកម្ម</span>
+          </button>
+          <button onclick="navigateTo('requirements')" data-nav="requirements" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-full bg-sky-100 text-[#0c4a6e] text-xs flex items-center justify-center font-bold">២</span>
+            <span>តម្រូវការស្នើសុំ</span>
+          </button>
+          <button onclick="navigateTo('documents')" data-nav="documents" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-full bg-sky-100 text-[#0c4a6e] text-xs flex items-center justify-center font-bold">៣</span>
+            <span>សំណុំឯកសារ &amp; តារាង Menu</span>
+          </button>
+          <button id="pwaInstallBtn" onclick="installPwaApp()" class="hidden px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#0c4a6e] hover:bg-sky-900 text-white shadow-sm transition-all whitespace-nowrap items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <span>ដំឡើងកម្មវិធី</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: ផ្ទាំងដើម (HOME OVERVIEW)                                     -->
+    <!-- ===================================================================== -->
+    <section id="view-home" class="animate-view py-4 sm:py-8">
+      <!-- Centered Header -->
+      <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-[#0c4a6e] to-sky-600 text-white shadow-md flex items-center justify-center mx-auto mb-5">
+          <svg class="w-9 h-9 sm:w-11 sm:h-11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 3h5a2 2 0 0 1 2 2" />
+            <path d="M11 3v3" />
+            <path d="M8.5 6h5v2.5h-5z" />
+            <rect x="6.5" y="8.5" width="9" height="12.5" rx="3" />
+            <path d="M9.5 14h3" />
+            <circle cx="18.5" cy="9.5" r="1.6" />
+            <circle cx="20.2" cy="14" r="1" />
+            <circle cx="4.2" cy="6.5" r="1.1" />
+          </svg>
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-bold text-[#0c4a6e] tracking-tight leading-snug">
+          ព័ត៌មានពាក់ព័ន្ធ<br/>ការស្នើសុំដំណើរការអាជីវកម្មសាប៊ូ
+        </h2>
+      </div>
+
+      <!-- 3 Large Interactive Cards Side-by-Side (Unified Blue Palette) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 max-w-6xl mx-auto">
+        
+        <!-- Card 1 -->
+        <button onclick="navigateTo('size')" class="card-lift group relative flex flex-col items-center text-center p-8 sm:p-10 rounded-3xl bg-[#f2f8fb] border-2 border-sky-200/90 hover:border-[#0c4a6e] shadow-md hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-sky-200">
+          <div class="w-20 h-20 rounded-2xl bg-white text-[#0c4a6e] shadow-sm border border-sky-100 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-[#0c4a6e] group-hover:text-white transition-all">
+            <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <span class="text-xs font-bold text-[#0c4a6e] bg-white/90 border border-sky-200 px-3 py-1 rounded-full mb-3">ផ្នែកទី ១</span>
+          <h3 class="text-xl sm:text-2xl font-bold text-[#0c4a6e] leading-snug mb-3">
+            ប៉ារ៉ាមែត្រ<br/>ចាត់ថ្នាក់សហគ្រាស
+          </h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-6">
+            បញ្ចូលចំនួនបុគ្គលិក និងផលរបរប្រចាំឆ្នាំ ដើម្បីកំណត់ចំណាត់ថ្នាក់សហគ្រាសធុនតូច ឬធុនមធ្យមដោយស្វ័យប្រវត្តិ។
+          </p>
+          <span class="mt-auto inline-flex items-center gap-1.5 text-sm font-bold text-[#0c4a6e] group-hover:translate-x-1 transition-transform">
+            ចាប់ផ្តើមគណនា
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+          </span>
+        </button>
+
+        <!-- Card 2 -->
+        <button onclick="navigateTo('requirements')" class="card-lift group relative flex flex-col items-center text-center p-8 sm:p-10 rounded-3xl bg-[#f2f8fb] border-2 border-sky-200/90 hover:border-[#0c4a6e] shadow-md hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-sky-200">
+          <div class="w-20 h-20 rounded-2xl bg-white text-[#0c4a6e] shadow-sm border border-sky-100 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-[#0c4a6e] group-hover:text-white transition-all">
+            <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+            </svg>
+          </div>
+          <span class="text-xs font-bold text-[#0c4a6e] bg-white/90 border border-sky-200 px-3 py-1 rounded-full mb-3">ផ្នែកទី ២</span>
+          <h3 class="text-xl sm:text-2xl font-bold text-[#0c4a6e] leading-snug mb-3">
+            តម្រូវការស្នើសុំ<br/>តាមប្រភេទអាជីវកម្ម
+          </h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-6">
+            ជ្រើសរើសខ្នាតអាជីវកម្ម ប្រតិបត្តិការ (ផលិត/នាំចូល) និងប្រភេទសាប៊ូ ដើម្បីស្វែងរកកញ្ចប់អាជ្ញាបណ្ណ B.1–B.4។
+          </p>
+          <span class="mt-auto inline-flex items-center gap-1.5 text-sm font-bold text-[#0c4a6e] group-hover:translate-x-1 transition-transform">
+            ពិនិត្យតម្រូវការ
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+          </span>
+        </button>
+
+        <!-- Card 3 -->
+        <button onclick="navigateTo('documents')" class="card-lift group relative flex flex-col items-center text-center p-8 sm:p-10 rounded-3xl bg-[#f2f8fb] border-2 border-sky-200/90 hover:border-[#0c4a6e] shadow-md hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-sky-200">
+          <div class="w-20 h-20 rounded-2xl bg-white text-[#0c4a6e] shadow-sm border border-sky-100 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-[#0c4a6e] group-hover:text-white transition-all">
+            <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+          </div>
+          <span class="text-xs font-bold text-[#0c4a6e] bg-white/90 border border-sky-200 px-3 py-1 rounded-full mb-3">ផ្នែកទី ៣ • ទម្រង់ ៣+១+N</span>
+          <h3 class="text-xl sm:text-2xl font-bold text-[#0c4a6e] leading-snug mb-3">
+            សំណុំឯកសារតម្រូវ<br/>រយៈពេល និងកម្រៃសេវា<br/>តាមការស្នើសុំ
+          </h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-6">
+            ពិនិត្យបញ្ជីឯកសារលម្អិត រយៈពេល កម្រៃសេវា និងតំណភ្ជាប់ Canva/Drive សម្រាប់មុខសេវា A.1–A.10 និង B.1–B.4។
+          </p>
+          <span class="mt-auto inline-flex items-center gap-1.5 text-sm font-bold text-[#0c4a6e] group-hover:translate-x-1 transition-transform">
+            បើកមើលតារាងឯកសារ
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+          </span>
+        </button>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: ផ្នែកទី ១៖ ប៉ារ៉ាម៉ែត្រ កំណត់ខ្នាតអាជីវកម្ម (image_fad449.png)  -->
+    <!-- ===================================================================== -->
+    <section id="view-size" class="hidden animate-view">
+      <div class="max-w-4xl mx-auto">
+        <!-- Top Back Bar -->
+        <div class="no-print flex flex-wrap items-center justify-between gap-3 mb-6">
+          <button onclick="navigateTo('home')" class="inline-flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-[#0c4a6e] bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-xs">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+            ត្រឡប់ទៅផ្ទាំងដើម
+          </button>
+          <span class="text-xs font-bold text-[#0c4a6e] bg-[#f2f8fb] border border-sky-200 px-3.5 py-1.5 rounded-full">
+            ផ្នែកទី ១ • ប៉ារ៉ាមែត្រចាត់ថ្នាក់សហគ្រាស
+          </span>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-md overflow-hidden">
+          <!-- Wireframe Header -->
+          <div class="bg-gradient-to-r from-[#0c4a6e] to-sky-700 px-6 sm:px-10 py-7 text-white text-center">
+            <p class="text-sky-200 text-xs sm:text-sm font-bold mb-1">ប៉ារ៉ាមែត្រ</p>
+            <h2 class="text-2xl sm:text-3xl font-bold">ចាត់ថ្នាក់សហគ្រាស</h2>
+            <p class="text-sky-100/90 text-xs sm:text-sm mt-2 max-w-xl mx-auto">
+              បញ្ចូលចំនួនបុគ្គលិក និងផលរបរ (ចំណូលប្រចាំឆ្នាំ) ដើម្បីកំណត់ខ្នាតអាជីវកម្មដោយស្វ័យប្រវត្តិ
+            </p>
+          </div>
+
+          <div class="p-6 sm:p-10">
+            <!-- Two Large Rounded Input Boxes Side-by-Side (matching image_fad449.png) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-9">
+              <!-- Box 1: ចំនួនបុគ្គលិក -->
+              <div>
+                <label for="staffInput" class="block text-base sm:text-lg font-bold text-[#0c4a6e] mb-2.5">
+                  ចំនួនបុគ្គលិក
+                </label>
+                <div class="relative">
+                  <input
+                    id="staffInput"
+                    type="number"
+                    min="0"
+                    inputmode="numeric"
+                    placeholder="១០ នាក់"
+                    oninput="calculateBusinessSize()"
+                    class="w-full px-5 py-4 text-lg font-bold text-slate-900 bg-white border-2 border-slate-200 rounded-2xl shadow-sm focus:border-[#0c4a6e] focus:ring-4 focus:ring-sky-100 outline-none transition"
+                  />
+                  <span class="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-400 pointer-events-none">នាក់</span>
+                </div>
+                <p id="staffHelperText" class="text-xs font-medium text-slate-500 mt-2 min-h-[18px]">
+                  បញ្ចូលចំនួនបុគ្គលិកសរុប (ឧ. 10)
+                </p>
+              </div>
+
+              <!-- Box 2: ផលរបរ (ចំណូលប្រចាំឆ្នាំ) -->
+              <div>
+                <label for="revenueInput" class="block text-base sm:text-lg font-bold text-[#0c4a6e] mb-2.5">
+                  ផលរបរ (ចំណូលប្រចាំឆ្នាំ)
+                </label>
+                <div class="relative">
+                  <input
+                    id="revenueInput"
+                    type="text"
+                    inputmode="numeric"
+                    placeholder="២០ ០០០ ០០០ រៀល"
+                    oninput="handleRevenueInput(this)"
+                    class="w-full px-5 py-4 text-lg font-bold text-slate-900 bg-white border-2 border-slate-200 rounded-2xl shadow-sm focus:border-[#0c4a6e] focus:ring-4 focus:ring-sky-100 outline-none transition"
+                  />
+                  <span class="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-400 pointer-events-none">រៀល</span>
+                </div>
+                <p id="revenueHelperText" class="text-xs font-medium text-slate-500 mt-2 min-h-[18px]">
+                  បញ្ចូលផលរបរប្រចាំឆ្នាំគិតជារៀល (អត្រាប្តូរប្រាក់យោង៖ ១ ដុល្លារ ≈ ៤,០០០ រៀល)
+                </p>
+              </div>
+
+              <!-- Box 3: ប្រភេទអាជីវកម្ម -->
+              <div>
+                <label for="businessTypeInput" class="block text-base sm:text-lg font-bold text-[#0c4a6e] mb-2.5">
+                  ប្រភេទអាជីវកម្ម
+                </label>
+                <div class="relative">
+                  <select
+                    id="businessTypeInput"
+                    onchange="calculateBusinessSize()"
+                    class="w-full appearance-none px-5 py-4 pr-11 text-base sm:text-lg font-bold text-slate-900 bg-white border-2 border-slate-200 rounded-2xl shadow-sm focus:border-[#0c4a6e] focus:ring-4 focus:ring-sky-100 outline-none transition cursor-pointer"
+                  >
+                    <option value="manufacturing">ផលិតសាប៊ូ</option>
+                    <option value="distribution">ចែកចាយ / លក់ដុំ-រាយសាប៊ូ</option>
+                  </select>
+                  <svg class="w-5 h-5 text-slate-400 pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Classification Display under "ខ្នាតអាជីវកម្ម" (matching image_fad449.png) -->
+            <div id="sizeResultSection" class="bg-slate-100 border border-slate-200 rounded-2xl p-5 sm:p-6 transition-colors">
+              <div class="flex flex-col items-center text-center gap-2 mb-5">
+                <h3 class="text-lg sm:text-xl font-bold text-[#0c4a6e]">ខ្នាតអាជីវកម្ម</h3>
+                <span id="classificationStatusBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-white text-slate-600 border border-slate-200">
+                  រង់ចាំការបញ្ចូលទិន្នន័យ
+                </span>
+              </div>
+
+              <!-- Rounded Pill Cards -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                <!-- Pill Card 1: សហគ្រាសធុនតូច -->
+                <button type="button" onclick="selectManualSize('small')" id="pillCardSmall" class="text-left p-5 sm:p-6 rounded-2xl bg-slate-100/80 border-2 border-slate-200 opacity-55 transition-all flex items-center justify-between gap-4">
+                  <div>
+                    <span id="pillSmallSub" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                      ចំណាត់ថ្នាក់ទី ១
+                    </span>
+                    <span id="pillSmallTitle" class="text-lg sm:text-xl font-bold text-slate-400 block">
+                      សហគ្រាសធុនតូច
+                    </span>
+                    <span id="pillSmallDesc" class="text-xs text-slate-500 mt-1 block">
+                      បុគ្គលិក ៥–១៩៩ នាក់ និងផលរបរ ២៥០–១,៦០០ លានរៀល
+                    </span>
+                  </div>
+                  <div id="pillSmallCheck" class="w-8 h-8 rounded-full border-2 border-slate-200 flex items-center justify-center shrink-0 text-transparent transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                  </div>
+                </button>
+
+                <!-- Pill Card 2: សហគ្រាសធុនមធ្យម -->
+                <button type="button" onclick="selectManualSize('medium')" id="pillCardMedium" class="text-left p-5 sm:p-6 rounded-2xl bg-slate-100/80 border-2 border-slate-200 opacity-55 transition-all flex items-center justify-between gap-4">
+                  <div>
+                    <span id="pillMediumSub" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                      ចំណាត់ថ្នាក់ទី ២
+                    </span>
+                    <span id="pillMediumTitle" class="text-lg sm:text-xl font-bold text-slate-400 block">
+                      សហគ្រាសធុនមធ្យម
+                    </span>
+                    <span id="pillMediumDesc" class="text-xs text-slate-500 mt-1 block">
+                      បុគ្គលិក ៥–១៩៩ នាក់ និងផលរបរ > ១,៦០០–៨,០០០ លានរៀល
+                    </span>
+                  </div>
+                  <div id="pillMediumCheck" class="w-8 h-8 rounded-full border-2 border-slate-200 flex items-center justify-center shrink-0 text-transparent transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                  </div>
+                </button>
+
+                <!-- Pill Card 3: មិនស្ថិតក្នុងខ្នាតសហគ្រាសធុនតូច ឬមធ្យម -->
+                <button type="button" onclick="selectManualSize('other')" id="pillCardOther" class="text-left p-5 sm:p-6 rounded-2xl bg-slate-100/80 border-2 border-slate-200 opacity-55 transition-all flex items-center justify-between gap-4">
+                  <div>
+                    <span id="pillOtherSub" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                      ចំណាត់ថ្នាក់ទី ៣
+                    </span>
+                    <span id="pillOtherTitle" class="text-lg sm:text-xl font-bold text-slate-400 block">
+                      មិនស្ថិតក្នុងខ្នាតសហគ្រាសធុនតូច ឬមធ្យម
+                    </span>
+                    <span id="pillOtherDesc" class="text-xs text-slate-500 mt-1 block">
+                      បុគ្គលិក < ៥ ឬ > ១៩៩ នាក់ ឬផលរបរ < ២៥០ ឬ > ៨,០០០ លានរៀល
+                    </span>
+                  </div>
+                  <div id="pillOtherCheck" class="w-8 h-8 rounded-full border-2 border-slate-200 flex items-center justify-center shrink-0 text-transparent transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Action Buttons (Share to Telegram, Print, Continue to Section 2) -->
+            <div class="no-print flex flex-wrap items-center justify-between gap-3 mt-6">
+              <div id="sizeSharePrintActions" class="hidden flex-wrap items-center gap-2.5">
+                <button type="button" onclick="shareSizeToTelegram()" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#229ED9] hover:bg-[#1a8bc2] text-white font-bold text-xs sm:text-sm shadow-sm hover:shadow-md transition">
+                  <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                  </svg>
+                  <span>ចែករំលែកតាម Telegram</span>
+                </button>
+                <button type="button" onclick="printBusinessSizeResult()" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white hover:bg-slate-50 text-[#0c4a6e] border-2 border-slate-200 hover:border-[#0c4a6e] font-bold text-xs sm:text-sm shadow-xs transition">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+                  </svg>
+                  <span>បោះពុម្ព</span>
+                </button>
+              </div>
+              <button onclick="proceedToRequirements()" class="ml-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#0c4a6e] hover:bg-sky-900 text-white font-bold text-xs sm:text-sm shadow-md hover:shadow-lg transition shrink-0">
+                <span>បន្តទៅពិនិត្យតម្រូវការស្នើសុំ (ផ្នែកទី ២)</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: ផ្នែកទី ២៖ តម្រូវការស្នើសុំ តាមប្រភេទអាជីវកម្ម               -->
+    <!-- ===================================================================== -->
+    <section id="view-requirements" class="hidden animate-view space-y-6">
+      <!-- Top Back Bar -->
+      <div class="no-print flex flex-wrap items-center justify-between gap-3">
+        <button onclick="navigateTo('home')" class="inline-flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-[#0c4a6e] bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-xs transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+          ត្រឡប់ទៅផ្ទាំងដើម
+        </button>
+        <div class="flex items-center gap-2">
+          <button onclick="navigateTo('size')" class="text-xs font-bold text-[#0c4a6e] bg-[#f2f8fb] hover:bg-sky-100 border border-sky-200 px-3.5 py-1.5 rounded-xl transition">
+            ← គណនាខ្នាតអាជីវកម្ម (ផ្នែកទី ១)
+          </button>
+          <span class="text-xs font-bold text-[#0c4a6e] bg-[#f2f8fb] border border-sky-200 px-3.5 py-1.5 rounded-full">
+            ផ្នែកទី ២ • តម្រូវការស្នើសុំ
+          </span>
+        </div>
+      </div>
+
+      <!-- Unified Header Banner (Matching Section 1) + 4-Column Filter Strip -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-md overflow-hidden">
+        <!-- Dark Blue Header Banner (Exact match to Section 1) -->
+        <div class="bg-gradient-to-r from-[#0c4a6e] to-sky-700 px-6 sm:px-10 py-7 text-white text-center">
+          <p class="text-sky-200 text-xs sm:text-sm font-bold mb-1">តម្រូវការស្នើសុំ</p>
+          <h2 class="text-2xl sm:text-3xl font-bold">តាមប្រភេទអាជីវកម្ម</h2>
+          <p class="text-sky-100/90 text-xs sm:text-sm mt-2 max-w-2xl mx-auto">
+            ជ្រើសរើសលក្ខខណ្ឌទាំង ៤ ខាងក្រោម ដើម្បីកំណត់កញ្ចប់សេវា និងបង្ហាញបញ្ជីវិញ្ញាបនបត្រ/អាជ្ញាបណ្ណដែលត្រូវស្នើសុំ
+          </p>
+        </div>
+
+        <!-- Filter Controls Body -->
+        <div class="p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+            <span class="text-xs font-bold text-slate-500">លក្ខខណ្ឌជ្រើសរើសប្រភេទអាជីវកម្ម</span>
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-tealLight border border-brand-teal/25 text-brand-tealDark text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-brand-teal"></span>
+              <span id="activeSizeBadge">ខ្នាត៖ សហគ្រាសធុនតូច</span>
+            </div>
+          </div>
+
+          <!-- 4-Column Horizontal Filter Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4">
+            <!-- Business Size -->
+            <div>
+              <label for="selectSize" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                ខ្នាតអាជីវកម្ម
+              </label>
+              <select id="selectSize" onchange="recalculate()" class="custom-select w-full h-10 pl-3.5 pr-9 rounded-lg border border-slate-200 bg-slate-50/60 hover:bg-white focus:bg-white text-sm font-medium text-slate-800 focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/15 transition-all cursor-pointer">
+                <option value="small">សហគ្រាសធុនតូច</option>
+                <option value="medium">សហគ្រាសធុនមធ្យម</option>
+                <option value="large">សហគ្រាសធុនធំ</option>
+              </select>
+            </div>
+
+            <!-- Operation Type -->
+            <div>
+              <label for="selectOperation" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                ប្រភេទប្រតិបត្តិការ
+              </label>
+              <select id="selectOperation" onchange="recalculate()" class="custom-select w-full h-10 pl-3.5 pr-9 rounded-lg border border-slate-200 bg-slate-50/60 hover:bg-white focus:bg-white text-sm font-medium text-slate-800 focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/15 transition-all cursor-pointer">
+                <option value="importer">ក្រុមហ៊ុននាំចូល</option>
+                <option value="manufacturer">ក្រុមហ៊ុនផលិតកម្ម</option>
+                <option value="distributor">ក្រុមហ៊ុនចែកចាយ</option>
+              </select>
+            </div>
+
+            <!-- Product Category -->
+            <div>
+              <label for="selectProduct" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                ផលិតផល
+              </label>
+              <select id="selectProduct" onchange="recalculate()" class="custom-select w-full h-10 pl-3.5 pr-9 rounded-lg border border-slate-200 bg-slate-50/60 hover:bg-white focus:bg-white text-sm font-medium text-slate-800 focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/15 transition-all cursor-pointer">
+                <option value="cosmetic">សាប៊ូគ្រឿងសម្អាង</option>
+                <option value="food">អាហារ និងភេសជ្ជៈ</option>
+                <option value="medical">ឱសថ និងបរិក្ខារពេទ្យ</option>
+              </select>
+            </div>
+
+            <!-- Legal Entity Form -->
+            <div>
+              <label for="selectForm" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                ទម្រង់អាជីវកម្ម
+              </label>
+              <select id="selectForm" onchange="recalculate()" class="custom-select w-full h-10 pl-3.5 pr-9 rounded-lg border border-slate-200 bg-slate-50/60 hover:bg-white focus:bg-white text-sm font-medium text-slate-800 focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/15 transition-all cursor-pointer">
+                <option value="sole">ឯកបុគ្គល</option>
+                <option value="llc">ក្រុមហ៊ុនឯកជនទទួលខុសត្រូវមានកម្រិត</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Chip-Style Document Filter Section -->
+      <div id="docChipFilterCard" class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-3.5 border-b border-slate-100">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <h3 class="text-sm sm:text-base font-bold text-[#0c4a6e]">
+              ឯកសារដែលត្រូវស្នើសុំ
+            </h3>
+            <span id="docFilterCountBadge" class="px-2.5 py-0.5 rounded-full bg-[#f2f8fb] border border-sky-200 text-[#0c4a6e] text-xs font-semibold">
+              បានជ្រើសរើស ៦ / ៦
+            </span>
+          </div>
+          <div class="no-print flex items-center gap-2">
+            <button type="button" onclick="selectAllDocChips()" class="px-3 py-1 rounded-lg text-xs font-semibold text-[#0c4a6e] bg-[#f2f8fb] hover:bg-sky-100 border border-sky-200 transition-colors">
+              ជ្រើសរើសទាំងអស់
+            </button>
+            <button type="button" onclick="clearAllDocChips()" class="px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 bg-slate-50 hover:bg-slate-100 border border-slate-200 transition-colors">
+              ដកចេញទាំងអស់
+            </button>
+          </div>
+        </div>
+        <div id="docFilterChips" class="flex flex-wrap gap-2.5">
+          <!-- Toggleable chips populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Main Two-Column Workspace (8 / 4 Split) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left Column (8 Cols): Required Licenses & Permits -->
+        <div class="lg:col-span-8 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-brand-blue text-white text-xs font-bold font-inter">
+                ១
+              </span>
+              <h3 class="text-base font-bold text-slate-900">
+                អាជ្ញាបណ្ណ ឬ លិខិតអនុញ្ញាត ដែលត្រូវស្នើសុំ
+              </h3>
+              <span id="certCountBadge" class="px-2 py-0.5 rounded-full bg-slate-200/80 text-slate-700 text-xs font-semibold font-inter">
+                ៦ ឯកសារ
+              </span>
+            </div>
+            <p class="text-xs text-slate-500">
+              ចុចលើវិញ្ញាបនបត្រនីមួយៗ ដើម្បីមើលឯកសារតម្រូវ និងតំណ Canva
+            </p>
+          </div>
+
+          <!-- Agency Cards Container (Populated by JS) -->
+          <div id="agencyCardsContainer" class="space-y-4">
+            <!-- Dynamic Content -->
+          </div>
+        </div>
+
+        <!-- Right Column (4 Cols, Sticky): Consolidated Summary Card -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-24 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-brand-teal text-white text-xs font-bold font-inter">
+              ២
+            </span>
+            <h3 class="text-base font-bold text-slate-900">
+              សង្ខេបកញ្ចប់សេវា រយៈពេល និងកម្រៃ
+            </h3>
+          </div>
+
+          <div class="bg-white rounded-xl border border-brand-border shadow-xs overflow-hidden">
+            <!-- Top Dark Blue Institutional Banner -->
+            <div class="bg-brand-blue text-white p-5">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span id="summaryPackageBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-brand-teal text-white text-xs font-bold tracking-wide">
+                  កញ្ចប់សេវា៖ B.2
+                </span>
+                <span id="summaryFormTag" class="text-xs text-blue-200 font-medium">
+                  ធុនតូច • ឯកបុគ្គល
+                </span>
+              </div>
+
+              <h4 id="summaryTitle" class="text-base font-bold leading-snug text-white">
+                សុំការនាំចូល ផលិតផលសាប៊ូ (ជាគ្រឿងសម្អាង)
+              </h4>
+            </div>
+
+            <!-- Consolidated Metrics -->
+            <div class="p-5 space-y-5">
+              <div class="grid grid-cols-2 divide-x divide-slate-200 rounded-xl bg-slate-50/80 border border-slate-200/80 py-4">
+                <!-- Left Column: Total Duration -->
+                <div class="px-4 flex flex-col justify-between">
+                  <div class="flex items-center gap-1.5 text-xs font-medium text-slate-500">
+                    <svg class="w-3.5 h-3.5 text-brand-blue shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span>រយៈពេលសរុប</span>
+                  </div>
+                  <div id="summaryDuration" class="text-base xl:text-lg font-bold text-brand-blue tabular-nums mt-1.5">
+                    ១៦ - ២១ ថ្ងៃធ្វើការ
+                  </div>
+                  <div id="summaryDurationNote" class="text-[11px] text-slate-400 mt-1">
+                    ប៉ាន់ស្មានតាមតារាង 15.11.26
+                  </div>
+                </div>
+
+                <!-- Right Column: Total Fee -->
+                <div class="px-4 flex flex-col justify-between">
+                  <div class="flex items-center gap-1.5 text-xs font-medium text-brand-tealDark">
+                    <svg class="w-3.5 h-3.5 text-brand-teal shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <span>កម្រៃសេវាសរុប</span>
+                  </div>
+                  <div id="summaryFee" class="text-base xl:text-lg font-bold text-brand-tealDark tabular-nums mt-1.5">
+                    ១,៨២៥,០០០ ៛
+                  </div>
+                  <div id="summaryFeeBreakdown" class="text-[11px] text-slate-400 mt-1">
+                    រួមបញ្ចូលកម្រៃរដ្ឋបាលសរុប
+                  </div>
+                </div>
+              </div>
+
+              <!-- Collapsible Fee Breakdown Accordion -->
+              <div class="border border-slate-200/80 rounded-lg overflow-hidden">
+                <button type="button" onclick="toggleBreakdownAccordion()" class="w-full px-3.5 py-2.5 bg-white hover:bg-slate-50 flex items-center justify-between text-xs font-medium text-slate-600 transition-colors">
+                  <span id="breakdownToggleLabel">មើលការបំបែកកម្រៃតាមទម្រង់ (A.1, A.9, A.10)</span>
+                  <svg id="breakdownChevron" class="w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+
+                <div id="breakdownAccordionBody" class="hidden px-3.5 pb-3 pt-1 bg-slate-50/60 border-t border-slate-100">
+                  <div class="text-[11px] text-slate-400 mb-2 flex items-center justify-between">
+                    <span>រូបមន្តគណនា៖</span>
+                    <span id="summaryFormula" class="font-semibold text-brand-blue font-inter">A.1 + A.9 + A.10</span>
+                  </div>
+                  <ul id="summaryComponentsList" class="space-y-1.5 text-xs text-slate-600">
+                    <!-- Populated dynamically -->
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="no-print pt-1 grid grid-cols-2 gap-3">
+                <button type="button" onclick="openTextDocModal()" class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-lg border border-brand-blue text-brand-blue hover:bg-brand-blueLight text-xs font-semibold transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                  <span>ឯកសារជាអក្សរ</span>
+                </button>
+
+                <button type="button" onclick="openFlowModal()" class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-lg bg-brand-teal hover:bg-brand-tealDark text-white text-xs font-semibold shadow-xs transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" />
+                  </svg>
+                  <span>រំហូរជារូបភាព</span>
+                </button>
+              </div>
+
+              <button type="button" onclick="navigateTo('documents')" class="no-print w-full py-3 px-4 rounded-xl bg-[#0c4a6e] hover:bg-sky-900 text-white font-bold text-xs sm:text-sm shadow-sm flex items-center justify-center gap-2 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                <span>មើលតារាងឯកសារតម្រូវទាំងអស់ (ផ្នែកទី ៣)</span>
+              </button>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- SLIDE-OVER DRAWER FOR CERTIFICATE DETAILS & CHECKLIST (SECTION 2) -->
+    <div id="certDrawer" class="no-print fixed inset-0 z-50 hidden">
+      <div onclick="closeCertDrawer()" class="drawer-backdrop fixed inset-0 bg-slate-900/40 backdrop-blur-[1px]"></div>
+      <div class="drawer-panel fixed inset-y-0 right-0 w-full max-w-lg bg-white shadow-2xl border-l border-slate-200 flex flex-col">
+        <div class="px-6 py-4 bg-brand-blue text-white flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span id="drawerAgencyBadge" class="px-2.5 py-0.5 rounded bg-brand-teal text-white text-xs font-bold font-inter">MoC</span>
+            <span id="drawerCodeTag" class="text-xs text-blue-200 font-medium">A.1 • ទម្រង់ "៣"</span>
+          </div>
+          <button onclick="closeCertDrawer()" class="p-1.5 rounded-lg text-blue-200 hover:text-white hover:bg-white/10 transition-colors" aria-label="បិទ">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+          </button>
+        </div>
+        <div class="flex-1 overflow-y-auto p-6 space-y-6">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-4">
+            <div id="drawerMiniMockup" class="w-20 h-26 bg-white rounded border border-slate-300 shadow-xs p-2 flex flex-col justify-between shrink-0"></div>
+            <div>
+              <div id="drawerAgencyName" class="text-xs font-semibold text-brand-teal mb-1">ក្រសួងពាណិជ្ជកម្ម និងក្រសួងការងារ</div>
+              <h3 id="drawerCertTitle" class="text-base font-bold text-slate-900 leading-snug">វិញ្ញាបនបត្រចុះបញ្ជីពាណិជ្ជកម្ម</h3>
+              <p id="drawerCertSubtitle" class="text-xs text-slate-500 mt-1">ចុះបញ្ជីនាមករណ៍ និងនីតិបុគ្គល/ឯកបុគ្គល</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200/80">
+              <div class="text-[11px] text-slate-500">រយៈពេលដំណើរការ</div>
+              <div id="drawerDuration" class="text-sm font-bold text-brand-blue mt-0.5 tabular-nums">៥ - ៧ ថ្ងៃធ្វើការ</div>
+            </div>
+            <div class="p-3.5 rounded-lg bg-brand-tealLight/60 border border-brand-teal/20">
+              <div class="text-[11px] text-brand-tealDark">កម្រៃសេវារដ្ឋបាល</div>
+              <div id="drawerFee" class="text-sm font-bold text-brand-tealDark mt-0.5 tabular-nums">៤២០,០០០ ៛</div>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h4 class="text-sm font-bold text-slate-800">ឯកសារតម្រូវ (Required Documents)</h4>
+              <span class="text-xs text-slate-400">សូមត្រៀមជា PDF ឬ ឯកសារដើម</span>
+            </div>
+            <ul id="drawerDocsList" class="space-y-2.5"></ul>
+          </div>
+          <div class="p-4 rounded-lg bg-brand-blueLight/70 border border-brand-blue/15 text-xs text-slate-700 leading-relaxed">
+            <div class="font-semibold text-brand-blue mb-1">កំណត់សម្គាល់បន្ថែម៖</div>
+            <p id="drawerNotes"></p>
+          </div>
+        </div>
+        <div class="p-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3">
+          <button onclick="closeCertDrawer()" class="px-4 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 text-xs font-semibold transition-colors">បិទផ្ទាំងនេះ</button>
+          <button onclick="openCanvaPreview()" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-brand-teal hover:bg-brand-tealDark text-white text-xs font-semibold shadow-xs transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+            <span>បើកតំណគំរូ Canva</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL FOR TEXT SUMMARY ("ឯកសារជាអក្សរ") -->
+    <div id="textDocModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center p-4">
+      <div onclick="closeTextDocModal()" class="fixed inset-0 bg-slate-900/45 backdrop-blur-[1px]"></div>
+      <div class="relative bg-white rounded-xl border border-slate-200 shadow-2xl w-full max-w-2xl overflow-hidden z-10">
+        <div class="px-6 py-4 bg-brand-blue text-white flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-teal-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+            <h3 class="text-sm font-bold">សេចក្តីសង្ខេបតម្រូវការស្នើសុំជាអក្សរ</h3>
+          </div>
+          <button onclick="closeTextDocModal()" class="p-1 rounded-lg text-blue-200 hover:text-white hover:bg-white/10">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+          </button>
+        </div>
+        <div class="p-6 max-h-[70vh] overflow-y-auto space-y-4">
+          <div id="textDocPreviewBox" class="p-5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-800 leading-relaxed whitespace-pre-line font-sans"></div>
+        </div>
+        <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-3">
+          <button onclick="closeTextDocModal()" class="px-4 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 text-xs font-semibold">បិទ</button>
+          <button onclick="copySummaryText()" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-brand-blue hover:bg-brand-blueDark text-white text-xs font-semibold">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+            <span>ចម្លងអត្ថបទ (Copy)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL FOR VISUAL WORKFLOW ("រំហូរជារូបភាព") -->
+    <div id="flowModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center p-4">
+      <div onclick="closeFlowModal()" class="fixed inset-0 bg-slate-900/45 backdrop-blur-[1px]"></div>
+      <div class="relative bg-white rounded-xl border border-slate-200 shadow-2xl w-full max-w-4xl overflow-hidden z-10">
+        <div class="px-6 py-4 bg-brand-blue text-white flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2 py-0.5 rounded bg-brand-teal text-xs font-bold">រំហូរការងារ</span>
+            <h3 id="flowModalTitle" class="text-sm font-bold">ដំណាក់កាលស្នើសុំអាជ្ញាបណ្ណ និងវិញ្ញាបនបត្រ</h3>
+          </div>
+          <button onclick="closeFlowModal()" class="p-1 rounded-lg text-blue-200 hover:text-white hover:bg-white/10">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+          </button>
+        </div>
+        <div class="p-6 max-h-[75vh] overflow-y-auto bg-brand-canvas">
+          <div id="flowStepsContainer" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        </div>
+        <div class="px-6 py-3.5 bg-white border-t border-slate-200 flex items-center justify-between">
+          <span class="text-xs text-slate-500">ដំណាក់កាលអាចធ្វើឡើងស្របគ្នាតាមប្រព័ន្ធ Single Portal</span>
+          <button onclick="closeFlowModal()" class="px-4 py-2 rounded-lg bg-brand-blue hover:bg-brand-blueDark text-white text-xs font-semibold">យល់ព្រម និងបិទ</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 4: ផ្នែកទី ៣៖ សំណុំឯកសារតម្រូវ រយៈពេល និងកម្រៃសេវា (image_fad42c) -->
+    <!-- ===================================================================== -->
+    <section id="view-documents" class="hidden animate-view">
+      <!-- Top Back Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <button onclick="navigateTo('home')" class="inline-flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-[#14532d] bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-xs">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+          ត្រឡប់ទៅផ្ទាំងដើម
+        </button>
+        <div class="flex items-center gap-2">
+          <button onclick="navigateTo('requirements')" class="text-xs font-bold text-[#78350f] bg-[#fdf5f0] hover:bg-amber-100 border border-amber-200 px-3.5 py-1.5 rounded-xl transition">
+            ← តម្រូវការតាមប្រភេទអាជីវកម្ម
+          </button>
+          <span class="text-xs font-bold text-[#14532d] bg-[#f2faf3] border border-emerald-200 px-3.5 py-1.5 rounded-full">
+            ផ្នែកទី ៣ • សំណុំឯកសារ &amp; តារាង Menu
+          </span>
+        </div>
+      </div>
+
+      <!-- Soft Mint Green Header Banner (matching image_fad42c.png) -->
+      <div class="bg-[#f2faf3] rounded-3xl border-2 border-emerald-200/90 p-6 sm:p-8 shadow-sm mb-8">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-[#14532d]">
+              សំណុំឯកសារតម្រូវ រយៈពេល និងកម្រៃសេវា តាមការស្នើសុំ
+            </h2>
+            <p class="text-xs sm:text-sm text-emerald-900/80 mt-1">
+              ផ្អែកតាមតារាង Menu មុខសេវាសម្រាប់សាប៊ូ (Sheet 15.11.26) — ចុចលើមុខសេវានីមួយៗ ដើម្បីបើកបញ្ជីផ្ទៀងផ្ទាត់ និងតំណភ្ជាប់ Canva/Drive
+            </p>
+          </div>
+
+          <!-- View Toggle: View A (ទម្រង់ ៣+១+N) vs View B (តារាង Menu មុខសេវាពេញលេញ A & B) -->
+          <div class="inline-flex p-1.5 rounded-2xl bg-white border border-emerald-200 shadow-xs self-start lg:self-auto">
+            <button id="btnViewCols" onclick="switchDocSubView('cols')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#14532d] text-white shadow-xs transition">
+              ទម្រង់ “៣ + ១ + N”
+            </button>
+            <button id="btnViewTable" onclick="switchDocSubView('table')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-[#14532d] transition">
+              តារាង Menu មុខសេវាពេញលេញ (A &amp; B)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW A: ទម្រង់ "៣ + ១ + N" 3-Column Layout (matching image_fad42c.png) -->
+      <div id="subViewCols" class="bg-[#f2faf3]/60 rounded-3xl border border-emerald-200/70 p-5 sm:p-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+          
+          <!-- Column 1: ទម្រង់ “៣” -->
+          <div class="bg-white rounded-3xl border-2 border-emerald-200/80 shadow-sm overflow-hidden">
+            <div class="bg-[#f2faf3] border-b border-emerald-200/80 px-6 py-4 flex items-center justify-between">
+              <div>
+                <span class="text-[11px] font-bold text-emerald-800 block">ដំណាក់កាលចុះបញ្ជីរួម</span>
+                <h3 class="text-xl font-bold text-[#14532d]">ទម្រង់ “៣”</h3>
+              </div>
+              <span class="w-9 h-9 rounded-xl bg-[#14532d] text-white font-bold flex items-center justify-center shadow-xs">៣</span>
+            </div>
+            <div id="colForm3" class="p-5 space-y-3"></div>
+          </div>
+
+          <!-- Column 2: ទម្រង់ “១” -->
+          <div class="bg-white rounded-3xl border-2 border-emerald-200/80 shadow-sm overflow-hidden">
+            <div class="bg-[#f2faf3] border-b border-emerald-200/80 px-6 py-4 flex items-center justify-between">
+              <div>
+                <span class="text-[11px] font-bold text-emerald-800 block">ដំណាក់កាលអនុញ្ញាតបង្កើត</span>
+                <h3 class="text-xl font-bold text-[#14532d]">ទម្រង់ “១”</h3>
+              </div>
+              <span class="w-9 h-9 rounded-xl bg-[#14532d] text-white font-bold flex items-center justify-center shadow-xs">១</span>
+            </div>
+            <div id="colForm1" class="p-5 space-y-3"></div>
+          </div>
+
+          <!-- Column 3: ទម្រង់ “N” -->
+          <div class="bg-white rounded-3xl border-2 border-emerald-200/80 shadow-sm overflow-hidden">
+            <div class="bg-[#f2faf3] border-b border-emerald-200/80 px-6 py-4 flex items-center justify-between">
+              <div>
+                <span class="text-[11px] font-bold text-emerald-800 block">អាជ្ញាបណ្ណប្រតិបត្តិការ &amp; ផលិតផល</span>
+                <h3 class="text-xl font-bold text-[#14532d]">ទម្រង់ “N”</h3>
+              </div>
+              <span class="w-9 h-9 rounded-xl bg-[#14532d] text-white font-bold flex items-center justify-center shadow-xs">N</span>
+            </div>
+            <div id="colFormN" class="p-5 space-y-3"></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- VIEW B: តារាង Menu មុខសេវាពេញលេញ (A & B) from Sheet 15.11.26 -->
+      <div id="subViewTable" class="hidden space-y-8 animate-view">
+        <!-- Part A: Individual Services A.1 - A.10 -->
+        <div class="bg-white rounded-3xl border-2 border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-[#0c4a6e] px-6 py-4 text-white flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold text-sky-200 uppercase tracking-wider">តារាង Menu មុខសេវាសម្រាប់ សាប៊ូ (Sheet 15.11.26)</span>
+              <h3 class="text-lg font-bold">ផ្នែក A៖ មុខសេវាចុះបញ្ជី និងអាជ្ញាបណ្ណ (A.1 – A.10)</h3>
+            </div>
+            <span class="text-xs bg-white/15 px-3 py-1 rounded-full font-semibold">ចុចលើឈ្មោះសេវា ដើម្បីបើក Modal លម្អិត</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[1020px]">
+              <thead>
+                <tr class="bg-slate-100 border-b border-slate-200 text-xs font-bold text-slate-700">
+                  <th class="py-3.5 px-4">កូដ</th>
+                  <th class="py-3.5 px-4">ឈ្មោះមុខសេវា</th>
+                  <th class="py-3.5 px-4">ទម្រង់</th>
+                  <th class="py-3.5 px-4">ក្រសួង/ស្ថាប័ន</th>
+                  <th class="py-3.5 px-4">រយៈពេល</th>
+                  <th class="py-3.5 px-4 bg-[#f2f8fb] text-[#0c4a6e]">កម្រៃ (សហគ្រាសធុនតូច)</th>
+                  <th class="py-3.5 px-4 bg-[#fdf5f0] text-[#78350f]">កម្រៃ (សហគ្រាសធុនមធ្យម)</th>
+                  <th class="py-3.5 px-4 text-center">តំណភ្ជាប់ Canva</th>
+                </tr>
+              </thead>
+              <tbody id="tablePartABody" class="divide-y divide-slate-200 text-xs sm:text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Part B: Packages B.1 - B.4 -->
+        <div class="bg-white rounded-3xl border-2 border-emerald-200 shadow-sm overflow-hidden">
+          <div class="bg-[#14532d] px-6 py-4 text-white flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold text-emerald-200 uppercase tracking-wider">កញ្ចប់សេវាចុះបញ្ជីរួមបញ្ចូលគ្នា</span>
+              <h3 class="text-lg font-bold">ផ្នែក B៖ សេវាជាកញ្ចប់ (Package B.1 – B.4)</h3>
+            </div>
+            <span class="text-xs bg-white/15 px-3 py-1 rounded-full font-semibold">គម្រោងសាប៊ូ</span>
+          </div>
+          <div id="tablePartBGrid" class="p-6 grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE DETAIL MODAL (Checklist, Fees/Timeline, Canva/Drive Links) -->
+  <!-- ===================================================================== -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modalTitle" role="dialog" aria-modal="true">
+    <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity" onclick="closeDetailModal()"></div>
+
+    <div class="flex min-h-full items-center justify-center p-3 sm:p-6">
+      <div class="relative w-full max-w-4xl bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden animate-view">
+        
+        <!-- Modal Header -->
+        <div class="bg-gradient-to-r from-[#0c4a6e] to-sky-700 px-6 py-5 text-white flex items-start justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span id="modalCodeFormBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-md bg-white/20 text-white">A.1 • ទម្រង់ “៣”</span>
+              <span id="modalMinistryBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-sky-300/20 text-sky-100">ក្រសួង/ស្ថាប័ន</span>
+            </div>
+            <h3 id="modalTitle" class="text-lg sm:text-2xl font-bold leading-snug">
+              ចំណងជើងមុខសេវា
+            </h3>
+          </div>
+          <button onclick="closeDetailModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition focus:outline-none" aria-label="បិទផ្ទាំង">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <!-- 3 Modal Tabs -->
+        <div class="px-6 pt-3 bg-slate-50 border-b border-slate-200 flex items-center gap-2 overflow-x-auto">
+          <button id="mTabBtnChecklist" onclick="switchModalTab('checklist')" class="px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-[#0c4a6e] text-[#0c4a6e] whitespace-nowrap flex items-center gap-1.5 transition">
+            <span>១. ឯកសារតម្រូវ (Checklist)</span>
+            <span id="modalProgressPill" class="text-[11px] px-2 py-0.5 rounded-full bg-sky-100 text-[#0c4a6e]">០/៥</span>
+          </button>
+          <button id="mTabBtnFees" onclick="switchModalTab('fees')" class="px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition">
+            ២. រយៈពេល និងកម្រៃសេវា
+          </button>
+          <button id="mTabBtnVisual" onclick="switchModalTab('visual')" class="px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition">
+            ៣. គំរូរូបភាព និងតំណភ្ជាប់ Canva / Drive
+          </button>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="p-6 max-h-[62vh] overflow-y-auto">
+          
+          <!-- TAB 1: ឯកសារតម្រូវ (Checklist) -->
+          <div id="mTabPanelChecklist" class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <p class="text-xs sm:text-sm text-slate-600">
+                សូមធីក (✓) ដើម្បីផ្ទៀងផ្ទាត់ឯកសារតម្រូវបឋម និងឯកសារបន្ទាប់បន្សំ៖
+              </p>
+              <button onclick="toggleAllModalDocs()" class="text-xs font-bold text-[#0c4a6e] hover:underline">
+                ជ្រើសរើស / ដកចេញទាំងអស់
+              </button>
+            </div>
+            <div id="modalChecklistList" class="space-y-2.5"></div>
+            <div id="modalNoteBox" class="mt-4 p-4 rounded-2xl bg-[#fdf5f0] border border-amber-200 text-xs sm:text-sm text-[#78350f]"></div>
+          </div>
+
+          <!-- TAB 2: រយៈពេល និងកម្រៃសេវា -->
+          <div id="mTabPanelFees" class="hidden space-y-5">
+            <div class="bg-[#f2faf3] border border-emerald-200 rounded-2xl p-4 flex items-center justify-between">
+              <span class="text-sm font-bold text-[#14532d]">រយៈពេលផ្តល់សេវាផ្លូវការ៖</span>
+              <span id="modalFeeTabDuration" class="text-base sm:text-lg font-bold text-[#14532d]">២ ថ្ងៃធ្វើការ</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Small Enterprise Card -->
+              <div class="rounded-2xl border-2 border-sky-200 bg-[#f2f8fb] p-5">
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#0c4a6e] text-white inline-block mb-3">
+                  សហគ្រាសធុនតូច (Small)
+                </span>
+                <div id="modalFeeSmallBreakdown" class="space-y-2 text-sm text-slate-800"></div>
+              </div>
+
+              <!-- Medium Enterprise Card -->
+              <div class="rounded-2xl border-2 border-amber-200 bg-[#fdf5f0] p-5">
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#78350f] text-white inline-block mb-3">
+                  សហគ្រាសធុនមធ្យម (Medium)
+                </span>
+                <div id="modalFeeMediumBreakdown" class="space-y-2 text-sm text-slate-800"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: គំរូរូបភាព និងតំណភ្ជាប់ Canva / Drive -->
+          <div id="mTabPanelVisual" class="hidden space-y-5">
+            <!-- External Links Bar -->
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+              <p class="text-xs font-bold text-slate-600 mb-3">តំណភ្ជាប់ឯកសារផ្លូវការពីតារាង Menu (បើកក្នុងផ្ទាំងថ្មី)៖</p>
+              <div id="modalResourceLinks" class="flex flex-wrap gap-2.5"></div>
+            </div>
+
+            <!-- Visual Certificate Preview Cards -->
+            <div id="modalVisualPreviewGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-5"></div>
+          </div>
+
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <button onclick="copyChecklistSummary()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-xs sm:text-sm font-bold text-slate-700 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+            <span>ចម្លងបញ្ជីឯកសារ (Copy)</span>
+          </button>
+          <button onclick="closeDetailModal()" class="px-6 py-2.5 rounded-xl bg-[#0c4a6e] hover:bg-sky-900 text-white text-xs sm:text-sm font-bold shadow-xs transition">
+            រួចរាល់ / បិទ
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden">
+    <div class="bg-[#0c4a6e] text-white px-4 py-3 rounded-2xl shadow-xl border border-sky-400/30 flex items-center gap-2.5 text-xs sm:text-sm font-bold">
+      <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+      <span id="toastText">បានចម្លងបញ្ជីឯកសារដោយជោគជ័យ!</span>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-auto py-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>ប្រព័ន្ធគំរូ (Prototype) • ព័ត៌មានពាក់ព័ន្ធនឹងការចុះបញ្ជី (គម្រោងសាប៊ូ)</span>
+      <span>អ.ស.ត.ម. (SME CU) • ទិន្នន័យយោង Sheet 15.11.26</span>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. EXACT DATA FROM EXCEL SPREADSHEET "តារាង Menu មុខសេវាសម្រាប់ សាប៊ូ.xlsx" (Sheet 15.11.26)
+    // =========================================================================
+    const SERVICES = {
+      A1: {
+        id: 'A1',
+        code: 'A.1',
+        form: 'ទម្រង់ “៣”',
+        formKey: '3',
+        title: 'ការចុះបញ្ជីអាជីវកម្ម',
+        ministry: 'MoC, GDT, MLVT (ក្រសួងពាណិជ្ជកម្ម • ពន្ធដារ • ការងារ)',
+        timeline: '២ ថ្ងៃធ្វើការ',
+        feeSmallDisplay: 'ឯកបុគ្គល 545,000 ៛ | សហកម្មសិទ្ធិ 1,375,000 ៛',
+        feeMediumDisplay: 'ឯកបុគ្គល 1,325,000 ៛ | សហកម្មសិទ្ធិ 2,155,000 ៛',
+        fees: {
+          small: { sole: 545000, jv: 1375000 },
+          medium: { sole: 1325000, jv: 2155000 }
+        },
+        links: {
+          sample: 'https://canva.link/y6x7lr23aehpnfc',
+          textFlow: 'https://canva.link/zgbtqfzq7azdl89',
+          visualFlow: 'https://canva.link/a384g3xlq6s6ylz'
+        },
+        note: 'ចុះបញ្ជីតែម្តងឆ្លងកាត់ ៣ ស្ថាប័ន (ក្រសួងពាណិជ្ជកម្ម អគ្គនាយកដ្ឋានពន្ធដារ និងក្រសួងការងារ) តាមថ្នាលតែមួយ។',
+        docs: [
+          'អត្តសញ្ញាណប័ណ្ណសញ្ជាតិខ្មែរ ឬលិខិតឆ្លងដែនរបស់ម្ចាស់/អភិបាល (មានសុពលភាព)',
+          'រូបថតផ្ទៃពណ៌ស ទំហំ ៤x៦ (ថតមិនលើសពី ៣ ខែ)',
+          'ឯកសារបញ្ជាក់ទីតាំងអាជីវកម្ម (ប្លង់កម្មសិទ្ធិ ឬកិច្ចសន្យាជួលទីតាំង)',
+          'លក្ខន្តិកៈក្រុមហ៊ុន (សម្រាប់ទម្រង់សហកម្មសិទ្ធិ / ក្រុមហ៊ុន)',
+          'ព័ត៌មានគណនីធនាគារក្នុងស្រុក (សម្រាប់ភ្ជាប់ប្រព័ន្ធពន្ធដារ)'
+        ],
+        samples: [
+          { title: 'វិញ្ញាបនបត្របញ្ជាក់ការចុះឈ្មោះបញ្ជីពាណិជ្ជកម្ម', issuer: 'ក្រសួងពាណិជ្ជកម្ម (MoC)', code: 'MOC-A1', color: 'sky' },
+          { title: 'វិញ្ញាបនបត្រចុះបញ្ជីពន្ធដារ និងបណ្ណប៉ាតង់', issuer: 'អគ្គនាយកដ្ឋានពន្ធដារ (GDT)', code: 'GDT-A1', color: 'emerald' }
+        ]
+      },
+      A2: {
+        id: 'A2',
+        code: 'A.2',
+        form: 'ទម្រង់ “១”',
+        formKey: '1',
+        title: 'អាជ្ញាបណ្ណគោល (ប្រកាសបង្កើត)',
+        ministry: 'MISTI (ក្រសួងឧស្សាហកម្ម វិទ្យាសាស្ត្រ បច្ចេកវិទ្យា និងនវានុវត្តន៍)',
+        timeline: '៣ ថ្ងៃធ្វើការ',
+        feeSmallDisplay: '300,000 ៛',
+        feeMediumDisplay: '500,000 ៛',
+        fees: {
+          small: { sole: 300000, jv: 300000 },
+          medium: { sole: 500000, jv: 500000 }
+        },
+        links: {
+          sample: 'https://canva.link/4huylldkroostmz',
+          textFlow: 'https://canva.link/1ae3uduwsfhs17i',
+          visualFlow: 'https://canva.link/09qzz5ek5okbdhn'
+        },
+        note: 'សម្រាប់សហគ្រាស/សិប្បកម្មផលិតសាប៊ូក្នុងស្រុក ត្រូវស្នើសុំប្រកាសបង្កើតមុននឹងស្នើសុំវិញ្ញាបនបត្រដំណើរការសហគ្រាស (A.3)។',
+        docs: [
+          'ពាក្យស្នើសុំប្រកាសបង្កើតសហគ្រាស / សិប្បកម្ម',
+          'វិញ្ញាបនបត្រចុះបញ្ជីពាណិជ្ជកម្ម និងប៉ាតង់ (A.1)',
+          'ប្លង់ទីតាំង និងប្លង់បង្ហាញខ្សែសង្វាក់ផលិតកម្មសង្ខេប',
+          'បញ្ជីរាយនាមគ្រឿងចក្រ និងឧបករណ៍ផលិតកម្ម',
+          'អត្តសញ្ញាណប័ណ្ណម្ចាស់សហគ្រាស ឬអភិបាលក្រុមហ៊ុន'
+        ],
+        samples: [
+          { title: 'ប្រកាសស្តីពីការអនុញ្ញាតបង្កើតសហគ្រាស/សិប្បកម្ម', issuer: 'ក្រសួងឧស្សាហកម្ម វិទ្យាសាស្ត្រ បច្ចេកវិទ្យា និងនវានុវត្តន៍ (MISTI)', code: 'MISTI-A2', color: 'sky' }
+        ]
+      },
+      A3: {
+        id: 'A3',
+        code: 'A.3',
+        form: 'ទម្រង់ “N”',
+        formKey: 'N',
+        title: 'វិញ្ញាបនបត្រដំណើរការសហគ្រាស',
+        ministry: 'MISTI (ក្រសួងឧស្សាហកម្ម វិទ្យាសាស្ត្រ បច្ចេកវិទ្យា និងនវានុវត្តន៍)',
+        timeline: '៣ ថ្ងៃធ្វើការ',
+        feeSmallDisplay: '150,000 ៛',
+        feeMediumDisplay: '300,000 ៛',
+        fees: {
+          small: { sole: 150000, jv: 150000 },
+          medium: { sole: 300000, jv: 300000 }
+        },
+        links: {
+          sample: 'https://canva.link/me0eeslvo1fpsko',
+          textFlow: 'https://canva.link/3tx2887f1ot3jyk',
+          visualFlow: 'https://canva.link/g4xtfb244htxxfo'
+        },
+        note: 'ផ្តល់ជូនបន្ទាប់ពីទទួលបានប្រកាសបង្កើត (A.2) និងការចុះត្រួតពិនិត្យទីតាំងផលិតកម្មជាក់ស្តែង។',
+        docs: [
+          'ពាក្យស្នើសុំវិញ្ញាបនបត្រដំណើរការសហគ្រាស',
+          'ប្រកាសបង្កើតសហគ្រាស/សិប្បកម្ម (A.2)',
+          'វិញ្ញាបនបត្រចុះបញ្ជីពាណិជ្ជកម្ម និងប៉ាតង់ (A.1)',
+          'របាយការណ៍បច្ចេកទេសស្តីពីសុវត្ថិភាព និងការគ្រប់គ្រងសំណល់',
+          'រូបថតទីតាំងផលិតកម្ម និងឃ្លាំងស្តុកទំនិញ'
+        ],
+        samples: [
+          { title: 'វិញ្ញាបនបត្រដំណើរការសហគ្រាស / សិប្បកម្ម', issuer: 'MISTI', code: 'MISTI-A3', color: 'emerald' }
+        ]
+      },
+      A4: {
+        id: 'A4',
+        code: 'A.4',
+        form: 'ទម្រង់ “N”',
+        formKey: 'N',
+        title: 'ចុះបញ្ជីផលិតផល (ចបផ ក្នុងស្រុក)',
+        ministry: 'MISTI (វិទ្យាស្ថានស្តង់ដារកម្ពុជា - ISC)',
+        timeline: '៣ ថ្ងៃធ្វើការ',
+        feeSmallDisplay: '200,000 ៛',
+        feeMediumDisplay: '200,000 ៛',
+        fees: {
+          small: { sole: 200000, jv: 200000 },
+          medium: { sole: 200000, jv: 200000 }
+        },
+        links: {
+          sample: 'https://canva.link/aujqggggen2gxqa',
+          textFlow: 'https://canva.link/yk384octfrmnofj',
+          visualFlow: 'https://canva.link/dgmrs7cu8dykjjv'
+        },
+        note: 'សម្រាប់សាប៊ូមិនមែនគ្រឿងសម្អាង (សាប៊ូបោកខោអាវ សាប៊ូលាងចាន) ដែលផលិតក្នុងស្រុក។',
+        docs: [
+          'ពាក្យស្នើសុំចុះបញ្ជីផលិតផល (ចបផ)',
+          'វិញ្ញាបនបត្រដំណើរការសហគ្រាស/សិប្បកម្ម (A.3)',
+          'លទ្ធផលវិភាគគុណភាពផលិតផលពីមន្ទីរពិសោធន៍ទទួលស្គាល់',
+          'គំរូស្លាកសញ្ញាផលិតផល (Label) ជាភាសាខ្មែរ',
+          'រូបមន្តផ្សំ និងដំណើរការផលិតសង្ខេប'
+        ],
+        samples: [
+          { title: 'វិញ្ញាបនបត្រចុះបញ្ជីផលិតផល (ចបផ ក្នុងស្រុក)', issuer: 'MISTI - វិទ្យាស្ថានស្តង់ដារកម្ពុជា (ISC)', code: 'ISC-A4', color: 'sky' }
+        ]
+      },
+      A5: {
+        id: 'A5',
+        code: 'A.5',
+        form: 'ទម្រង់ “N”',
+        formKey: 'N',
+        title: 'ចុះបញ្ជីផលិតផល (ចបផ នាំចូល)',
+        ministry: 'MISTI (វិទ្យាស្ថានស្តង់ដារកម្ពុជា - ISC)',
+        timeline: '៣ ថ្ងៃធ្វើការ',
+        feeSmallDisplay: '200,000 ៛',
+        feeMediumDisplay: '200,000 ៛',
+        fees: {
+          small: { sole: 200000, jv: 200000 },
+          medium: { sole: 200000, jv: 200000 }
+        },
+        links: {
+          sample: 'https://canva.link/30g1rkda47ebigp',
+          textFlow: 'https://canva.link/wx1sk03r4xzewfi',
+          visualFlow: 'https://canva.link/rdd0requ95xsxdd'
+        },
+        note: 'សម្រាប់ក្រុមហ៊ុននាំចូលផលិតផលសាប៊ូមិនមែនគ្រឿងសម្អាង (សាប៊ូបោកខោអាវ សាប៊ូលាងចាន) ពីបរទេស។',
+        docs: [
+          'ពាក្យស្នើសុំចុះបញ្ជីផលិតផលនាំចូល (ចបផ)',
+          'វិញ្ញាបនបត្រចុះបញ្ជីពាណិជ្ជកម្ម និងប៉ាតង់នាំចូល (A.1)',
+          'វិញ្ញាបនបត្របញ្ជាក់គុណភាព ឬស្តង់ដារពីប្រទេសដើម (CoA / CoS)',
+          'លិខិតប្រគល់សិទ្ធិចែកចាយពីរោងចក្រផលិត (Authorization Letter)',
+          'គំរូស្លាកសញ្ញាផលិតផលមានបកប្រែជាភាសាខ្មែរ'
+        ],
+        samples: [
+          { title: 'វិញ្ញាបនបត្រចុះបញ្ជីផលិតផល (ចបផ នាំចូល)', issuer: 'MISTI - វិទ្យាស្ថានស្តង់ដារកម្ពុជា (ISC)', code: 'ISC-A5', color: 'sky' }
+        ]
+      },
+      A7: {
+        id: 'A7',
+        code: 'A.7',
+        form: 'ទម្រង់ “N”',
+        formKey: 'N',
+        title: 'អាជ្ញាបណ្ណផលិតគ្រឿងសម្អាង',
+        ministry: 'MoH (ក្រសួងសុខាភិបាល)',
+        timeline: '១០ ថ្ងៃធ្វើការ',
+        feeSmallDisplay: '4,000,000 ៛',
+        feeMediumDisplay: '4,000,000 ៛',
+        fees: {
+          small: { sole: 4000000, jv: 4000000 },
+          medium: { sole: 4000000, jv: 4000000 }
+        },
+        links: {
+          sample: 'https://canva.link/80rf7lnqebdvkrq',
+          textFlow: 'https://canva.link/6w7l545ipu2ci7g',
+          visualFlow: 'https://canva.link/6w7l545ipu2ci7g'
+        },
+        note: 'តម្រូវឱ្យមានឱសថការីទទួលខុសត្រូវបច្ចេកទេស និងទីតាំងផលិតស្របតាមស្តង់ដារ GMP គ្រឿងសម្អាងរបស់ក្រសួងសុខាភិបាល។',
+        docs: [
+          'ពាក្យស្នើសុំបើករោងចក្រ/សិប្បកម្មផលិតគ្រឿងសម្អាង',
+          'សញ្ញាបត្រឱសថការី និងលិខិតអនុញ្ញាតប្រកបវិជ្ជាជីវៈឱសថសាស្ត្រ',
+          'វិញ្ញាបនបត្រចុះបញ្ជីពាណិជ្ជកម្ម និងប៉ាតង់ (A.1)',
+          'ប្លង់ទីតាំងផលិតកម្ម ឃ្លាំងវត្ថុធាតុដើម និងបន្ទប់ពិសោធន៍',
+          'បញ្ជីឈ្មោះគ្រឿងម៉ាស៊ីន និងបុគ្គលិកបច្ចេកទេស'
+        ],
+        samples: [
+          { title: 'អាជ្ញាបណ្ណផលិតគ្រឿងសម្អាង', issuer: 'ក្រសួងសុខាភិបាល (MoH)', code: 'MOH-A7', color: 'amber' }
+        ]
+      },
+      A8: {
+        id: 'A8',
+        code: 'A.8',
+        form: 'ទម្រង់ “N”',
+        formKey: 'N',
+        title: 'វិញ្ញាបនបត្រប្រវេទន៍ (ផលិតផលក្នុងស្រុក)',
+        ministry: 'MoH (ក្រសួងសុខាភិបាល)',
+        timeline: '៤ - ៩ ថ្ងៃធ្វើការ',
+        feeSmallDisplay: '80,000 ៛',
+        feeMediumDisplay: '80,000 ៛',
+        fees: {
+          small: { sole: 80000, jv: 80000 },
+          medium: { sole: 80000, jv: 80000 }
+        },
+        links: {
+          sample: 'https://canva.link/8py549khvnea4u5',
+          textFlow: 'https://canva.link/qyfygiykfeyszl6',
+          visualFlow: 'https://canva.link/qyfygiykfeyszl6'
+        },
+        note: 'សម្រាប់ចុះប្រវេទន៍ផលិតផលសាប៊ូជាគ្រឿងសម្អាង (សាប៊ូដុសខ្លួន សាប៊ូលាងមុខ សាប៊ូកក់សក់) ដែលផលិតក្នុងស្រុក។',
+        docs: [
+          'ពាក្យស្នើសុំចុះប្រវេទន៍គ្រឿងសម្អាងក្នុងស្រុក',
+          'អាជ្ញាបណ្ណផលិតគ្រឿងសម្អាងដែលមានសុពលភាព (A.7)',
+          'តារាងរាយមុខសារធាតុផ្សំ (Ingredients List) គិតជាភាគរយ (%)',
+          'គំរូសំបកវេចខ្ចប់ និងស្លាកសញ្ញាផលិតផលជាភាសាខ្មែរ',
+          'លទ្ធផលតេស្តសុវត្ថិភាពផលិតផល'
+        ],
+        samples: [
+          { title: 'វិញ្ញាបនបត្រប្រវេទន៍គ្រឿងសម្អាង (ផលិតផលក្នុងស្រុក)', issuer: 'ក្រសួងសុខាភិបាល (MoH)', code: 'MOH-A8', color: 'emerald' }
+        ]
+      },
+      A9: {
+        id: 'A9',
+        code: 'A.9',
+        form: 'ទម្រង់ “N”',
+        formKey: 'N',
+        title: 'វិញ្ញាបនបត្រប្រវេទន៍ (ផលិតផលនាំចូល)',
+        ministry: 'MoH (ក្រសួងសុខាភិបាល)',
+        timeline: '៤ - ៩ ថ្ងៃធ្វើការ',
+        feeSmallDisplay: '80,000 ៛',
+        feeMediumDisplay: '80,000 ៛',
+        fees: {
+          small: { sole: 80000, jv: 80000 },
+          medium: { sole: 80000, jv: 80000 }
+        },
+        links: {
+          sample: 'https://canva.link/mkmc665o7vbrnpn',
+          textFlow: 'https://canva.link/isk9z8qdsfcx973',
+          visualFlow: 'https://canva.link/xnui5gl8z3luxsh'
+        },
+        note: 'សម្រាប់ផលិតផលសាប៊ូជាគ្រឿងសម្អាងនាំចូលពីបរទេស ត្រូវចុះប្រវេទន៍តាមមុខទំនិញនីមួយៗ។',
+        docs: [
+          'ពាក្យស្នើសុំចុះប្រវេទន៍គ្រឿងសម្អាងនាំចូល',
+          'លិខិតប្រគល់សិទ្ធិចែកចាយផ្តាច់មុខ ឬទូទៅពីក្រុមហ៊ុនផលិត (LOA)',
+          'វិញ្ញាបនបត្រអនុញ្ញាតលក់ដោយសេរី (Certificate of Free Sale - CFS)',
+          'តារាងរាយសារធាតុផ្សំ (Formula / Ingredients %)',
+          'គំរូស្លាកសញ្ញា និងការណែនាំប្រើប្រាស់ជាភាសាខ្មែរ'
+        ],
+        samples: [
+          { title: 'វិញ្ញាបនបត្រប្រវេទន៍គ្រឿងសម្អាង (ផលិតផលនាំចូល)', issuer: 'ក្រសួងសុខាភិបាល (MoH)', code: 'MOH-A9', color: 'emerald' }
+        ]
+      },
+      A10: {
+        id: 'A10',
+        code: 'A.10',
+        form: 'ទម្រង់ “N”',
+        formKey: 'N',
+        title: 'ការសុំអាជ្ញាបណ្ណនីហរ័ណ អាហរ័ណគ្រឿងសម្អាង',
+        ministry: 'MoH (ក្រសួងសុខាភិបាល)',
+        timeline: '១០ ថ្ងៃធ្វើការ',
+        feeSmallDisplay: '1,200,000 ៛',
+        feeMediumDisplay: '1,200,000 ៛',
+        fees: {
+          small: { sole: 1200000, jv: 1200000 },
+          medium: { sole: 1200000, jv: 1200000 }
+        },
+        links: {
+          sample: 'https://canva.link/plukg8by6kfto3m',
+          textFlow: 'https://canva.link/0ojo19kiuuzv2ci',
+          visualFlow: 'https://www.canva.com/design/DAHZZlQ8m8M/eGNcdhzlxezsOxhRTjKKIg/edit'
+        },
+        note: 'អាជ្ញាបណ្ណគ្រឹះស្ថានអាហរ័ណ នីហរ័ណគ្រឿងសម្អាង តម្រូវឱ្យមានឱសថការីទទួលខុសត្រូវបច្ចេកទេស និងឃ្លាំងស្តុកត្រឹមត្រូវ។',
+        docs: [
+          'ពាក្យស្នើសុំបើកគ្រឹះស្ថានអាហរ័ណ នីហរ័ណគ្រឿងសម្អាង',
+          'សញ្ញាបត្រឱសថការី និងលិខិតអនុញ្ញាតប្រកបវិជ្ជាជីវៈ',
+          'វិញ្ញាបនបត្របញ្ជាក់ការចុះបញ្ជីពាណិជ្ជកម្ម និងប៉ាតង់ (A.1)',
+          'ឯកសារបញ្ជាក់ទីតាំងការិយាល័យ និងឃ្លាំងស្តុកទំនិញ',
+          'រូបថត និងអត្តសញ្ញាណប័ណ្ណម្ចាស់គ្រឹះស្ថាន'
+        ],
+        samples: [
+          { title: 'អាជ្ញាបណ្ណគ្រឹះស្ថាននីហរ័ណ អាហរ័ណគ្រឿងសម្អាង', issuer: 'ក្រសួងសុខាភិបាល (MoH)', code: 'MOH-A10', color: 'amber' }
+        ]
+      }
+    };
+
+    const PACKAGES = {
+      B1: {
+        id: 'B1',
+        code: 'B.1',
+        title: 'សុំការនាំចូល ផលិតផលសាប៊ូ (មិនមែនជាគ្រឿងសម្អាង)',
+        formula: '3 + ចបផ (A.1 + A.5)',
+        components: ['A1', 'A5'],
+        timeline: '៥ ថ្ងៃធ្វើការ',
+        fees: {
+          small: { sole: 745000, jv: 1575000 },
+          medium: { sole: 1525000, jv: 2355000 }
+        },
+        note: 'កញ្ចប់ B.1 គណនាពី A.1 (ចុះបញ្ជីអាជីវកម្ម) + A.5 (ចបផ នាំចូល)។',
+        links: {
+          textFlow: 'https://canva.link/wx1sk03r4xzewfi',
+          visualFlow: 'https://canva.link/rdd0requ95xsxdd',
+          sample: 'https://canva.link/30g1rkda47ebigp'
+        }
+      },
+      B2: {
+        id: 'B2',
+        code: 'B.2',
+        title: 'សុំការនាំចូល ផលិតផលសាប៊ូ (ជាគ្រឿងសម្អាង)',
+        formula: '3 + ប្រវេទន៍ + នីហរ័ណអាហរ័ណ (A.1 + A.9 + A.10)',
+        components: ['A1', 'A10', 'A9'],
+        timeline: '១៦ - ២១ ថ្ងៃធ្វើការ',
+        fees: {
+          small: { sole: 1825000, jv: 2655000 },
+          medium: { sole: 2605000, jv: 3435000 }
+        },
+        note: 'កញ្ចប់ B.2 គណនាពី A.1 (ចុះបញ្ជីអាជីវកម្ម) + A.10 (អាជ្ញាបណ្ណនីហរ័ណ អាហរ័ណគ្រឿងសម្អាង) + A.9 (ប្រវេទន៍នាំចូល)។',
+        links: {
+          textFlow: 'https://canva.link/0ojo19kiuuzv2ci',
+          visualFlow: 'https://www.canva.com/design/DAHZZlQ8m8M/eGNcdhzlxezsOxhRTjKKIg/edit',
+          sample: 'https://canva.link/plukg8by6kfto3m'
+        }
+      },
+      B3: {
+        id: 'B3',
+        code: 'B.3',
+        title: 'សុំការផលិតសាប៊ូ ក្នុងស្រុក (មិនមែនជាគ្រឿងសម្អាង)',
+        formula: '3 + 1 + N1 (A.1 + A.2 + A.3 + A.4)',
+        components: ['A1', 'A2', 'A3', 'A4'],
+        timeline: '១១ ថ្ងៃធ្វើការ',
+        fees: {
+          small: { sole: 1195000, jv: 2025000 },
+          medium: { sole: 2325000, jv: 3155000 }
+        },
+        note: 'កញ្ចប់ផ្លូវការ B.3 សម្រាប់ផលិតសាប៊ូក្នុងស្រុក (មិនមែនគ្រឿងសម្អាង) ឆ្លងកាត់ MISTI។',
+        links: {
+          textFlow: 'https://drive.google.com/file/d/1-FSg0OkE57B1dn9my2WAHOprSXDuCr4X/view',
+          visualFlow: 'https://canva.link/rt69rus4lrqwuyf',
+          sample: 'https://canva.link/rt69rus4lrqwuyf'
+        }
+      },
+      B4: {
+        id: 'B4',
+        code: 'B.4',
+        title: 'សុំការផលិតសាប៊ូ ក្នុងស្រុក (ជាគ្រឿងសម្អាង)',
+        formula: '3 + 1 + N1 + N2 (A.1 + A.2 + A.3 + A.7 + A.8)',
+        components: ['A1', 'A2', 'A3', 'A7', 'A8'],
+        timeline: '២៥ - ៣០ ថ្ងៃធ្វើការ',
+        fees: {
+          small: { sole: 5275000, jv: 6105000 },
+          medium: { sole: 6405000, jv: 7235000 }
+        },
+        note: 'កញ្ចប់ផ្លូវការ B.4 សម្រាប់ផលិតសាប៊ូក្នុងស្រុក (ជាគ្រឿងសម្អាង) ឆ្លងកាត់ MISTI និង MoH។',
+        links: {
+          textFlow: 'https://drive.google.com/file/d/1-FSg0OkE57B1dn9my2WAHOprSXDuCr4X/view',
+          visualFlow: 'https://canva.link/rt69rus4lrqwuyf',
+          sample: 'https://canva.link/rt69rus4lrqwuyf'
+        }
+      }
+    };
+
+    // Application State
+    let state = {
+      currentView: 'home',
+      detectedSize: 'small', // 'small' | 'medium'
+      activeModalData: null, // service or package object
+      checkedItems: {}
+    };
+
+    // =========================================================================
+    // 2. KHMER NUMBER & CURRENCY FORMATTING UTILITIES
+    // =========================================================================
+    const KH_DIGITS = ['០', '១', '២', '៣', '៤', '៥', '៦', '៧', '៨', '៩'];
+
+    function toKhmerNum(val) {
+      return String(val).replace(/\d/g, d => KH_DIGITS[Number(d)]);
+    }
+
+    function formatCommas(num) {
+      return Number(num || 0).toLocaleString('en-US');
+    }
+
+    function formatKhmerRiel(num) {
+      return `${toKhmerNum(formatCommas(num))} ៛`;
+    }
+
+    // =========================================================================
+    // 3. NAVIGATION & ROUTING
+    // =========================================================================
+    function navigateTo(view) {
+      state.currentView = view;
+      ['home', 'size', 'requirements', 'documents'].forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== view);
+      });
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-nav') === view;
+        if (isCurrent) {
+          btn.classList.add('bg-[#0c4a6e]', 'text-white', 'shadow-xs');
+          btn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+        } else {
+          btn.classList.remove('bg-[#0c4a6e]', 'text-white', 'shadow-xs');
+          btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+        }
+      });
+
+      const mobileHomeBtn = document.getElementById('mobileHomeBtn');
+      if (mobileHomeBtn) {
+        mobileHomeBtn.classList.toggle('hidden', view === 'home');
+      }
+
+      if (view === 'requirements') {
+        renderRequirements();
+      } else if (view === 'documents') {
+        renderDocumentsCols();
+        renderFullMenuTables();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function jumpToPackage(operation, product) {
+      const sizeEl = document.getElementById('selectSize');
+      const opEl = document.getElementById('selectOperation');
+      const prodEl = document.getElementById('selectProduct');
+      if (sizeEl) sizeEl.value = state.detectedSize === 'other' ? 'large' : (state.detectedSize || 'small');
+      if (opEl) opEl.value = operation === 'import' ? 'importer' : 'manufacturer';
+      if (prodEl) prodEl.value = 'cosmetic';
+      navigateTo('requirements');
+    }
+
+    // =========================================================================
+    // 4. VIEW 2: BUSINESS SIZE CALCULATOR (ផ្នែកទី ១)
+    // =========================================================================
+    function handleRevenueInput(inputEl) {
+      const rawDigits = inputEl.value.replace(/[^\d]/g, '');
+      if (!rawDigits) {
+        inputEl.value = '';
+      } else {
+        inputEl.value = Number(rawDigits).toLocaleString('en-US');
+      }
+      calculateBusinessSize();
+    }
+
+    function applySizePreset(staff, revenueKhr) {
+      document.getElementById('staffInput').value = staff;
+      document.getElementById('revenueInput').value = Number(revenueKhr).toLocaleString('en-US');
+      calculateBusinessSize();
+    }
+
+    function resetSizeCalculator() {
+      document.getElementById('staffInput').value = '';
+      document.getElementById('revenueInput').value = '';
+      document.getElementById('staffHelperText').textContent = 'បញ្ចូលចំនួនបុគ្គលិកសរុប (ឧ. 10)';
+      document.getElementById('revenueHelperText').textContent = 'បញ្ចូលផលរបរប្រចាំឆ្នាំគិតជារៀល (អត្រាប្តូរប្រាក់យោង៖ ១ ដុល្លារ ≈ ៤,០០០ រៀល)';
+      document.getElementById('classificationStatusBadge').textContent = 'រង់ចាំការបញ្ចូលទិន្នន័យ';
+      document.getElementById('classificationStatusBadge').className = 'text-xs font-bold px-3 py-1 rounded-full bg-white text-slate-600 border border-slate-200';
+      highlightSizePills(null);
+    }
+
+    function selectManualSize(sizeKey) {
+      state.detectedSize = sizeKey;
+      highlightSizePills(sizeKey);
+      const badge = document.getElementById('classificationStatusBadge');
+
+      if (sizeKey === 'small') {
+        badge.textContent = 'បានជ្រើសរើស៖ សហគ្រាសធុនតូច';
+        badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-sky-100 text-[#0c4a6e]';
+      } else if (sizeKey === 'medium') {
+        badge.textContent = 'បានជ្រើសរើស៖ សហគ្រាសធុនមធ្យម';
+        badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-[#78350f]';
+      } else {
+        badge.textContent = 'បានជ្រើសរើស៖ មិនស្ថិតក្នុងខ្នាតសហគ្រាសធុនតូច ឬមធ្យម';
+        badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-rose-100 text-rose-800';
+      }
+    }
+
+    function updateSizeRuleDescriptions(businessType) {
+      const smallDesc = document.getElementById('pillSmallDesc');
+      const mediumDesc = document.getElementById('pillMediumDesc');
+      const otherDesc = document.getElementById('pillOtherDesc');
+      if (!smallDesc || !mediumDesc || !otherDesc) return;
+
+      if (businessType === 'distribution') {
+        // សេវាកម្មនិងពាណិជ្ជកម្ម
+        smallDesc.textContent = 'បុគ្គលិក ៥–១៩៩ នាក់ និងផលរបរ ២៥០–១,០០០ លានរៀល';
+        mediumDesc.textContent = 'បុគ្គលិក ៥–១៩៩ នាក់ និងផលរបរ > ១,០០០–៦,០០០ លានរៀល';
+        otherDesc.textContent = 'បុគ្គលិក < ៥ ឬ > ១៩៩ នាក់ ឬផលរបរ < ២៥០ ឬ > ៦,០០០ លានរៀល';
+      } else {
+        // ឧស្សាហកម្មនិងកសិកម្ម (ផលិតសាប៊ូ)
+        smallDesc.textContent = 'បុគ្គលិក ៥–១៩៩ នាក់ និងផលរបរ ២៥០–១,៦០០ លានរៀល';
+        mediumDesc.textContent = 'បុគ្គលិក ៥–១៩៩ នាក់ និងផលរបរ > ១,៦០០–៨,០០០ លានរៀល';
+        otherDesc.textContent = 'បុគ្គលិក < ៥ ឬ > ១៩៩ នាក់ ឬផលរបរ < ២៥០ ឬ > ៨,០០០ លានរៀល';
+      }
+    }
+
+    function calculateBusinessSize() {
+      const businessTypeEl = document.getElementById('businessTypeInput');
+      const businessType = businessTypeEl ? businessTypeEl.value : 'manufacturing';
+      updateSizeRuleDescriptions(businessType);
+
+      const staffStr = document.getElementById('staffInput').value.trim();
+      const revStr = document.getElementById('revenueInput').value.replace(/[^\d]/g, '');
+
+      const hasStaff = staffStr !== '';
+      const hasRev = revStr !== '';
+
+      const staff = hasStaff ? Number(staffStr) : 0;
+      const rev = hasRev ? Number(revStr) : 0;
+
+      if (hasStaff) {
+        document.getElementById('staffHelperText').textContent = `ចំនួនបុគ្គលិក៖ ${toKhmerNum(staff)} នាក់`;
+      } else {
+        document.getElementById('staffHelperText').textContent = 'បញ្ចូលចំនួនបុគ្គលិកសរុប (ឧ. 10)';
+      }
+
+      if (hasRev) {
+        const usdApprox = Math.round(rev / 4000);
+        document.getElementById('revenueHelperText').textContent = `ស្មើនឹង៖ ${toKhmerNum(formatCommas(rev))} រៀល (≈ $${formatCommas(usdApprox)} USD)`;
+      } else {
+        document.getElementById('revenueHelperText').textContent = 'បញ្ចូលផលរបរប្រចាំឆ្នាំគិតជារៀល (អត្រាប្តូរប្រាក់យោង៖ ១ ដុល្លារ ≈ ៤,០០០ រៀល)';
+      }
+
+      if (!hasStaff && !hasRev) {
+        resetSizeCalculator();
+        return;
+      }
+
+      // Classification Rules (in KHR):
+      // ឧស្សាហកម្មនិងកសិកម្ម (ផលិតសាប៊ូ):
+      //   Small:  staff 5-199, turnover 250M - 1,600M KHR
+      //   Medium: staff 5-199, turnover > 1,600M - 8,000M KHR
+      // សេវាកម្មនិងពាណិជ្ជកម្ម (ចែកចាយ / លក់ដុំ-រាយសាប៊ូ):
+      //   Small:  staff 5-199, turnover 250M - 1,000M KHR
+      //   Medium: staff 5-199, turnover > 1,000M - 6,000M KHR
+      const minStaff = 5;
+      const maxStaff = 199;
+      const minRev = 250000000;
+      const smallMaxRev = businessType === 'distribution' ? 1000000000 : 1600000000;
+      const medMaxRev = businessType === 'distribution' ? 6000000000 : 8000000000;
+
+      const badge = document.getElementById('classificationStatusBadge');
+
+      // If only staff is entered and within valid SME range, wait for turnover to distinguish Small vs Medium
+      if (hasStaff && !hasRev) {
+        if (staff < minStaff || staff > maxStaff) {
+          state.detectedSize = 'other';
+          highlightSizePills('other');
+          badge.textContent = 'លទ្ធផល៖ មិនស្ថិតក្នុងខ្នាតសហគ្រាសធុនតូច ឬមធ្យម';
+          badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-rose-100 text-rose-800';
+        } else {
+          highlightSizePills(null);
+          badge.textContent = 'សូមបញ្ចូលផលរបរប្រចាំឆ្នាំ ដើម្បីកំណត់តូច ឬមធ្យម';
+          badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-600';
+        }
+        return;
+      }
+
+      const staffOutOfRange = hasStaff && (staff < minStaff || staff > maxStaff);
+      const revOutOfRange = rev < minRev || rev > medMaxRev;
+
+      let detected;
+      if (staffOutOfRange || revOutOfRange) {
+        detected = 'other';
+      } else if (rev <= smallMaxRev) {
+        detected = 'small';
+      } else {
+        detected = 'medium';
+      }
+      state.detectedSize = detected;
+
+      highlightSizePills(detected);
+
+      if (detected === 'small') {
+        badge.textContent = 'លទ្ធផល៖ សហគ្រាសធុនតូច';
+        badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-sky-100 text-[#0c4a6e]';
+      } else if (detected === 'medium') {
+        badge.textContent = 'លទ្ធផល៖ សហគ្រាសធុនមធ្យម';
+        badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-[#78350f]';
+      } else {
+        badge.textContent = 'លទ្ធផល៖ មិនស្ថិតក្នុងខ្នាតសហគ្រាសធុនតូច ឬមធ្យម';
+        badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-rose-100 text-rose-800';
+      }
+    }
+
+    function highlightSizePills(activeKey) {
+      const resultSection = document.getElementById('sizeResultSection');
+      const cardSmall = document.getElementById('pillCardSmall');
+      const cardMedium = document.getElementById('pillCardMedium');
+      const cardOther = document.getElementById('pillCardOther');
+      const checkSmall = document.getElementById('pillSmallCheck');
+      const checkMedium = document.getElementById('pillMediumCheck');
+      const checkOther = document.getElementById('pillOtherCheck');
+      const titleSmall = document.getElementById('pillSmallTitle');
+      const titleMedium = document.getElementById('pillMediumTitle');
+      const titleOther = document.getElementById('pillOtherTitle');
+
+      // Toggle outer section background based on selected option (grey when unselected)
+      if (resultSection) {
+        if (activeKey === 'small') {
+          resultSection.className = 'bg-sky-50 border border-sky-200 rounded-2xl p-5 sm:p-6 transition-colors';
+        } else if (activeKey === 'medium') {
+          resultSection.className = 'bg-orange-50 border border-orange-200 rounded-2xl p-5 sm:p-6 transition-colors';
+        } else if (activeKey === 'other') {
+          resultSection.className = 'bg-rose-50 border border-rose-200 rounded-2xl p-5 sm:p-6 transition-colors';
+        } else {
+          resultSection.className = 'bg-slate-100 border border-slate-200 rounded-2xl p-5 sm:p-6 transition-colors';
+        }
+      }
+
+      // Reset all to greyed-out unselected state
+      cardSmall.className = 'text-left p-5 sm:p-6 rounded-2xl bg-slate-100/80 border-2 border-slate-200 opacity-55 transition-all flex items-center justify-between gap-4';
+      cardMedium.className = 'text-left p-5 sm:p-6 rounded-2xl bg-slate-100/80 border-2 border-slate-200 opacity-55 transition-all flex items-center justify-between gap-4';
+      cardOther.className = 'text-left p-5 sm:p-6 rounded-2xl bg-slate-100/80 border-2 border-slate-200 opacity-55 transition-all flex items-center justify-between gap-4';
+      checkSmall.className = 'w-8 h-8 rounded-full border-2 border-slate-200 flex items-center justify-center shrink-0 text-transparent transition-all';
+      checkMedium.className = 'w-8 h-8 rounded-full border-2 border-slate-200 flex items-center justify-center shrink-0 text-transparent transition-all';
+      checkOther.className = 'w-8 h-8 rounded-full border-2 border-slate-200 flex items-center justify-center shrink-0 text-transparent transition-all';
+      titleSmall.className = 'text-lg sm:text-xl font-bold text-slate-400 block';
+      titleMedium.className = 'text-lg sm:text-xl font-bold text-slate-400 block';
+      titleOther.className = 'text-lg sm:text-xl font-bold text-slate-400 block';
+
+      if (activeKey === 'small') {
+        cardSmall.className = 'text-left p-5 sm:p-6 rounded-2xl bg-white border-2 border-sky-600 ring-4 ring-sky-100 shadow-md opacity-100 transition-all flex items-center justify-between gap-4';
+        checkSmall.className = 'w-8 h-8 rounded-full bg-sky-600 border-2 border-sky-600 flex items-center justify-center shrink-0 text-white transition-all';
+        titleSmall.className = 'text-lg sm:text-xl font-bold text-[#0c4a6e] block';
+      } else if (activeKey === 'medium') {
+        cardMedium.className = 'text-left p-5 sm:p-6 rounded-2xl bg-white border-2 border-orange-500 ring-4 ring-orange-100 shadow-md opacity-100 transition-all flex items-center justify-between gap-4';
+        checkMedium.className = 'w-8 h-8 rounded-full bg-orange-500 border-2 border-orange-500 flex items-center justify-center shrink-0 text-white transition-all';
+        titleMedium.className = 'text-lg sm:text-xl font-bold text-orange-900 block';
+      } else if (activeKey === 'other') {
+        cardOther.className = 'text-left p-5 sm:p-6 rounded-2xl bg-white border-2 border-rose-600 ring-4 ring-rose-100 shadow-md opacity-100 transition-all flex items-center justify-between gap-4';
+        checkOther.className = 'w-8 h-8 rounded-full bg-rose-600 border-2 border-rose-600 flex items-center justify-center shrink-0 text-white transition-all';
+        titleOther.className = 'text-lg sm:text-xl font-bold text-rose-900 block';
+      }
+      // Show Share & Print buttons once a classification is selected
+      const actionGroup = document.getElementById('sizeSharePrintActions');
+      if (actionGroup) {
+        if (activeKey) {
+          actionGroup.classList.remove('hidden');
+          actionGroup.classList.add('flex');
+        } else {
+          actionGroup.classList.add('hidden');
+          actionGroup.classList.remove('flex');
+        }
+      }
+    }
+
+    function buildSizeSummaryText() {
+      const businessTypeEl = document.getElementById('businessTypeInput');
+      const businessTypeVal = businessTypeEl ? businessTypeEl.value : 'manufacturing';
+      const businessTypeLabel = businessTypeVal === 'distribution'
+        ? 'ចែកចាយ / លក់ដុំ-រាយសាប៊ូ (សេវាកម្មនិងពាណិជ្ជកម្ម)'
+        : 'ផលិតសាប៊ូ (ឧស្សាហកម្មនិងកសិកម្ម)';
+
+      const staffStr = document.getElementById('staffInput').value.trim();
+      const revStr = document.getElementById('revenueInput').value.replace(/[^\d]/g, '');
+
+      const sizeLabels = {
+        small: 'សហគ្រាសធុនតូច',
+        medium: 'សហគ្រាសធុនមធ្យម',
+        other: 'មិនស្ថិតក្នុងខ្នាតសហគ្រាសធុនតូច ឬមធ្យម'
+      };
+      const resultLabel = sizeLabels[state.detectedSize] || 'មិនទាន់កំណត់';
+
+      const descId = state.detectedSize === 'small'
+        ? 'pillSmallDesc'
+        : (state.detectedSize === 'medium' ? 'pillMediumDesc' : 'pillOtherDesc');
+      const ruleText = document.getElementById(descId) ? document.getElementById(descId).textContent.trim() : '';
+
+      const lines = [
+        'លទ្ធផលចាត់ថ្នាក់សហគ្រាស (អ.ស.ត.ម. • គម្រោងសាប៊ូ)',
+        '────────────────────',
+        `• ប្រភេទអាជីវកម្ម៖ ${businessTypeLabel}`
+      ];
+      if (staffStr !== '') {
+        lines.push(`• ចំនួនបុគ្គលិក៖ ${toKhmerNum(Number(staffStr))} នាក់`);
+      }
+      if (revStr !== '') {
+        const revNum = Number(revStr);
+        const usdApprox = Math.round(revNum / 4000);
+        lines.push(`• ផលរបរប្រចាំឆ្នាំ៖ ${toKhmerNum(formatCommas(revNum))} រៀល (≈ $${formatCommas(usdApprox)} USD)`);
+      }
+      lines.push(`• ខ្នាតអាជីវកម្ម៖ ${resultLabel}`);
+      if (ruleText) {
+        lines.push(`• លក្ខខណ្ឌ៖ ${ruleText}`);
+      }
+      return lines.join('\n');
+    }
+
+    function shareSizeToTelegram() {
+      const text = buildSizeSummaryText();
+      const telegramUrl = `https://t.me/share/url?url=%20&text=${encodeURIComponent(text)}`;
+      window.open(telegramUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    function printBusinessSizeResult() {
+      window.print();
+    }
+
+    function proceedToRequirements() {
+      const sizeEl = document.getElementById('selectSize');
+      if (sizeEl) {
+        sizeEl.value = state.detectedSize === 'other' ? 'large' : (state.detectedSize || 'small');
+      }
+      const businessTypeEl = document.getElementById('businessTypeInput');
+      const opEl = document.getElementById('selectOperation');
+      if (businessTypeEl && opEl) {
+        opEl.value = businessTypeEl.value === 'distribution' ? 'distributor' : 'manufacturer';
+      }
+      navigateTo('requirements');
+    }
+
+    // =========================================================================
+    // 5. VIEW 3: REQUIREMENTS FILTER & PACKAGE MATCHER (ផ្នែកទី ២)
+    // =========================================================================
+    const SCENARIOS = {
+      'small_importer_cosmetic_sole': {
+        sizeLabel: 'ខ្នាត៖ សហគ្រាសធុនតូច',
+        shortTag: 'ធុនតូច • ឯកបុគ្គល',
+        packageCode: 'កញ្ចប់សេវា៖ B.2',
+        title: 'សុំការនាំចូល ផលិតផលសាប៊ូ (ជាគ្រឿងសម្អាង)',
+        formula: '៣ + ប្រភេទទី + ទីតាំង (A.1 + A.9 + A.10)',
+        duration: '១៦ - ២១ ថ្ងៃធ្វើការ',
+        durationNote: 'តាមតារាង 15.11.26 • មិនរាប់បញ្ចូលថ្ងៃឈប់សម្រាក',
+        fee: '១,៨២៥,០០០ ៛',
+        feeBreakdown: 'រួមបញ្ចូលកម្រៃរដ្ឋបាល A.1 + A.9 + A.10',
+        components: [
+          { code: 'A.1', label: 'ចុះបញ្ជីអាជីវកម្ម និងពន្ធដារ (Single Portal)', fee: '៦២៥,០០០ ៛' },
+          { code: 'A.9', label: 'លិខិតអនុញ្ញាតប្រភេទនាំចូលទំនិញ', fee: '៤៥០,០០០ ៛' },
+          { code: 'A.10', label: 'អាជ្ញាបណ្ណបរិមាណ និងប្រវេទន៍គ្រឿងសម្អាង', fee: '៧៥០,០០០ ៛' }
+        ],
+        agencies: [
+          {
+            code: 'MoC',
+            badgeColor: 'bg-brand-blue',
+            formTag: 'A.1 • ទម្រង់ "៣"',
+            name: 'ក្រសួងពាណិជ្ជកម្ម និងក្រសួងការងារ',
+            certificates: [
+              {
+                id: 'moc-1',
+                title: 'វិញ្ញាបនបត្រចុះបញ្ជីពាណិជ្ជកម្ម',
+                subtitle: 'ចុះបញ្ជីនាមករណ៍ និងនីតិបុគ្គល/ឯកបុគ្គល',
+                duration: '៣ - ៥ ថ្ងៃធ្វើការ',
+                fee: '២២០,០០០ ៛',
+                iconType: 'building',
+                docs: [
+                  'អត្តសញ្ញាណប័ណ្ណសញ្ជាតិខ្មែរ ឬ លិខិតឆ្លងដែនដែលមានសុពលភាព',
+                  'រូបថត ៤x៦ ចំនួន ០២ សន្លឹក (ផ្ទៃពណ៌ស)',
+                  'កិច្ចសន្យាជួលទីតាំង ឬ ប្លង់កម្មសិទ្ធិទីតាំងអាជីវកម្ម',
+                  'លិខិតបញ្ជាក់ទីតាំងអាជីវកម្មពីអាជ្ញាធរមូលដ្ឋាន'
+                ],
+                notes: 'ស្នើសុំតាមប្រព័ន្ធ CamDX (Single Portal) ជាមួយនឹងការកក់នាមករណ៍អាជីវកម្មជាមុន។'
+              },
+              {
+                id: 'moc-2',
+                title: 'លិខិតប្រកាសជូនដំណឹងបើកសហគ្រាស',
+                subtitle: 'ក្រសួងការងារ និងបណ្តុះបណ្តាលវិជ្ជាជីវៈ',
+                duration: '៣ - ៤ ថ្ងៃធ្វើការ',
+                fee: '១០៥,០០០ ៛',
+                iconType: 'briefcase',
+                docs: [
+                  'វិញ្ញាបនបត្រចុះបញ្ជីពាណិជ្ជកម្ម (ច្បាប់ថតចម្លង)',
+                  'បញ្ជីរាយនាមកម្មករនិយោជិត និងបទបញ្ជាផ្ទៃក្នុង',
+                  'លិខិតប្រកាសចុះបញ្ជី ប.ស.ស (NSSF)'
+                ],
+                notes: 'តម្រូវឱ្យបំពេញក្នុងរយៈពេល ៣០ ថ្ងៃ បន្ទាប់ពីចាប់ផ្តើមដំណើរការអាជីវកម្ម។'
+              }
+            ]
+          },
+          {
+            code: 'GDT',
+            badgeColor: 'bg-brand-teal',
+            formTag: 'A.1 • ទម្រង់ "៣"',
+            name: 'អគ្គនាយកដ្ឋានពន្ធដារ',
+            certificates: [
+              {
+                id: 'gdt-1',
+                title: 'វិញ្ញាបនបត្រចុះបញ្ជីពន្ធដារ (VAT)',
+                subtitle: 'លេខអត្តសញ្ញាណកម្មសារពើពន្ធ (TIN)',
+                duration: '៤ - ៦ ថ្ងៃធ្វើការ',
+                fee: '១៥០,០០០ ៛',
+                iconType: 'receipt',
+                docs: [
+                  'ពាក្យស្នើសុំចុះបញ្ជីពន្ធដារតាមប្រព័ន្ធអនឡាញ',
+                  'គណនីធនាគារក្នុងស្រុករបស់សហគ្រាស',
+                  'រូបថតម្ចាស់សហគ្រាស និងស្លាកយីហោទីតាំងអាជីវកម្ម'
+                ],
+                notes: 'ម្ចាស់អាជីវកម្មត្រូវអញ្ជើញទៅផ្តិតមេដៃ និងថតរូបផ្ទាល់នៅសាខាពន្ធដារខេត្ត/ខណ្ឌ។'
+              },
+              {
+                id: 'gdt-2',
+                title: 'បណ្ណប៉ាតង់ក្នុងសកម្មភាពអាជីវកម្ម',
+                subtitle: 'ពន្ធប៉ាតង់ប្រចាំឆ្នាំសម្រាប់អ្នកជាប់ពន្ធតូច',
+                duration: '២ - ៣ ថ្ងៃធ្វើការ',
+                fee: '១៥០,០០០ ៛',
+                iconType: 'badge',
+                docs: [
+                  'វិញ្ញាបនបត្រចុះបញ្ជីពន្ធដារ (TIN)',
+                  'បង្កាន់ដៃបង់ប្រាក់ពន្ធប៉ាតង់តាមធនាគារដៃគូ'
+                ],
+                notes: 'ត្រូវបន្តសុពលភាពបណ្ណប៉ាតង់រៀងរាល់ឆ្នាំ ចាប់ពីថ្ងៃទី ០១ ខែមករា ដល់ថ្ងៃទី ៣១ ខែមីនា។'
+              }
+            ]
+          },
+          {
+            code: 'MoH',
+            badgeColor: 'bg-brand-blue',
+            formTag: 'A.9 + A.10 • ទម្រង់ "៤"',
+            name: 'ក្រសួងសុខាភិបាល (នាយកដ្ឋានឱសថ ចំណីអាហារ)',
+            certificates: [
+              {
+                id: 'moh-1',
+                title: 'លិខិតប្រវេទន៍គ្រឿងសម្អាង (Cosmetic Notification)',
+                subtitle: 'ចុះបញ្ជីប្រវេទន៍ផលិតផលសាប៊ូគ្រឿងសម្អាងនាំចូល',
+                duration: '៧ - ១០ ថ្ងៃធ្វើការ',
+                fee: '៧៥០,០០០ ៛',
+                iconType: 'flask',
+                docs: [
+                  'លិខិតបញ្ជាក់ការលក់ដោយសេរី (Certificate of Free Sale - CFS)',
+                  'តារាងធាតុផ្សំផលិតផល (Ingredient List with %)',
+                  'ស្លាកសញ្ញាផលិតផលគំរូ និងលិខិតប្រគល់សិទ្ធិពីរោងចក្រផលិត'
+                ],
+                notes: 'ផលិតផលគ្រឿងសម្អាងនីមួយៗត្រូវមានលេខប្រវេទន៍ត្រឹមត្រូវមុនពេលនាំចូល និងចែកចាយលើទីផ្សារ។'
+              },
+              {
+                id: 'moh-2',
+                title: 'លិខិតអនុញ្ញាតនាំចូលផលិតផលគ្រឿងសម្អាង',
+                subtitle: 'អាជ្ញាបណ្ណប្រតិបត្តិការនាំចូលតាមច្រកទ្វារអន្តរជាតិ',
+                duration: '៥ - ៧ ថ្ងៃធ្វើការ',
+                fee: '៤៥០,០០០ ៛',
+                iconType: 'truck',
+                docs: [
+                  'វិក្កយបត្រពាណិជ្ជកម្ម (Commercial Invoice) និង Packing List',
+                  'វិញ្ញាបនបត្រវិភាគគុណភាព (Certificate of Analysis - CoA)',
+                  'ច្បាប់ថតចម្លងលិខិតប្រវេទន៍គ្រឿងសម្អាង'
+                ],
+                notes: 'ដាក់ពាក្យតាមប្រព័ន្ធ NSW (National Single Window) សម្រាប់ការបញ្ចេញទំនិញពីគយ។'
+              }
+            ]
+          }
+        ]
+      }
+    };
+
+    function toKhmerDigits(num) {
+      const khDigits = ['០', '១', '២', '៣', '៤', '៥', '៦', '៧', '៨', '៩'];
+      return String(num).replace(/\d/g, d => khDigits[d]);
+    }
+
+    function formatReqKhmerNum(amount) {
+      const formatted = Math.round(amount).toLocaleString('en-US');
+      return toKhmerDigits(formatted);
+    }
+
+    function getScenarioData(size, operation, product, form) {
+      const key = `${size}_${operation}_${product}_${form}`;
+      if (SCENARIOS[key]) return SCENARIOS[key];
+
+      const sizeMap = {
+        small: { kh: 'សហគ្រាសធុនតូច', short: 'ធុនតូច', mult: 1.0, daysAdd: 0, pkg: 'B.2' },
+        medium: { kh: 'សហគ្រាសធុនមធ្យម', short: 'ធុនមធ្យម', mult: 1.45, daysAdd: 4, pkg: 'B.3' },
+        large: { kh: 'សហគ្រាសធុនធំ', short: 'ធុនធំ', mult: 2.1, daysAdd: 7, pkg: 'B.4' }
+      };
+
+      const opMap = {
+        importer: { kh: 'សុំការនាំចូល', code: 'A.9', label: 'លិខិតអនុញ្ញាតប្រភេទនាំចូលទំនិញ', baseFee: 450000 },
+        manufacturer: { kh: 'សុំបើករោងចក្រផលិតកម្ម', code: 'A.8', label: 'ប្រកាសបង្កើត និងដំណើរការសិប្បកម្ម/រោងចក្រ', baseFee: 680000 },
+        distributor: { kh: 'សុំចែកចាយលក់ដុំ', code: 'A.7', label: 'លិខិតអនុញ្ញាតឃ្លាំងស្តុក និងចែកចាយទំនិញ', baseFee: 350000 }
+      };
+
+      const prodMap = {
+        cosmetic: {
+          kh: 'ផលិតផលសាប៊ូ (ជាគ្រឿងសម្អាង)',
+          agencyCode: 'MoH',
+          agencyName: 'ក្រសួងសុខាភិបាល (នាយកដ្ឋានឱសថ ចំណីអាហារ)',
+          code: 'A.10',
+          label: 'អាជ្ញាបណ្ណបរិមាណ និងប្រវេទន៍គ្រឿងសម្អាង',
+          baseFee: 750000,
+          cert1: 'លិខិតប្រវេទន៍គ្រឿងសម្អាង (Cosmetic Notification)',
+          cert2: 'លិខិតអនុញ្ញាតបច្ចេកទេសផលិតផលគ្រឿងសម្អាង'
+        },
+        food: {
+          kh: 'ផលិតផលអាហារ និងភេសជ្ជៈ',
+          agencyCode: 'ISC',
+          agencyName: 'វិទ្យាស្ថានស្តង់ដារកម្ពុជា និងក្រសួងឧស្សាហកម្ម',
+          code: 'A.11',
+          label: 'វិញ្ញាបនបត្រចុះបញ្ជីផលិតផល (CS / ម៉ាកសញ្ញាស្តង់ដារ)',
+          baseFee: 820000,
+          cert1: 'វិញ្ញាបនបត្រចុះបញ្ជីផលិតផលចំណីអាហារ (Product Registration)',
+          cert2: 'វិញ្ញាបនបត្របញ្ជាក់អនាម័យ និងសុវត្ថិភាពចំណីអាហារ (GMP/HACCP)'
+        },
+        medical: {
+          kh: 'ឱសថ និងបរិក្ខារពេទ្យ',
+          agencyCode: 'MoH',
+          agencyName: 'ក្រសួងសុខាភិបាល (នាយកដ្ឋានឱសថ និងបរិក្ខារពេទ្យ)',
+          code: 'A.12',
+          label: 'ទិដ្ឋាការនាំចូល និងចុះបញ្ជីឱសថ/បរិក្ខារពេទ្យ',
+          baseFee: 1150000,
+          cert1: 'វិញ្ញាបនបត្រចុះបញ្ជីឱសថ ឬ បរិក្ខារពេទ្យ (Registration)',
+          cert2: 'អាជ្ញាបណ្ណបើកគ្រឹះស្ថានអាហរ័ណ នីហរ័ណឱសថ'
+        }
+      };
+
+      const formMap = {
+        sole: { kh: 'ឯកបុគ្គល', regFee: 625000, patentLabel: 'ពន្ធប៉ាតង់ប្រចាំឆ្នាំ (អ្នកជាប់ពន្ធតូច/មធ្យម)' },
+        llc: { kh: 'ក្រុមហ៊ុនឯកជន (Co., Ltd.)', regFee: 1180000, patentLabel: 'ពន្ធប៉ាតង់ប្រចាំឆ្នាំ (អ្នកជាប់ពន្ធមធ្យម/ធំ)' }
+      };
+
+      const s = sizeMap[size];
+      const o = opMap[operation];
+      const p = prodMap[product];
+      const f = formMap[form];
+
+      const regTotal = Math.round(f.regFee * (size === 'large' ? 1.3 : 1));
+      const opTotal = Math.round(o.baseFee * s.mult);
+      const prodTotal = Math.round(p.baseFee * s.mult);
+      const grandTotal = regTotal + opTotal + prodTotal;
+
+      const minDays = 16 + s.daysAdd + (form === 'llc' ? 2 : 0);
+      const maxDays = 21 + s.daysAdd + (form === 'llc' ? 3 : 0);
+
+      return {
+        sizeLabel: `ខ្នាត៖ ${s.kh}`,
+        shortTag: `${s.short} • ${f.kh}`,
+        packageCode: `កញ្ចប់សេវា៖ ${s.pkg}`,
+        title: `${o.kh} ${p.kh}`,
+        formula: `៣ + ប្រភេទទី + ទីតាំង (A.1 + ${o.code} + ${p.code})`,
+        duration: `${toKhmerDigits(minDays)} - ${toKhmerDigits(maxDays)} ថ្ងៃធ្វើការ`,
+        durationNote: 'ប៉ាន់ស្មានតាមតារាង 15.11.26',
+        fee: `${formatReqKhmerNum(grandTotal)} ៛`,
+        feeBreakdown: 'រួមបញ្ចូលកម្រៃរដ្ឋបាលសរុប',
+        components: [
+          { code: 'A.1', label: `ចុះបញ្ជីអាជីវកម្ម (${f.kh}) និងពន្ធដារ`, fee: `${formatReqKhmerNum(regTotal)} ៛` },
+          { code: o.code, label: o.label, fee: `${formatReqKhmerNum(opTotal)} ៛` },
+          { code: p.code, label: p.label, fee: `${formatReqKhmerNum(prodTotal)} ៛` }
+        ],
+        agencies: [
+          {
+            code: 'MoC',
+            badgeColor: 'bg-brand-blue',
+            formTag: 'A.1 • ទម្រង់ "៣"',
+            name: 'ក្រសួងពាណិជ្ជកម្ម និងក្រសួងការងារ',
+            certificates: [
+              {
+                id: 'moc-1',
+                title: form === 'llc' ? 'វិញ្ញាបនបត្របញ្ជាក់ការចុះបញ្ជីក្រុមហ៊ុន' : 'វិញ្ញាបនបត្រចុះបញ្ជីពាណិជ្ជកម្ម',
+                subtitle: `ចុះបញ្ជីតាមប្រព័ន្ធ Single Portal (${f.kh})`,
+                duration: '៣ - ៥ ថ្ងៃធ្វើការ',
+                fee: `${formatReqKhmerNum(Math.round(regTotal * 0.45))} ៛`,
+                iconType: 'building',
+                docs: [
+                  'អត្តសញ្ញាណប័ណ្ណសញ្ជាតិខ្មែរ ឬ លិខិតឆ្លងដែនរបស់ម្ចាស់ភាគហ៊ុន/អភិបាល',
+                  form === 'llc' ? 'លក្ខន្តិកៈក្រុមហ៊ុន (Articles of Incorporation)' : 'ពាក្យស្នើសុំចុះបញ្ជីសហគ្រាសឯកបុគ្គល',
+                  'កិច្ចសន្យាជួលទីតាំង ឬ ប្លង់កម្មសិទ្ធិទីតាំងអាជីវកម្ម'
+                ],
+                notes: 'ស្នើសុំតាមប្រព័ន្ធ CamDX (Single Portal) ជាមួយនឹងការកក់នាមករណ៍អាជីវកម្មជាមុន។'
+              },
+              {
+                id: 'moc-2',
+                title: 'លិខិតប្រកាសជូនដំណឹងបើកសហគ្រាស',
+                subtitle: 'ក្រសួងការងារ និងបណ្តុះបណ្តាលវិជ្ជាជីវៈ',
+                duration: '៣ - ៤ ថ្ងៃធ្វើការ',
+                fee: `${formatReqKhmerNum(Math.round(regTotal * 0.15))} ៛`,
+                iconType: 'briefcase',
+                docs: [
+                  'វិញ្ញាបនបត្រចុះបញ្ជីពាណិជ្ជកម្ម (ច្បាប់ថតចម្លង)',
+                  'បញ្ជីរាយនាមកម្មករនិយោជិត និងបទបញ្ជាផ្ទៃក្នុង',
+                  'លិខិតប្រកាសចុះបញ្ជី ប.ស.ស (NSSF)'
+                ],
+                notes: 'តម្រូវឱ្យបំពេញក្នុងរយៈពេល ៣០ ថ្ងៃ បន្ទាប់ពីចាប់ផ្តើមដំណើរការអាជីវកម្ម។'
+              }
+            ]
+          },
+          {
+            code: 'GDT',
+            badgeColor: 'bg-brand-teal',
+            formTag: 'A.1 • ទម្រង់ "៣"',
+            name: 'អគ្គនាយកដ្ឋានពន្ធដារ',
+            certificates: [
+              {
+                id: 'gdt-1',
+                title: 'វិញ្ញាបនបត្រចុះបញ្ជីពន្ធដារ (VAT)',
+                subtitle: 'លេខអត្តសញ្ញាណកម្មសារពើពន្ធ (TIN)',
+                duration: '៤ - ៦ ថ្ងៃធ្វើការ',
+                fee: `${formatReqKhmerNum(Math.round(regTotal * 0.2))} ៛`,
+                iconType: 'receipt',
+                docs: [
+                  'ពាក្យស្នើសុំចុះបញ្ជីពន្ធដារតាមប្រព័ន្ធអនឡាញ',
+                  'គណនីធនាគារក្នុងស្រុករបស់ក្រុមហ៊ុន/សហគ្រាស',
+                  'រូបថតអភិបាល និងស្លាកយីហោទីតាំងអាជីវកម្ម'
+                ],
+                notes: 'អភិបាល ឬម្ចាស់សហគ្រាសត្រូវអញ្ជើញទៅផ្តិតមេដៃ និងថតរូបផ្ទាល់នៅសាខាពន្ធដារ។'
+              },
+              {
+                id: 'gdt-2',
+                title: 'បណ្ណប៉ាតង់ក្នុងសកម្មភាពអាជីវកម្ម',
+                subtitle: f.patentLabel,
+                duration: '២ - ៣ ថ្ងៃធ្វើការ',
+                fee: `${formatReqKhmerNum(Math.round(regTotal * 0.2))} ៛`,
+                iconType: 'badge',
+                docs: [
+                  'វិញ្ញាបនបត្រចុះបញ្ជីពន្ធដារ (TIN)',
+                  'បង្កាន់ដៃបង់ប្រាក់ពន្ធប៉ាតង់តាមធនាគារដៃគូ'
+                ],
+                notes: 'ត្រូវបន្តសុពលភាពបណ្ណប៉ាតង់រៀងរាល់ឆ្នាំ ចាប់ពីថ្ងៃទី ០១ ខែមករា ដល់ថ្ងៃទី ៣១ ខែមីនា។'
+              }
+            ]
+          },
+          {
+            code: p.agencyCode,
+            badgeColor: 'bg-brand-blue',
+            formTag: `${o.code} + ${p.code} • ទម្រង់ "៤"`,
+            name: p.agencyName,
+            certificates: [
+              {
+                id: 'spec-1',
+                title: p.cert1,
+                subtitle: `បញ្ជាក់ស្តង់ដារ និងសុវត្ថិភាព${p.kh}`,
+                duration: '៧ - ១០ ថ្ងៃធ្វើការ',
+                fee: `${formatReqKhmerNum(prodTotal)} ៛`,
+                iconType: 'flask',
+                docs: [
+                  'លិខិតបញ្ជាក់គុណភាព និងស្តង់ដារផលិតផល (CoA / CFS)',
+                  'តារាងធាតុផ្សំ និងដំណើរការផលិតកម្មលម្អិត',
+                  'ស្លាកសញ្ញាផលិតផលគំរូជាភាសាខ្មែរ/អង់គ្លេស'
+                ],
+                notes: 'ត្រូវដាក់ស្នើសុំមុនពេលចរាចរផលិតផលលើទីផ្សារក្នុងព្រះរាជាណាចក្រកម្ពុជា។'
+              },
+              {
+                id: 'spec-2',
+                title: p.cert2,
+                subtitle: o.label,
+                duration: '៥ - ៨ ថ្ងៃធ្វើការ',
+                fee: `${formatReqKhmerNum(opTotal)} ៛`,
+                iconType: 'truck',
+                docs: [
+                  'ប្លង់ទីតាំងផលិតកម្ម ឬ ឃ្លាំងស្តុកទំនិញស្តង់ដារ',
+                  'វិញ្ញាបនបត្រចុះបញ្ជីពាណិជ្ជកម្ម និងបណ្ណប៉ាតង់',
+                  'ឯកសារបច្ចេកទេសពាក់ព័ន្ធនឹងប្រតិបត្តិការអាជីវកម្ម'
+                ],
+                notes: 'មន្ត្រីជំនាញនឹងចុះត្រួតពិនិត្យទីតាំងជាក់ស្តែងមុននឹងចេញអាជ្ញាបណ្ណផ្លូវការ។'
+              }
+            ]
+          }
+        ]
+      };
+    }
+
+    function renderCertificateMockup(agency, cert, isCompact = false) {
+      const accentBg = agency.code === 'GDT' ? 'bg-brand-teal' : 'bg-brand-blue';
+      const accentBorder = agency.code === 'GDT' ? 'border-brand-teal/40' : 'border-brand-blue/40';
+      const stampBorder = agency.code === 'GDT' ? 'border-brand-teal/60 text-brand-teal' : 'border-brand-blue/50 text-brand-blue';
+
+      if (isCompact) {
+        return `
+          <div class="flex flex-col items-center">
+            <div class="w-4 h-4 rounded-full ${accentBg} flex items-center justify-center text-[6px] font-bold text-white font-inter">
+              ${agency.code}
+            </div>
+            <div class="w-10 h-1 bg-slate-300 rounded-full mt-1"></div>
+          </div>
+          <div class="space-y-1 my-auto">
+            <div class="w-full h-0.5 bg-slate-200 rounded"></div>
+            <div class="w-4/5 h-0.5 bg-slate-200 rounded"></div>
+            <div class="w-11/12 h-0.5 bg-slate-200 rounded"></div>
+          </div>
+          <div class="flex items-end justify-between pt-1 border-t border-slate-100">
+            <div class="w-3.5 h-3.5 border border-slate-300 bg-slate-50 grid grid-cols-2 gap-0.5 p-0.5">
+              <span class="bg-slate-600"></span><span class="bg-slate-300"></span>
+              <span class="bg-slate-300"></span><span class="bg-slate-600"></span>
+            </div>
+            <div class="w-4 h-4 rounded-full border ${stampBorder} flex items-center justify-center text-[5px] font-bold">
+              ✓
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="relative w-full h-44 rounded-lg bg-slate-100/80 border border-slate-200/80 group-hover:border-brand-teal/40 group-hover:bg-brand-tealLight/25 flex items-center justify-center p-3.5 overflow-hidden transition-colors">
+          <span class="absolute top-2.5 right-2.5 z-10 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/95 border border-slate-200 text-[10px] font-semibold text-brand-blue opacity-0 group-hover:opacity-100 shadow-xs transition-opacity">
+            <svg class="w-3 h-3 text-brand-teal" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+            </svg>
+            <span>មើលគំរូ</span>
+          </span>
+
+          <div class="w-32 h-full bg-white rounded-[4px] border border-slate-200 shadow-sm group-hover:shadow-md group-hover:-translate-y-0.5 transition-all duration-200 p-2.5 flex flex-col justify-between relative">
+            <div class="absolute inset-x-1.5 top-1.5 h-[2px] ${accentBg} opacity-80 rounded-full"></div>
+            <div class="pt-1 flex flex-col items-center text-center">
+              <div class="w-5 h-5 rounded-full ${accentBg} text-white flex items-center justify-center font-inter font-bold text-[7px] tracking-tight shadow-2xs">
+                ${agency.code}
+              </div>
+              <div class="w-16 h-1 bg-slate-700/80 rounded-full mt-1.5"></div>
+              <div class="w-11 h-0.5 bg-slate-300 rounded-full mt-1"></div>
+            </div>
+            <div class="my-1.5 space-y-1.5">
+              <div class="mx-auto w-20 py-0.5 px-1 rounded-[2px] bg-slate-50 border ${accentBorder} flex justify-center">
+                <div class="w-14 h-1 ${accentBg} opacity-75 rounded-full"></div>
+              </div>
+              <div class="space-y-1 px-0.5">
+                <div class="w-full h-0.5 bg-slate-200 rounded-full"></div>
+                <div class="w-11/12 h-0.5 bg-slate-200 rounded-full"></div>
+                <div class="w-4/5 h-0.5 bg-slate-200 rounded-full"></div>
+                <div class="w-9/12 h-0.5 bg-slate-200 rounded-full"></div>
+              </div>
+            </div>
+            <div class="pt-1.5 border-t border-slate-100 flex items-end justify-between px-0.5">
+              <div class="w-4 h-4 rounded-[2px] border border-slate-300 bg-slate-50 p-[1.5px] grid grid-cols-3 gap-[1px]">
+                <span class="bg-slate-700"></span><span class="bg-transparent"></span><span class="bg-slate-700"></span>
+                <span class="bg-transparent"></span><span class="bg-slate-700"></span><span class="bg-transparent"></span>
+                <span class="bg-slate-700"></span><span class="bg-slate-400"></span><span class="bg-slate-700"></span>
+              </div>
+              <div class="flex flex-col items-center">
+                <div class="w-5 h-5 rounded-full border border-dashed ${stampBorder} flex items-center justify-center text-[6px] font-bold">
+                  ផ្លូវការ
+                </div>
+                <div class="w-8 h-0.5 bg-slate-300 rounded-full mt-0.5"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    let currentData = null;
+    let selectedDocIds = new Set();
+
+    function parseKhmerNumber(str) {
+      const khToEn = { '០': '0', '១': '1', '២': '2', '៣': '3', '៤': '4', '៥': '5', '៦': '6', '៧': '7', '៨': '8', '៩': '9' };
+      const normalized = String(str || '').replace(/[០-៩]/g, d => khToEn[d]).replace(/[^\d]/g, '');
+      return normalized ? Number(normalized) : 0;
+    }
+
+    function parseDurationRange(str) {
+      const khToEn = { '០': '0', '១': '1', '២': '2', '៣': '3', '៤': '4', '៥': '5', '៦': '6', '៧': '7', '៨': '8', '៩': '9' };
+      const normalized = String(str || '').replace(/[០-៩]/g, d => khToEn[d]);
+      const nums = (normalized.match(/\d+/g) || []).map(Number);
+      if (nums.length >= 2) return [nums[0], nums[1]];
+      if (nums.length === 1) return [nums[0], nums[0]];
+      return [0, 0];
+    }
+
+    function toggleDocChip(certId) {
+      if (selectedDocIds.has(certId)) {
+        selectedDocIds.delete(certId);
+      } else {
+        selectedDocIds.add(certId);
+      }
+      renderFilteredResults();
+    }
+
+    function selectAllDocChips() {
+      if (!currentData) return;
+      selectedDocIds = new Set();
+      currentData.agencies.forEach(ag => ag.certificates.forEach(c => selectedDocIds.add(c.id)));
+      renderFilteredResults();
+    }
+
+    function clearAllDocChips() {
+      selectedDocIds = new Set();
+      renderFilteredResults();
+    }
+
+    function computeFilteredSummary() {
+      const allCerts = [];
+      currentData.agencies.forEach((ag, aIdx) => {
+        ag.certificates.forEach((cert, cIdx) => {
+          allCerts.push({ agency: ag, aIdx, cert, cIdx });
+        });
+      });
+
+      const selectedItems = allCerts.filter(item => selectedDocIds.has(item.cert.id));
+      const totalCount = allCerts.length;
+      const selectedCount = selectedItems.length;
+
+      let totalFeeNum = 0;
+      selectedItems.forEach(item => {
+        totalFeeNum += parseKhmerNumber(item.cert.fee);
+      });
+
+      let durationText = '០ ថ្ងៃធ្វើការ';
+      let durationNote = 'មិនមានឯកសារត្រូវបានជ្រើសរើស';
+
+      if (selectedCount === totalCount && totalCount > 0) {
+        durationText = currentData.duration;
+        durationNote = currentData.durationNote;
+      } else if (selectedCount === 1) {
+        durationText = selectedItems[0].cert.duration;
+        durationNote = 'គណនាតាមឯកសារដែលបានជ្រើសរើស';
+      } else if (selectedCount > 1) {
+        // Single Portal agencies (MoC/GDT) run in parallel; sector agency permits run sequentially
+        let portalMin = 0, portalMax = 0;
+        let sectorMin = 0, sectorMax = 0;
+        selectedItems.forEach(item => {
+          const [mn, mx] = parseDurationRange(item.cert.duration);
+          if (item.agency.code === 'MoC' || item.agency.code === 'GDT') {
+            portalMin = Math.max(portalMin, mn);
+            portalMax = Math.max(portalMax, mx);
+          } else {
+            sectorMin += mn;
+            sectorMax += mx;
+          }
+        });
+        const totalMin = portalMin + sectorMin;
+        const totalMax = portalMax + sectorMax;
+        durationText = totalMin === totalMax
+          ? `${toKhmerDigits(totalMin)} ថ្ងៃធ្វើការ`
+          : `${toKhmerDigits(totalMin)} - ${toKhmerDigits(totalMax)} ថ្ងៃធ្វើការ`;
+        durationNote = 'គណនាតាមឯកសារដែលបានជ្រើសរើស';
+      }
+
+      return {
+        allCerts,
+        selectedItems,
+        totalCount,
+        selectedCount,
+        totalFeeNum,
+        feeText: `${formatReqKhmerNum(totalFeeNum)} ៛`,
+        durationText,
+        durationNote
+      };
+    }
+
+    function toggleBreakdownAccordion() {
+      const body = document.getElementById('breakdownAccordionBody');
+      const chevron = document.getElementById('breakdownChevron');
+      const isHidden = body.classList.contains('hidden');
+
+      if (isHidden) {
+        body.classList.remove('hidden');
+        chevron.classList.add('rotate-180');
+      } else {
+        body.classList.add('hidden');
+        chevron.classList.remove('rotate-180');
+      }
+    }
+
+    function recalculate() {
+      const size = document.getElementById('selectSize').value;
+      const operation = document.getElementById('selectOperation').value;
+      const product = document.getElementById('selectProduct').value;
+      const form = document.getElementById('selectForm').value;
+
+      currentData = getScenarioData(size, operation, product, form);
+
+      // By default, select all required documents for the chosen criteria
+      selectedDocIds = new Set();
+      currentData.agencies.forEach(ag => {
+        ag.certificates.forEach(cert => selectedDocIds.add(cert.id));
+      });
+
+      document.getElementById('activeSizeBadge').textContent = currentData.sizeLabel;
+      renderFilteredResults();
+    }
+
+    function stripEnglishText(str) {
+      return String(str || '').replace(/\s*\([A-Za-z0-9\s\/&.,-]+\)/g, '').trim();
+    }
+
+    function getCertMinistry(agency, cert) {
+      if (cert.id === 'moc-1') return 'ក្រសួងពាណិជ្ជកម្ម';
+      if (cert.id === 'moc-2') return 'ក្រសួងការងារ និងបណ្តុះបណ្តាលវិជ្ជាជីវៈ';
+      if (agency.code === 'GDT') return 'អគ្គនាយកដ្ឋានពន្ធដារ';
+      return agency.name;
+    }
+
+    function renderFilteredResults() {
+      if (!currentData) return;
+      const summary = computeFilteredSummary();
+
+      // 1. Render Interactive Filter Chips (Khmer only, no English text or agency codes)
+      const chipsContainer = document.getElementById('docFilterChips');
+      if (chipsContainer) {
+        chipsContainer.innerHTML = summary.allCerts.map(({ cert }) => {
+          const isSelected = selectedDocIds.has(cert.id);
+          const chipClass = isSelected
+            ? 'bg-[#f2f8fb] border-[#0c4a6e] text-[#0c4a6e] ring-1 ring-sky-200 shadow-2xs'
+            : 'bg-slate-50 border-slate-200 text-slate-500 hover:border-sky-300 hover:text-slate-700';
+          const checkIcon = isSelected
+            ? `<span class="w-4 h-4 rounded-full bg-[#0c4a6e] text-white inline-flex items-center justify-center shrink-0">
+                 <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+               </span>`
+            : `<span class="w-4 h-4 rounded-full border border-slate-300 bg-white inline-flex items-center justify-center shrink-0"></span>`;
+
+          return `
+            <button type="button" onclick="toggleDocChip('${cert.id}')" aria-pressed="${isSelected}"
+                    class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border text-xs font-semibold transition-all cursor-pointer ${chipClass}">
+              ${checkIcon}
+              <span>${stripEnglishText(cert.title)}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      const filterCountBadge = document.getElementById('docFilterCountBadge');
+      if (filterCountBadge) {
+        filterCountBadge.textContent = `បានជ្រើសរើស ${toKhmerDigits(summary.selectedCount)} / ${toKhmerDigits(summary.totalCount)}`;
+      }
+
+      // 2. Render Left Column Grouped by Form (Centered 2-line header, no top-right detail link)
+      const container = document.getElementById('agencyCardsContainer');
+      const formGroups = [
+        {
+          titleLine1: 'ចុះបញ្ជីអាជីវកម្ម',
+          titleLine2: '“ទម្រង់ ៣”',
+          items: summary.selectedItems.filter(item => item.agency.code === 'MoC' || item.agency.code === 'GDT')
+        },
+        {
+          titleLine1: 'អាជ្ញាបណ្ណ និងលិខិតអនុញ្ញាតតាមវិស័យ',
+          titleLine2: '“ទម្រង់ ៤”',
+          items: summary.selectedItems.filter(item => item.agency.code !== 'MoC' && item.agency.code !== 'GDT')
+        }
+      ].filter(group => group.items.length > 0);
+
+      const filteredGroupsHTML = formGroups.map(group => {
+        const certsHTML = group.items.map(({ agency, aIdx, cert, cIdx }) => `
+          <div onclick="openCertDrawer(${aIdx}, ${cIdx})"
+               class="group flex flex-col rounded-xl border border-slate-200/90 bg-white hover:border-brand-teal/60 hover:shadow-md transition-all cursor-pointer overflow-hidden">
+            <div class="p-3 pb-0">
+              ${renderCertificateMockup(agency, cert, false)}
+            </div>
+            <div class="p-4 pt-3 flex-1 flex flex-col justify-between text-center">
+              <div>
+                <h4 class="text-sm sm:text-base font-bold text-slate-900 group-hover:text-brand-blue leading-snug transition-colors">
+                  ${stripEnglishText(cert.title)}
+                </h4>
+                <p class="text-xs font-semibold text-brand-teal mt-1">
+                  ${getCertMinistry(agency, cert)}
+                </p>
+              </div>
+              <div class="flex items-center justify-center mt-3.5 pt-2.5 border-t border-slate-100 text-xs font-semibold">
+                <span class="text-brand-blue group-hover:text-brand-teal inline-flex items-center gap-1 transition-colors">
+                  <span>ព័ត៌មានលម្អិត</span>
+                  <span>→</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        return `
+          <article class="bg-white rounded-xl border border-brand-border shadow-xs p-5">
+            <div class="text-center pb-4 mb-5 border-b border-slate-100">
+              <h3 class="text-base sm:text-lg font-bold text-[#0c4a6e] leading-snug">
+                ${group.titleLine1}
+              </h3>
+              <p class="text-sm sm:text-base font-bold text-[#0c4a6e] mt-0.5">
+                ${group.titleLine2}
+              </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${certsHTML}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      container.innerHTML = filteredGroupsHTML || `
+        <div class="bg-white rounded-xl border border-dashed border-slate-300 p-10 text-center">
+          <p class="text-sm font-bold text-slate-600 mb-2">មិនទាន់មានឯកសារណាមួយត្រូវបានជ្រើសរើសទេ</p>
+          <p class="text-xs text-slate-500 mb-4">សូមជ្រើសរើសឯកសារដែលត្រូវស្នើសុំនៅផ្នែកខាងលើ ដើម្បីបង្ហាញវិញ្ញាបនបត្រ និងគណនាកម្រៃសេវា។</p>
+          <button type="button" onclick="selectAllDocChips()" class="px-4 py-2 rounded-lg bg-[#0c4a6e] hover:bg-sky-900 text-white text-xs font-semibold transition">
+            ជ្រើសរើសឯកសារទាំងអស់វិញ
+          </button>
+        </div>
+      `;
+
+      document.getElementById('certCountBadge').textContent = `${toKhmerDigits(summary.selectedCount)} ឯកសារ`;
+
+      // 3. Update Right Column Consolidated Summary Card (Recalculated)
+      document.getElementById('summaryPackageBadge').textContent = currentData.packageCode;
+      document.getElementById('summaryFormTag').textContent = currentData.shortTag;
+      document.getElementById('summaryTitle').textContent = currentData.title;
+      document.getElementById('summaryDuration').textContent = summary.durationText;
+      document.getElementById('summaryDurationNote').textContent = summary.durationNote;
+      document.getElementById('summaryFee').textContent = summary.feeText;
+      document.getElementById('summaryFeeBreakdown').textContent = summary.selectedCount === summary.totalCount
+        ? currentData.feeBreakdown
+        : `គណនាតាម ${toKhmerDigits(summary.selectedCount)} ឯកសារដែលបានជ្រើសរើស`;
+
+      document.getElementById('breakdownToggleLabel').textContent =
+        `មើលការបំបែកកម្រៃតាមឯកសារ (${toKhmerDigits(summary.selectedCount)} ឯកសារ)`;
+
+      const activeCodes = [...new Set(summary.selectedItems.map(i => i.agency.code))].join(' + ') || '—';
+      document.getElementById('summaryFormula').textContent = activeCodes;
+
+      const compList = document.getElementById('summaryComponentsList');
+      compList.innerHTML = summary.selectedItems.length > 0
+        ? summary.selectedItems.map(({ agency, cert }) => `
+            <li class="flex items-center justify-between gap-2 py-1 border-b border-slate-100 last:border-b-0">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="px-1.5 py-0.5 rounded bg-brand-blueLight text-brand-blue font-inter font-bold text-[10px] shrink-0">
+                  ${agency.code}
+                </span>
+                <span class="truncate text-slate-600">${cert.title}</span>
+              </div>
+              <span class="font-semibold text-slate-800 tabular-nums shrink-0">${cert.fee}</span>
+            </li>
+          `).join('')
+        : `<li class="py-2 text-center text-slate-400">មិនមានឯកសារត្រូវបានជ្រើសរើស</li>`;
+    }
+
+    function renderRequirements() {
+      recalculate();
+    }
+
+    function openCertDrawer(agencyIdx, certIdx) {
+      const agency = currentData.agencies[agencyIdx];
+      const cert = agency.certificates[certIdx];
+
+      document.getElementById('drawerAgencyBadge').textContent = agency.code;
+      document.getElementById('drawerCodeTag').textContent = agency.formTag;
+      document.getElementById('drawerMiniMockup').innerHTML = renderCertificateMockup(agency, cert, true);
+      document.getElementById('drawerAgencyName').textContent = agency.name;
+      document.getElementById('drawerCertTitle').textContent = cert.title;
+      document.getElementById('drawerCertSubtitle').textContent = cert.subtitle;
+      document.getElementById('drawerDuration').textContent = cert.duration;
+      document.getElementById('drawerFee').textContent = cert.fee;
+      document.getElementById('drawerNotes').textContent = cert.notes;
+
+      const docsList = document.getElementById('drawerDocsList');
+      docsList.innerHTML = cert.docs.map((doc, idx) => `
+        <li class="flex items-start gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200/70 text-xs text-slate-700">
+          <span class="w-5 h-5 rounded-full bg-brand-tealLight text-brand-tealDark font-bold font-inter text-[11px] flex items-center justify-center shrink-0 mt-0.5">
+            ${idx + 1}
+          </span>
+          <span class="leading-relaxed">${doc}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('certDrawer').classList.remove('hidden');
+    }
+
+    function closeCertDrawer() {
+      document.getElementById('certDrawer').classList.add('hidden');
+    }
+
+    function openCanvaPreview() {
+      showToast('កំពុងបើកគំរូឯកសារនៅលើ Canva...');
+    }
+
+    function openTextDocModal() {
+      const summary = computeFilteredSummary();
+      if (summary.selectedCount === 0) {
+        showToast('សូមជ្រើសរើសឯកសារយ៉ាងតិច ១ ជាមុនសិន!');
+        return;
+      }
+
+      const filteredAgencies = currentData.agencies
+        .map(ag => ({ ...ag, certificates: ag.certificates.filter(c => selectedDocIds.has(c.id)) }))
+        .filter(ag => ag.certificates.length > 0);
+
+      const certLines = filteredAgencies.map((ag, idx) => {
+        const items = ag.certificates.map(c => `   • ${c.title} (${c.duration} | ${c.fee})`).join('\n');
+        return `${toKhmerDigits(idx + 1)}. ${ag.name} [${ag.code}]\n${items}`;
+      }).join('\n\n');
+
+      const summaryText = `សេចក្តីសង្ខេបតម្រូវការស្នើសុំអាជ្ញាបណ្ណអាជីវកម្ម
+==================================================
+• ប្រភេទសំណើ៖ ${currentData.title}
+• កញ្ចប់សេវា៖ ${currentData.packageCode} (${currentData.shortTag})
+• ចំនួនឯកសារដែលបានជ្រើសរើស៖ ${toKhmerDigits(summary.selectedCount)} / ${toKhmerDigits(summary.totalCount)} ឯកសារ
+• រយៈពេលសរុប៖ ${summary.durationText}
+• កម្រៃសេវាសរុប៖ ${summary.feeText}
+
+បញ្ជីអាជ្ញាបណ្ណ និងវិញ្ញាបនបត្រដែលត្រូវស្នើសុំ៖
+--------------------------------------------------
+${certLines}`;
+
+      document.getElementById('textDocPreviewBox').textContent = summaryText;
+      const modal = document.getElementById('textDocModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeTextDocModal() {
+      const modal = document.getElementById('textDocModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copySummaryText() {
+      const text = document.getElementById('textDocPreviewBox').textContent;
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      showToast('បានចម្លងសេចក្តីសង្ខេបជាអក្សររួចរាល់!');
+    }
+
+    function openFlowModal() {
+      const filteredAgencies = currentData.agencies
+        .map(ag => ({ ...ag, certificates: ag.certificates.filter(c => selectedDocIds.has(c.id)) }))
+        .filter(ag => ag.certificates.length > 0);
+
+      if (filteredAgencies.length === 0) {
+        showToast('សូមជ្រើសរើសឯកសារយ៉ាងតិច ១ ជាមុនសិន!');
+        return;
+      }
+
+      document.getElementById('flowModalTitle').textContent = `រំហូរដំណើរការ៖ ${currentData.title}`;
+      const flowContainer = document.getElementById('flowStepsContainer');
+
+      flowContainer.innerHTML = filteredAgencies.map((ag, idx) => `
+        <div class="bg-white rounded-xl border border-slate-200 p-4 flex flex-col justify-between shadow-xs">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-0.5 rounded-full bg-brand-blueLight text-brand-blue text-[11px] font-bold">
+                ដំណាក់កាលទី ${toKhmerDigits(idx + 1)}
+              </span>
+              <span class="px-2 py-0.5 rounded ${ag.badgeColor} text-white font-inter font-bold text-xs">
+                ${ag.code}
+              </span>
+            </div>
+            <h4 class="text-xs font-bold text-slate-900 mb-3 leading-snug">
+              ${ag.name}
+            </h4>
+            <div class="space-y-2">
+              ${ag.certificates.map(c => `
+                <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200/80 text-xs">
+                  <div class="font-semibold text-slate-800">${c.title}</div>
+                  <div class="text-[11px] text-brand-tealDark font-medium mt-1 tabular-nums">
+                    ${c.duration} • ${c.fee}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+            <span>ប្រព័ន្ធ Single Portal</span>
+            <span class="text-brand-teal font-semibold">រួចរាល់ ✓</span>
+          </div>
+        </div>
+      `).join('');
+
+      const modal = document.getElementById('flowModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeFlowModal() {
+      const modal = document.getElementById('flowModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // 6. VIEW 4: DOCUMENTS 3+1+N & FULL EXCEL TABLE (ផ្នែកទី ៣)
+    // =========================================================================
+    function switchDocSubView(mode) {
+      const colsEl = document.getElementById('subViewCols');
+      const tableEl = document.getElementById('subViewTable');
+      const btnCols = document.getElementById('btnViewCols');
+      const btnTable = document.getElementById('btnViewTable');
+
+      if (mode === 'cols') {
+        colsEl.classList.remove('hidden');
+        tableEl.classList.add('hidden');
+        btnCols.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#14532d] text-white shadow-xs transition';
+        btnTable.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-[#14532d] transition';
+      } else {
+        colsEl.classList.add('hidden');
+        tableEl.classList.remove('hidden');
+        btnTable.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#14532d] text-white shadow-xs transition';
+        btnCols.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-[#14532d] transition';
+      }
+    }
+
+    function renderDocumentsCols() {
+      const col3 = ['A1'];
+      const col1 = ['A2'];
+      const colN = ['A3', 'A4', 'A5', 'A7', 'A8', 'A9', 'A10'];
+
+      const renderCard = (id) => {
+        const s = SERVICES[id];
+        return `
+          <div class="p-4 rounded-2xl bg-[#f2faf3]/50 hover:bg-[#f2faf3] border border-emerald-200/80 hover:border-[#14532d] transition group">
+            <button onclick="openServiceModal('${s.id}')" class="w-full text-left flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-1.5 mb-1">
+                  <span class="px-2 py-0.5 rounded bg-[#14532d] text-white text-[11px] font-bold">${s.code}</span>
+                  <span class="text-xs font-bold text-sky-900">${s.timeline}</span>
+                </div>
+                <h4 class="text-sm sm:text-base font-bold text-[#14532d] leading-snug">${s.title}</h4>
+                <p class="text-[11px] text-slate-600 mt-1">${s.ministry}</p>
+                <p class="text-xs font-bold text-slate-800 mt-2">
+                  ធុនតូច៖ <span class="text-[#0c4a6e]">${s.feeSmallDisplay}</span>
+                </p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-emerald-200 text-[11px] font-bold text-[#14532d] group-hover:bg-[#14532d] group-hover:text-white transition shrink-0">
+                ពិនិត្យ
+              </span>
+            </button>
+            <div class="mt-3 pt-2.5 border-t border-emerald-200/60 flex flex-wrap gap-1.5 text-[11px] font-bold">
+              <a href="${s.links.sample}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[#0c4a6e] hover:bg-sky-50">គំរូរូបភាព ↗</a>
+              <a href="${s.links.textFlow}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[#14532d] hover:bg-emerald-50">រំហូរអក្សរ ↗</a>
+              <a href="${s.links.visualFlow}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[#78350f] hover:bg-amber-50">រំហូររូបភាព ↗</a>
+            </div>
+          </div>
+        `;
+      };
+
+      document.getElementById('colForm3').innerHTML = col3.map(renderCard).join('');
+      document.getElementById('colForm1').innerHTML = col1.map(renderCard).join('');
+      document.getElementById('colFormN').innerHTML = colN.map(renderCard).join('');
+    }
+
+    function renderFullMenuTables() {
+      const partAIds = ['A1', 'A2', 'A3', 'A4', 'A5', 'A7', 'A8', 'A9', 'A10'];
+      document.getElementById('tablePartABody').innerHTML = partAIds.map(id => {
+        const s = SERVICES[id];
+        return `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="py-3.5 px-4 font-bold text-[#0c4a6e] whitespace-nowrap">${s.code}</td>
+            <td class="py-3.5 px-4">
+              <button onclick="openServiceModal('${s.id}')" class="text-left font-bold text-[#0c4a6e] hover:underline">
+                ${s.title}
+              </button>
+            </td>
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-800 font-bold text-xs">${s.form}</span>
+            </td>
+            <td class="py-3.5 px-4 text-xs text-slate-600">${s.ministry}</td>
+            <td class="py-3.5 px-4 font-bold text-sky-900 whitespace-nowrap">${s.timeline}</td>
+            <td class="py-3.5 px-4 bg-[#f2f8fb]/60 font-semibold text-slate-800 text-xs">${s.feeSmallDisplay}</td>
+            <td class="py-3.5 px-4 bg-[#fdf5f0]/60 font-semibold text-slate-800 text-xs">${s.feeMediumDisplay}</td>
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              <div class="flex items-center justify-center gap-1.5 text-[11px] font-bold">
+                <a href="${s.links.sample}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded bg-[#f2f8fb] text-[#0c4a6e] border border-sky-200 hover:bg-sky-100">គំរូ</a>
+                <a href="${s.links.textFlow}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded bg-[#f2faf3] text-[#14532d] border border-emerald-200 hover:bg-emerald-100">អក្សរ</a>
+                <a href="${s.links.visualFlow}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded bg-[#fdf5f0] text-[#78350f] border border-amber-200 hover:bg-amber-100">រូបភាព</a>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // Part B Packages
+      document.getElementById('tablePartBGrid').innerHTML = Object.keys(PACKAGES).map(key => {
+        const p = PACKAGES[key];
+        return `
+          <div class="rounded-2xl border-2 border-emerald-200 bg-[#f2faf3]/50 p-5 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="px-3 py-1 rounded-lg bg-[#14532d] text-white text-xs font-bold">${p.code} • កញ្ចប់សេវា</span>
+                <span class="text-xs font-bold text-[#0c4a6e] bg-white border border-sky-200 px-2.5 py-1 rounded-lg">${p.timeline}</span>
+              </div>
+              <button onclick="openPackageModal('${p.id}')" class="text-left text-base sm:text-lg font-bold text-[#0c4a6e] hover:underline block mb-1.5">
+                ${p.title}
+              </button>
+              <span class="text-xs font-bold text-[#78350f] bg-amber-100/80 px-2.5 py-1 rounded-md inline-block mb-3">
+                រូបមន្ត៖ ${p.formula}
+              </span>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                <div class="bg-white p-3 rounded-xl border border-sky-200">
+                  <span class="font-bold text-[#0c4a6e] block mb-1">សហគ្រាសធុនតូច៖</span>
+                  <div>• ឯកបុគ្គល៖ <strong>${formatKhmerRiel(p.fees.small.sole)}</strong></div>
+                  <div>• សហកម្មសិទ្ធិ៖ <strong>${formatKhmerRiel(p.fees.small.jv)}</strong></div>
+                </div>
+                <div class="bg-white p-3 rounded-xl border border-amber-200">
+                  <span class="font-bold text-[#78350f] block mb-1">សហគ្រាសធុនមធ្យម៖</span>
+                  <div>• ឯកបុគ្គល៖ <strong>${formatKhmerRiel(p.fees.medium.sole)}</strong></div>
+                  <div>• សហកម្មសិទ្ធិ៖ <strong>${formatKhmerRiel(p.fees.medium.jv)}</strong></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-emerald-200/80 flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+              <button onclick="openPackageModal('${p.id}')" class="text-[#14532d] hover:underline">មើលឯកសាររួមក្នុងកញ្ចប់ →</button>
+              <div class="flex items-center gap-2">
+                <a href="${p.links.textFlow}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-[#0c4a6e] hover:bg-sky-50">ឯកសារអក្សរ ↗</a>
+                <a href="${p.links.visualFlow}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-[#14532d] text-white hover:bg-emerald-900">រំហូររូបភាព ↗</a>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 7. INTERACTIVE DETAIL MODAL (For A.1-A.10 & B.1-B.4)
+    // =========================================================================
+    function openServiceModal(serviceId) {
+      const s = SERVICES[serviceId];
+      if (!s) return;
+
+      state.activeModalData = {
+        key: s.id,
+        code: s.code,
+        badge: `${s.code} • ${s.form}`,
+        ministry: s.ministry,
+        title: s.title,
+        timeline: s.timeline,
+        fees: s.fees,
+        docs: s.docs,
+        note: s.note,
+        links: s.links,
+        samples: s.samples
+      };
+
+      populateAndShowModal();
+    }
+
+    function openPackageModal(pkgId) {
+      const p = PACKAGES[pkgId];
+      if (!p) return;
+
+      const combinedDocs = [];
+      p.components.forEach(cid => {
+        const comp = SERVICES[cid];
+        comp.docs.forEach(d => {
+          combinedDocs.push(`[${comp.code}] ${d}`);
+        });
+      });
+
+      state.activeModalData = {
+        key: p.id,
+        code: p.code,
+        badge: `${p.code} • កញ្ចប់សេវា (${p.formula})`,
+        ministry: 'កញ្ចប់សេវារួមបញ្ចូលគ្នា (MoC • GDT • MLVT • MISTI • MoH)',
+        title: p.title,
+        timeline: p.timeline,
+        fees: p.fees,
+        docs: combinedDocs,
+        note: p.note,
+        links: p.links,
+        samples: p.components.map(cid => SERVICES[cid].samples[0])
+      };
+
+      populateAndShowModal();
+    }
+
+    function populateAndShowModal() {
+      const data = state.activeModalData;
+      if (!state.checkedItems[data.key]) {
+        state.checkedItems[data.key] = new Array(data.docs.length).fill(false);
+      }
+
+      document.getElementById('modalCodeFormBadge').textContent = data.badge;
+      document.getElementById('modalMinistryBadge').textContent = data.ministry;
+      document.getElementById('modalTitle').textContent = data.title;
+      document.getElementById('modalNoteBox').innerHTML = `<strong>កំណត់សម្គាល់៖</strong> ${data.note}`;
+
+      // Populate Tab 2: Fees & Timeline
+      document.getElementById('modalFeeTabDuration').textContent = data.timeline;
+      document.getElementById('modalFeeSmallBreakdown').innerHTML = `
+        <div class="flex justify-between py-1.5 border-b border-sky-200/70">
+          <span>ទម្រង់ឯកបុគ្គល (Sole Proprietorship)៖</span>
+          <strong class="text-[#0c4a6e]">${formatKhmerRiel(data.fees.small.sole)}</strong>
+        </div>
+        <div class="flex justify-between py-1.5">
+          <span>ទម្រង់សហកម្មសិទ្ធិ / ក្រុមហ៊ុន៖</span>
+          <strong class="text-[#0c4a6e]">${formatKhmerRiel(data.fees.small.jv)}</strong>
+        </div>
+      `;
+      document.getElementById('modalFeeMediumBreakdown').innerHTML = `
+        <div class="flex justify-between py-1.5 border-b border-amber-200/70">
+          <span>ទម្រង់ឯកបុគ្គល (Sole Proprietorship)៖</span>
+          <strong class="text-[#78350f]">${formatKhmerRiel(data.fees.medium.sole)}</strong>
+        </div>
+        <div class="flex justify-between py-1.5">
+          <span>ទម្រង់សហកម្មសិទ្ធិ / ក្រុមហ៊ុន៖</span>
+          <strong class="text-[#78350f]">${formatKhmerRiel(data.fees.medium.jv)}</strong>
+        </div>
+      `;
+
+      // Populate Tab 3: Canva / Drive External Links + Sample Previews
+      document.getElementById('modalResourceLinks').innerHTML = `
+        <a href="${data.links.sample}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#f2f8fb] hover:bg-sky-100 text-[#0c4a6e] border border-sky-200 text-xs font-bold transition">
+          <span>គំរូវិញ្ញាបនបត្រ / ឯកសារ (Canva) ↗</span>
+        </a>
+        <a href="${data.links.textFlow}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#f2faf3] hover:bg-emerald-100 text-[#14532d] border border-emerald-200 text-xs font-bold transition">
+          <span>ឯកសារតម្រូវជាអក្សរ (Canva / Drive) ↗</span>
+        </a>
+        <a href="${data.links.visualFlow}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#fdf5f0] hover:bg-amber-100 text-[#78350f] border border-amber-200 text-xs font-bold transition">
+          <span>រំហូរការងារជារូបភាព (Canva) ↗</span>
+        </a>
+      `;
+
+      document.getElementById('modalVisualPreviewGrid').innerHTML = data.samples.map(smp => `
+        <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 flex flex-col">
+          <span class="text-[11px] font-bold text-[#0c4a6e] mb-1">${smp.title}</span>
+          <span class="text-[11px] text-slate-500 mb-3">${smp.issuer}</span>
+          <div class="mt-auto bg-white rounded-xl border-4 border-double border-${smp.color}-300 p-4 shadow-inner">
+            <div class="text-center border-b border-slate-200 pb-2 mb-2.5">
+              <p class="font-kh-moul text-[10px] text-[#0c4a6e]">ព្រះរាជាណាចក្រកម្ពុជា</p>
+              <p class="text-[9px] font-semibold text-slate-500">ជាតិ សាសនា ព្រះមហាក្សត្រ</p>
+              <p class="text-xs font-bold text-${smp.color}-900 mt-1.5">${smp.title}</p>
+            </div>
+            <div class="space-y-1.5 text-[11px] text-slate-600">
+              <div class="flex justify-between"><span>លេខកូដ៖</span><strong class="font-mono">${smp.code}</strong></div>
+              <div class="flex justify-between"><span>រយៈពេល៖</span><strong>${data.timeline}</strong></div>
+            </div>
+            <div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-[9px] font-mono text-slate-400">QR VERIFIED</span>
+              <span class="px-2 py-0.5 rounded-full border border-red-600 text-red-700 font-bold text-[9px] -rotate-6">គំរូផ្លូវការ</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      renderModalChecklist();
+      switchModalTab('checklist');
+
+      document.getElementById('detailModal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function renderModalChecklist() {
+      const data = state.activeModalData;
+      const checks = state.checkedItems[data.key];
+      const doneCount = checks.filter(Boolean).length;
+
+      document.getElementById('modalProgressPill').textContent = `${toKhmerNum(doneCount)}/${toKhmerNum(data.docs.length)}`;
+
+      document.getElementById('modalChecklistList').innerHTML = data.docs.map((doc, idx) => {
+        const isChecked = checks[idx];
+        return `
+          <label class="flex items-start gap-3 p-3.5 rounded-2xl border ${isChecked ? 'bg-[#f2faf3] border-emerald-400' : 'bg-white border-slate-200 hover:bg-slate-50'} cursor-pointer transition">
+            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleSingleDoc(${idx})" class="mt-0.5 w-5 h-5 rounded text-emerald-700 border-slate-300 focus:ring-emerald-500 cursor-pointer" />
+            <span class="text-xs sm:text-sm ${isChecked ? 'text-[#14532d] font-bold line-through decoration-emerald-600/50' : 'text-slate-800 font-medium'}">
+              ${toKhmerNum(idx + 1)}. ${doc}
+            </span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function toggleSingleDoc(idx) {
+      const data = state.activeModalData;
+      state.checkedItems[data.key][idx] = !state.checkedItems[data.key][idx];
+      renderModalChecklist();
+    }
+
+    function toggleAllModalDocs() {
+      const data = state.activeModalData;
+      const checks = state.checkedItems[data.key];
+      const allDone = checks.every(Boolean);
+      state.checkedItems[data.key] = checks.map(() => !allDone);
+      renderModalChecklist();
+    }
+
+    function switchModalTab(tab) {
+      const panels = {
+        checklist: document.getElementById('mTabPanelChecklist'),
+        fees: document.getElementById('mTabPanelFees'),
+        visual: document.getElementById('mTabPanelVisual')
+      };
+      const btns = {
+        checklist: document.getElementById('mTabBtnChecklist'),
+        fees: document.getElementById('mTabBtnFees'),
+        visual: document.getElementById('mTabBtnVisual')
+      };
+
+      Object.keys(panels).forEach(k => {
+        if (k === tab) {
+          panels[k].classList.remove('hidden');
+          btns[k].classList.add('border-[#0c4a6e]', 'text-[#0c4a6e]');
+          btns[k].classList.remove('border-transparent', 'text-slate-500');
+        } else {
+          panels[k].classList.add('hidden');
+          btns[k].classList.remove('border-[#0c4a6e]', 'text-[#0c4a6e]');
+          btns[k].classList.add('border-transparent', 'text-slate-500');
+        }
+      });
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detailModal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function copyChecklistSummary() {
+      const data = state.activeModalData;
+      if (!data) return;
+
+      const summary = [
+        `${data.badge} — ${data.title}`,
+        `ស្ថាប័ន៖ ${data.ministry}`,
+        `រយៈពេល៖ ${data.timeline}`,
+        `កម្រៃ (ធុនតូច)៖ ឯកបុគ្គល ${formatKhmerRiel(data.fees.small.sole)} | សហកម្មសិទ្ធិ ${formatKhmerRiel(data.fees.small.jv)}`,
+        `កម្រៃ (ធុនមធ្យម)៖ ឯកបុគ្គល ${formatKhmerRiel(data.fees.medium.sole)} | សហកម្មសិទ្ធិ ${formatKhmerRiel(data.fees.medium.jv)}`,
+        `តំណគំរូ៖ ${data.links.sample}`,
+        `តំណរំហូរអក្សរ៖ ${data.links.textFlow}`,
+        `ឯកសារតម្រូវ៖`,
+        ...data.docs.map((d, i) => `${i + 1}. ${d}`)
+      ].join('\n');
+
+      const ta = document.createElement('textarea');
+      ta.value = summary;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('បានចម្លងបញ្ជីឯកសារ និងតំណភ្ជាប់ដោយជោគជ័យ!');
+      } catch (e) {
+        showToast('មិនអាចចម្លងបានទេ');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastText').textContent = msg;
+      box.classList.remove('hidden');
+      setTimeout(() => box.classList.add('hidden'), 3000);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeDetailModal();
+        closeCertDrawer();
+        closeTextDocModal();
+        closeFlowModal();
+      }
+    });
+
+    // Initialize Home View
+    navigateTo('home');
+
+    // PWA Service Worker & Install Prompt
+    let deferredInstallPrompt = null;
+
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById('pwaInstallBtn');
+      if (btn) {
+        btn.classList.remove('hidden');
+        btn.classList.add('inline-flex');
+      }
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      const btn = document.getElementById('pwaInstallBtn');
+      if (btn) {
+        btn.classList.add('hidden');
+        btn.classList.remove('inline-flex');
+      }
+      showToast('បានដំឡើងកម្មវិធីដោយជោគជ័យ!');
+    });
+
+    async function installPwaApp() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+    }
+  </script>
+</body>
+</html>
