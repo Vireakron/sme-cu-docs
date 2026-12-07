@@ -1,4 +1,4 @@
-const CACHE_NAME = 'smecu-soap-pwa-v1';
+const CACHE_NAME = 'smecu-soap-pwa-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
