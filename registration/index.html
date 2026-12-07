@@ -385,10 +385,10 @@
                 </span>
               </div>
 
-              <!-- Rounded Pill Cards -->
+              <!-- Rounded Pill Cards (Display-Only, Auto-Calculated) -->
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                 <!-- Pill Card 1: សហគ្រាសធុនតូច -->
-                <button type="button" onclick="selectManualSize('small')" id="pillCardSmall" class="text-left p-5 sm:p-6 rounded-2xl bg-slate-100/80 border-2 border-slate-200 opacity-55 transition-all flex items-center justify-between gap-4">
+                <div id="pillCardSmall" class="text-left p-5 sm:p-6 rounded-2xl bg-slate-100/80 border-2 border-slate-200 opacity-55 transition-all flex items-center justify-between gap-4 select-none cursor-default">
                   <div>
                     <span id="pillSmallSub" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
                       ចំណាត់ថ្នាក់ទី ១
@@ -403,10 +403,10 @@
                   <div id="pillSmallCheck" class="w-8 h-8 rounded-full border-2 border-slate-200 flex items-center justify-center shrink-0 text-transparent transition-all">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
                   </div>
-                </button>
+                </div>
 
                 <!-- Pill Card 2: សហគ្រាសធុនមធ្យម -->
-                <button type="button" onclick="selectManualSize('medium')" id="pillCardMedium" class="text-left p-5 sm:p-6 rounded-2xl bg-slate-100/80 border-2 border-slate-200 opacity-55 transition-all flex items-center justify-between gap-4">
+                <div id="pillCardMedium" class="text-left p-5 sm:p-6 rounded-2xl bg-slate-100/80 border-2 border-slate-200 opacity-55 transition-all flex items-center justify-between gap-4 select-none cursor-default">
                   <div>
                     <span id="pillMediumSub" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
                       ចំណាត់ថ្នាក់ទី ២
@@ -421,10 +421,10 @@
                   <div id="pillMediumCheck" class="w-8 h-8 rounded-full border-2 border-slate-200 flex items-center justify-center shrink-0 text-transparent transition-all">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
                   </div>
-                </button>
+                </div>
 
                 <!-- Pill Card 3: មិនស្ថិតក្នុងខ្នាតសហគ្រាសធុនតូច ឬមធ្យម -->
-                <button type="button" onclick="selectManualSize('other')" id="pillCardOther" class="text-left p-5 sm:p-6 rounded-2xl bg-slate-100/80 border-2 border-slate-200 opacity-55 transition-all flex items-center justify-between gap-4">
+                <div id="pillCardOther" class="text-left p-5 sm:p-6 rounded-2xl bg-slate-100/80 border-2 border-slate-200 opacity-55 transition-all flex items-center justify-between gap-4 select-none cursor-default">
                   <div>
                     <span id="pillOtherSub" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
                       ចំណាត់ថ្នាក់ទី ៣
@@ -439,7 +439,7 @@
                   <div id="pillOtherCheck" class="w-8 h-8 rounded-full border-2 border-slate-200 flex items-center justify-center shrink-0 text-transparent transition-all">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
                   </div>
-                </button>
+                </div>
               </div>
             </div>
 
@@ -1566,23 +1566,6 @@
       highlightSizePills(null);
     }
 
-    function selectManualSize(sizeKey) {
-      state.detectedSize = sizeKey;
-      highlightSizePills(sizeKey);
-      const badge = document.getElementById('classificationStatusBadge');
-
-      if (sizeKey === 'small') {
-        badge.textContent = 'បានជ្រើសរើស៖ សហគ្រាសធុនតូច';
-        badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-sky-100 text-[#0c4a6e]';
-      } else if (sizeKey === 'medium') {
-        badge.textContent = 'បានជ្រើសរើស៖ សហគ្រាសធុនមធ្យម';
-        badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-[#78350f]';
-      } else {
-        badge.textContent = 'បានជ្រើសរើស៖ មិនស្ថិតក្នុងខ្នាតសហគ្រាសធុនតូច ឬមធ្យម';
-        badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-rose-100 text-rose-800';
-      }
-    }
-
     function updateSizeRuleDescriptions(businessType) {
       const smallDesc = document.getElementById('pillSmallDesc');
       const mediumDesc = document.getElementById('pillMediumDesc');
@@ -1717,9 +1700,9 @@
       }
 
       // Reset all to greyed-out unselected state
-      cardSmall.className = 'text-left p-5 sm:p-6 rounded-2xl bg-slate-100/80 border-2 border-slate-200 opacity-55 transition-all flex items-center justify-between gap-4';
-      cardMedium.className = 'text-left p-5 sm:p-6 rounded-2xl bg-slate-100/80 border-2 border-slate-200 opacity-55 transition-all flex items-center justify-between gap-4';
-      cardOther.className = 'text-left p-5 sm:p-6 rounded-2xl bg-slate-100/80 border-2 border-slate-200 opacity-55 transition-all flex items-center justify-between gap-4';
+      cardSmall.className = 'text-left p-5 sm:p-6 rounded-2xl bg-slate-100/80 border-2 border-slate-200 opacity-55 transition-all flex items-center justify-between gap-4 select-none cursor-default';
+      cardMedium.className = 'text-left p-5 sm:p-6 rounded-2xl bg-slate-100/80 border-2 border-slate-200 opacity-55 transition-all flex items-center justify-between gap-4 select-none cursor-default';
+      cardOther.className = 'text-left p-5 sm:p-6 rounded-2xl bg-slate-100/80 border-2 border-slate-200 opacity-55 transition-all flex items-center justify-between gap-4 select-none cursor-default';
       checkSmall.className = 'w-8 h-8 rounded-full border-2 border-slate-200 flex items-center justify-center shrink-0 text-transparent transition-all';
       checkMedium.className = 'w-8 h-8 rounded-full border-2 border-slate-200 flex items-center justify-center shrink-0 text-transparent transition-all';
       checkOther.className = 'w-8 h-8 rounded-full border-2 border-slate-200 flex items-center justify-center shrink-0 text-transparent transition-all';
@@ -1728,15 +1711,15 @@
       titleOther.className = 'text-lg sm:text-xl font-bold text-slate-400 block';
 
       if (activeKey === 'small') {
-        cardSmall.className = 'text-left p-5 sm:p-6 rounded-2xl bg-white border-2 border-sky-600 ring-4 ring-sky-100 shadow-md opacity-100 transition-all flex items-center justify-between gap-4';
+        cardSmall.className = 'text-left p-5 sm:p-6 rounded-2xl bg-white border-2 border-sky-600 ring-4 ring-sky-100 shadow-md opacity-100 transition-all flex items-center justify-between gap-4 select-none cursor-default';
         checkSmall.className = 'w-8 h-8 rounded-full bg-sky-600 border-2 border-sky-600 flex items-center justify-center shrink-0 text-white transition-all';
         titleSmall.className = 'text-lg sm:text-xl font-bold text-[#0c4a6e] block';
       } else if (activeKey === 'medium') {
-        cardMedium.className = 'text-left p-5 sm:p-6 rounded-2xl bg-white border-2 border-orange-500 ring-4 ring-orange-100 shadow-md opacity-100 transition-all flex items-center justify-between gap-4';
+        cardMedium.className = 'text-left p-5 sm:p-6 rounded-2xl bg-white border-2 border-orange-500 ring-4 ring-orange-100 shadow-md opacity-100 transition-all flex items-center justify-between gap-4 select-none cursor-default';
         checkMedium.className = 'w-8 h-8 rounded-full bg-orange-500 border-2 border-orange-500 flex items-center justify-center shrink-0 text-white transition-all';
         titleMedium.className = 'text-lg sm:text-xl font-bold text-orange-900 block';
       } else if (activeKey === 'other') {
-        cardOther.className = 'text-left p-5 sm:p-6 rounded-2xl bg-white border-2 border-rose-600 ring-4 ring-rose-100 shadow-md opacity-100 transition-all flex items-center justify-between gap-4';
+        cardOther.className = 'text-left p-5 sm:p-6 rounded-2xl bg-white border-2 border-rose-600 ring-4 ring-rose-100 shadow-md opacity-100 transition-all flex items-center justify-between gap-4 select-none cursor-default';
         checkOther.className = 'w-8 h-8 rounded-full bg-rose-600 border-2 border-rose-600 flex items-center justify-center shrink-0 text-white transition-all';
         titleOther.className = 'text-lg sm:text-xl font-bold text-rose-900 block';
       }
