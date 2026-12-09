@@ -864,23 +864,25 @@
             </p>
           </div>
 
-          <!-- View Toggle: View A (ទម្រង់ ៣+១+N) vs View B (តារាង Menu មុខសេវាពេញលេញ A & B) -->
+          <!-- View Toggle: View A (ទម្រង់ ៣+១+N - disabled) vs View B (តារាង Menu មុខសេវាពេញលេញ A & B) -->
           <div class="inline-flex p-1.5 rounded-2xl bg-white border border-emerald-200 shadow-xs self-start lg:self-auto">
+            <!--
             <button id="btnViewCols" onclick="switchDocSubView('cols')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#14532d] text-white shadow-xs transition">
               ទម្រង់ “៣ + ១ + N”
             </button>
-            <button id="btnViewTable" onclick="switchDocSubView('table')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-[#14532d] transition">
+            -->
+            <button id="btnViewTable" onclick="switchDocSubView('table')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#14532d] text-white shadow-xs transition">
               តារាង Menu មុខសេវាពេញលេញ (A &amp; B)
             </button>
           </div>
         </div>
       </div>
 
-      <!-- VIEW A: ទម្រង់ "៣ + ១ + N" 3-Column Layout (matching image_fad42c.png) -->
+      <!-- VIEW A: ទម្រង់ "៣ + ១ + N" 3-Column Layout (Commented out - no longer used)
       <div id="subViewCols" class="bg-[#f2faf3]/60 rounded-3xl border border-emerald-200/70 p-5 sm:p-8">
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
           
-          <!-- Column 1: ទម្រង់ “៣” -->
+          [Column 1: ទម្រង់ “៣”]
           <div class="bg-white rounded-3xl border-2 border-emerald-200/80 shadow-sm overflow-hidden">
             <div class="bg-[#f2faf3] border-b border-emerald-200/80 px-6 py-4 flex items-center justify-between">
               <div>
@@ -892,7 +894,7 @@
             <div id="colForm3" class="p-5 space-y-3"></div>
           </div>
 
-          <!-- Column 2: ទម្រង់ “១” -->
+          [Column 2: ទម្រង់ “១”]
           <div class="bg-white rounded-3xl border-2 border-emerald-200/80 shadow-sm overflow-hidden">
             <div class="bg-[#f2faf3] border-b border-emerald-200/80 px-6 py-4 flex items-center justify-between">
               <div>
@@ -904,7 +906,7 @@
             <div id="colForm1" class="p-5 space-y-3"></div>
           </div>
 
-          <!-- Column 3: ទម្រង់ “N” -->
+          [Column 3: ទម្រង់ “N”]
           <div class="bg-white rounded-3xl border-2 border-emerald-200/80 shadow-sm overflow-hidden">
             <div class="bg-[#f2faf3] border-b border-emerald-200/80 px-6 py-4 flex items-center justify-between">
               <div>
@@ -918,9 +920,10 @@
 
         </div>
       </div>
+      -->
 
       <!-- VIEW B: តារាង Menu មុខសេវាពេញលេញ (A & B) from Sheet 15.11.26 -->
-      <div id="subViewTable" class="hidden space-y-8 animate-view">
+      <div id="subViewTable" class="space-y-8 animate-view">
         <!-- Part A: Individual Services A.1 - A.10 -->
         <div class="bg-white rounded-3xl border-2 border-slate-200 shadow-sm overflow-hidden">
           <div class="bg-[#0c4a6e] px-6 py-4 text-white flex flex-wrap items-center justify-between gap-2">
@@ -1509,7 +1512,7 @@
       if (view === 'requirements') {
         renderRequirements();
       } else if (view === 'documents') {
-        renderDocumentsCols();
+        // renderDocumentsCols(); // Disabled: ទម្រង់ “៣ + ១ + N” tab removed
         renderFullMenuTables();
       }
 
@@ -2662,24 +2665,14 @@ ${certLines}`;
     // 6. VIEW 4: DOCUMENTS 3+1+N & FULL EXCEL TABLE (ផ្នែកទី ៣)
     // =========================================================================
     function switchDocSubView(mode) {
-      const colsEl = document.getElementById('subViewCols');
+      // ទម្រង់ “៣ + ១ + N” (cols) sub-view is commented out; always show table view
       const tableEl = document.getElementById('subViewTable');
-      const btnCols = document.getElementById('btnViewCols');
       const btnTable = document.getElementById('btnViewTable');
-
-      if (mode === 'cols') {
-        colsEl.classList.remove('hidden');
-        tableEl.classList.add('hidden');
-        btnCols.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#14532d] text-white shadow-xs transition';
-        btnTable.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-[#14532d] transition';
-      } else {
-        colsEl.classList.add('hidden');
-        tableEl.classList.remove('hidden');
-        btnTable.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#14532d] text-white shadow-xs transition';
-        btnCols.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-[#14532d] transition';
-      }
+      if (tableEl) tableEl.classList.remove('hidden');
+      if (btnTable) btnTable.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#14532d] text-white shadow-xs transition';
     }
 
+    /* Disabled: ទម្រង់ “៣ + ១ + N” 3-column component no longer used
     function renderDocumentsCols() {
       const col3 = ['A1'];
       const col1 = ['A2'];
@@ -2718,6 +2711,7 @@ ${certLines}`;
       document.getElementById('colForm1').innerHTML = col1.map(renderCard).join('');
       document.getElementById('colFormN').innerHTML = colN.map(renderCard).join('');
     }
+    */
 
     function renderFullMenuTables() {
       const partAIds = ['A1', 'A2', 'A3', 'A4', 'A5', 'A7', 'A8', 'A9', 'A10'];
