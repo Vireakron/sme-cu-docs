@@ -294,9 +294,23 @@
               <div class="lg:col-span-6 flex flex-col justify-between gap-3 bg-slate-50/70 border border-slate-200/80 rounded-2xl p-4 sm:p-5">
                 <!-- Box 1: ចំនួនបុគ្គលិក -->
                 <div>
-                  <label for="staffInput" class="block text-sm font-bold text-[#0c4a6e] mb-1">
-                    ចំនួនបុគ្គលិក
-                  </label>
+                  <div class="flex items-center gap-1.5 mb-1">
+                    <label for="staffInput" class="block text-sm font-bold text-[#0c4a6e]">
+                      ចំនួនបុគ្គលិក
+                    </label>
+                    <button
+                      type="button"
+                      onclick="openSizeNoteModal('staff')"
+                      title="ខ្លឹមសារបកស្រាយបន្ថែម (បុគ្គលិកពេញម៉ោង)"
+                      aria-label="ខ្លឹមសារបកស្រាយបន្ថែមអំពីចំនួនបុគ្គលិក"
+                      class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-sky-100 hover:bg-[#0c4a6e] text-[#0c4a6e] hover:text-white text-[11px] font-bold transition cursor-pointer"
+                    >
+                      <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                      </svg>
+                      <span>សម្គាល់</span>
+                    </button>
+                  </div>
                   <div class="relative">
                     <input
                       id="staffInput"
@@ -316,9 +330,23 @@
 
                 <!-- Box 2: ផលរបរ (ចំណូលប្រចាំឆ្នាំ) -->
                 <div>
-                  <label for="revenueInput" class="block text-sm font-bold text-[#0c4a6e] mb-1">
-                    ផលរបរ (ចំណូលប្រចាំឆ្នាំ)
-                  </label>
+                  <div class="flex items-center gap-1.5 mb-1">
+                    <label for="revenueInput" class="block text-sm font-bold text-[#0c4a6e]">
+                      ផលរបរ (ចំណូលប្រចាំឆ្នាំ)
+                    </label>
+                    <button
+                      type="button"
+                      onclick="openSizeNoteModal('revenue')"
+                      title="ខ្លឹមសារបកស្រាយបន្ថែម (ផលរបរប្រចាំឆ្នាំ)"
+                      aria-label="ខ្លឹមសារបកស្រាយបន្ថែមអំពីផលរបរប្រចាំឆ្នាំ"
+                      class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-sky-100 hover:bg-[#0c4a6e] text-[#0c4a6e] hover:text-white text-[11px] font-bold transition cursor-pointer"
+                    >
+                      <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                      </svg>
+                      <span>សម្គាល់</span>
+                    </button>
+                  </div>
                   <div class="relative">
                     <input
                       id="revenueInput"
@@ -1062,6 +1090,120 @@
           </button>
         </div>
 
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SIZE CLASSIFICATION NOTE DIALOG (ខ្លឹមសារបកស្រាយបន្ថែម)              -->
+  <!-- ===================================================================== -->
+  <div id="sizeNoteModal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="sizeNoteModalTitle" role="dialog" aria-modal="true">
+    <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity" onclick="closeSizeNoteModal()"></div>
+
+    <div class="flex min-h-full items-center justify-center p-3 sm:p-6">
+      <div class="relative w-full max-w-3xl bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden animate-view">
+        <!-- Modal Header -->
+        <div class="bg-gradient-to-r from-[#0c4a6e] to-sky-700 px-6 py-5 text-white relative text-center">
+          <p class="text-sky-200 text-xs sm:text-sm font-bold">ខ្លឹមសារបកស្រាយបន្ថែម</p>
+          <p class="text-sky-100 text-xs font-semibold mt-0.5">ស្តីពី</p>
+          <h3 id="sizeNoteModalTitle" class="text-lg sm:text-xl font-bold mt-0.5 leading-snug">
+            ការចាត់ថ្នាក់សហគ្រាសធុនតូចនិងមធ្យម
+          </h3>
+          <button
+            type="button"
+            onclick="closeSizeNoteModal()"
+            class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition"
+            aria-label="បិទផ្ទាំង"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="p-5 sm:p-7 space-y-5 max-h-[75vh] overflow-y-auto text-sm text-slate-800 leading-relaxed">
+          <p class="text-slate-700 font-medium">
+            ការចាត់ថ្នាក់សហគ្រាសធុនតូចនិងមធ្យម ត្រូវបែងចែកតាមវិស័យនិងផ្អែកលើចំនួនបុគ្គលិកពេញម៉ោងនិងកម្រិតផលរបរប្រចាំឆ្នាំ។
+          </p>
+
+          <!-- Classification Table -->
+          <div class="overflow-x-auto rounded-2xl border border-slate-300">
+            <table class="w-full text-center border-collapse min-w-[560px] text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-[#0c4a6e]/10 text-[#0c4a6e] font-bold">
+                  <th rowspan="2" class="border-b border-r border-slate-300 px-3 py-3 text-left sm:text-center">ការចាត់ថ្នាក់</th>
+                  <th colspan="2" class="border-b border-r border-slate-300 px-3 py-2.5">វិស័យឧស្សាហកម្មនិងកសិកម្ម</th>
+                  <th colspan="2" class="border-b border-slate-300 px-3 py-2.5">វិស័យសេវាកម្មនិងពាណិជ្ជកម្ម</th>
+                </tr>
+                <tr class="bg-slate-50 text-slate-700 font-bold">
+                  <th class="border-b border-r border-slate-300 px-3 py-2">ចំនួនបុគ្គលិក<br/><span class="font-medium text-xs text-slate-500">(នាក់)</span></th>
+                  <th class="border-b border-r border-slate-300 px-3 py-2">កម្រិតផលរបរ<br/><span class="font-medium text-xs text-slate-500">(លានរៀល)</span></th>
+                  <th class="border-b border-r border-slate-300 px-3 py-2">ចំនួនបុគ្គលិក<br/><span class="font-medium text-xs text-slate-500">(នាក់)</span></th>
+                  <th class="border-b border-slate-300 px-3 py-2">កម្រិតផលរបរ<br/><span class="font-medium text-xs text-slate-500">(លានរៀល)</span></th>
+                </tr>
+              </thead>
+              <tbody class="tabular-nums">
+                <tr class="bg-white">
+                  <td class="border-b border-r border-slate-300 px-3 py-2.5 font-bold text-[#0c4a6e] text-left">សហគ្រាសធុនតូច</td>
+                  <td class="border-b border-r border-slate-300 px-3 py-2.5 font-semibold">5-199</td>
+                  <td class="border-b border-r border-slate-300 px-3 py-2.5 font-semibold">250-1600</td>
+                  <td class="border-b border-r border-slate-300 px-3 py-2.5 font-semibold">5-199</td>
+                  <td class="border-b border-slate-300 px-3 py-2.5 font-semibold">250-1000</td>
+                </tr>
+                <tr class="bg-slate-50/60">
+                  <td class="border-r border-slate-300 px-3 py-2.5 font-bold text-[#78350f] text-left">សហគ្រាសធុនមធ្យម</td>
+                  <td class="border-r border-slate-300 px-3 py-2.5 font-semibold">5-199</td>
+                  <td class="border-r border-slate-300 px-3 py-2.5 font-semibold">1600-8000</td>
+                  <td class="border-r border-slate-300 px-3 py-2.5 font-semibold">5-199</td>
+                  <td class="px-3 py-2.5 font-semibold">1000-6000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Inconsistency Rule Notice -->
+          <div class="p-3.5 sm:p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950 text-xs sm:text-sm font-medium">
+            ករណីចំនួនបុគ្គលិកនិងកម្រិតផលរបរប្រចាំឆ្នាំ មិនមានសង្គតិភាព នោះការចាត់ថ្នាក់ត្រូវបានកំណត់ស្របតាមកម្រិតផលរបរប្រចាំឆ្នាំ។
+          </div>
+
+          <!-- Notes Section (សម្គាល់៖) -->
+          <div class="space-y-3">
+            <h4 class="text-sm sm:text-base font-bold text-[#0c4a6e]">សម្គាល់៖</h4>
+
+            <!-- Note 1: បុគ្គលិកពេញម៉ោង -->
+            <div id="sizeNoteStaffBox" class="p-4 rounded-2xl bg-slate-50 border-2 border-slate-200 transition-colors">
+              <h5 class="font-bold text-[#0c4a6e] mb-2 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-xs border-2 border-[#0c4a6e] inline-block shrink-0"></span>
+                <span>បុគ្គលិកពេញម៉ោង៖</span>
+              </h5>
+              <ul class="list-disc pl-6 space-y-1 text-xs sm:text-sm text-slate-700">
+                <li>ជាបុគ្គលិកដែលបម្រើការងារពេញម៉ោងឲ្យនិយោជក ៨ម៉ោង/ថ្ងៃ ឬ ៤៨ ម៉ោង/សប្តាហ៍</li>
+                <li>មានកិច្ចសន្យាជាលាយលក្ខណ៍អក្សរ ឬផ្ទាល់មាត់</li>
+                <li>មិនរាប់បញ្ចូល៖ បុគ្គលិកស៊ីឈ្នួលតាមថ្ងៃ ឬតាមរដូវ និងបុគ្គលិកចំពោះកិច្ច (Contract based)។</li>
+              </ul>
+            </div>
+
+            <!-- Note 2: ផលរបរប្រចាំឆ្នាំ -->
+            <div id="sizeNoteRevenueBox" class="p-4 rounded-2xl bg-slate-50 border-2 border-slate-200 transition-colors">
+              <h5 class="font-bold text-[#0c4a6e] mb-2 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-xs border-2 border-[#0c4a6e] inline-block shrink-0"></span>
+                <span>ផលរបរប្រចាំឆ្នាំ៖</span>
+              </h5>
+              <ul class="list-disc pl-6 space-y-1 text-xs sm:text-sm text-slate-700">
+                <li>ជាចំណូលដែលបានពីការលក់ផលិតផល ឬសេវា មុនការបង់ពន្ធ ឬចំណាយផ្សេងៗ</li>
+                <li>មិនរាប់បញ្ចូលទ្រព្យសកម្ម ដូចជា ដី អាគារ និងគ្រឿងម៉ាស៊ីនឡើយ។</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex justify-end">
+          <button type="button" onclick="closeSizeNoteModal()" class="px-6 py-2.5 rounded-xl bg-[#0c4a6e] hover:bg-sky-900 text-white text-xs sm:text-sm font-bold shadow-xs transition">
+            រួចរាល់ / បិទ
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -3003,9 +3145,31 @@ ${certLines}`;
       setTimeout(() => box.classList.add('hidden'), 3000);
     }
 
+    function openSizeNoteModal(focusSection) {
+      const modal = document.getElementById('sizeNoteModal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+
+      const staffBox = document.getElementById('sizeNoteStaffBox');
+      const revBox = document.getElementById('sizeNoteRevenueBox');
+      const baseCls = 'p-4 rounded-2xl bg-slate-50 border-2 border-slate-200 transition-colors';
+      const activeCls = 'p-4 rounded-2xl bg-sky-50 border-2 border-sky-400 ring-2 ring-sky-100 transition-colors';
+      if (staffBox) staffBox.className = focusSection === 'staff' ? activeCls : baseCls;
+      if (revBox) revBox.className = focusSection === 'revenue' ? activeCls : baseCls;
+    }
+
+    function closeSizeNoteModal() {
+      const modal = document.getElementById('sizeNoteModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeDetailModal();
+        closeSizeNoteModal();
         closeCertDrawer();
         closeTextDocModal();
         closeFlowModal();
