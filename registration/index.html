@@ -938,7 +938,7 @@
           </div>
         </div>
 
-        <!-- Part B: Packages B.1 - B.4 -->
+        <!-- Part B: Packages B.1 - B.4 (Commented out - hidden)
         <div class="bg-white rounded-3xl border-2 border-emerald-200 shadow-sm overflow-hidden">
           <div class="bg-[#14532d] px-6 py-4 text-white flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -949,6 +949,7 @@
           </div>
           <div id="tablePartBGrid" class="p-6 grid grid-cols-1 md:grid-cols-2 gap-5"></div>
         </div>
+        -->
       </div>
     </section>
 
@@ -2728,8 +2729,9 @@ ${certLines}`;
         `;
       }).join('');
 
-      // Part B Packages
-      document.getElementById('tablePartBGrid').innerHTML = Object.keys(PACKAGES).map(key => {
+      /* Disabled: Part B Packages hidden
+      const partBGrid = document.getElementById('tablePartBGrid');
+      if (partBGrid) partBGrid.innerHTML = Object.keys(PACKAGES).map(key => {
         const p = PACKAGES[key];
         return `
           <div class="rounded-2xl border-2 border-emerald-200 bg-[#f2faf3]/50 p-5 flex flex-col justify-between gap-4">
@@ -2769,6 +2771,7 @@ ${certLines}`;
           </div>
         `;
       }).join('');
+      */
     }
 
     // =========================================================================
