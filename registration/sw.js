@@ -1,10 +1,11 @@
-const CACHE_NAME = 'smecu-soap-pwa-v3';
+const CACHE_NAME = 'smecu-soap-pwa-v4';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './bg-soap.jpg'
 ];
 
 self.addEventListener('install', (event) => {

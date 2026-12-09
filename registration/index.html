@@ -46,8 +46,18 @@
   <style>
     body {
       font-family: 'Kantumruy Pro', 'Noto Sans Khmer', sans-serif;
-      background-color: #f8fafc;
+      background-color: #e6f4fc;
+      background-image: url('./bg-soap.jpg');
+      background-size: 100% 100%;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
       color: #0f172a;
+    }
+    @media (max-width: 767px) {
+      body {
+        background-size: cover;
+      }
     }
     .font-kh-moul {
       font-family: 'Moul', serif;
@@ -89,6 +99,7 @@
     @media print {
       body {
         background-color: #ffffff !important;
+        background-image: none !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
@@ -106,10 +117,10 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800 antialiased selection:bg-sky-100 selection:text-sky-900">
+<body class="min-h-screen flex flex-col text-slate-800 antialiased selection:bg-sky-100 selection:text-sky-900">
 
   <!-- Sticky Top Navigation Bar -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
+  <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-sky-200/70 shadow-xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-3 gap-3">
         <!-- Brand & Title -->
@@ -199,7 +210,7 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 max-w-6xl mx-auto">
         
         <!-- Card 1 -->
-        <button onclick="navigateTo('size')" class="card-lift group relative flex flex-col items-center text-center p-8 sm:p-10 rounded-3xl bg-[#f2f8fb] border-2 border-sky-200/90 hover:border-[#0c4a6e] shadow-md hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-sky-200">
+        <button onclick="navigateTo('size')" class="card-lift group relative flex flex-col items-center text-center p-8 sm:p-10 rounded-3xl bg-[#f2f8fb]/85 backdrop-blur-sm border-2 border-sky-200/90 hover:border-[#0c4a6e] shadow-md hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-sky-200">
           <div class="w-20 h-20 rounded-2xl bg-white text-[#0c4a6e] shadow-sm border border-sky-100 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-[#0c4a6e] group-hover:text-white transition-all">
             <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
@@ -219,7 +230,7 @@
         </button>
 
         <!-- Card 2 -->
-        <button onclick="navigateTo('requirements')" class="card-lift group relative flex flex-col items-center text-center p-8 sm:p-10 rounded-3xl bg-[#f2f8fb] border-2 border-sky-200/90 hover:border-[#0c4a6e] shadow-md hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-sky-200">
+        <button onclick="navigateTo('requirements')" class="card-lift group relative flex flex-col items-center text-center p-8 sm:p-10 rounded-3xl bg-[#f2f8fb]/85 backdrop-blur-sm border-2 border-sky-200/90 hover:border-[#0c4a6e] shadow-md hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-sky-200">
           <div class="w-20 h-20 rounded-2xl bg-white text-[#0c4a6e] shadow-sm border border-sky-100 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-[#0c4a6e] group-hover:text-white transition-all">
             <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
@@ -239,7 +250,7 @@
         </button>
 
         <!-- Card 3 -->
-        <button onclick="navigateTo('documents')" class="card-lift group relative flex flex-col items-center text-center p-8 sm:p-10 rounded-3xl bg-[#f2f8fb] border-2 border-sky-200/90 hover:border-[#0c4a6e] shadow-md hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-sky-200">
+        <button onclick="navigateTo('documents')" class="card-lift group relative flex flex-col items-center text-center p-8 sm:p-10 rounded-3xl bg-[#f2f8fb]/85 backdrop-blur-sm border-2 border-sky-200/90 hover:border-[#0c4a6e] shadow-md hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-sky-200">
           <div class="w-20 h-20 rounded-2xl bg-white text-[#0c4a6e] shadow-sm border border-sky-100 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-[#0c4a6e] group-hover:text-white transition-all">
             <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -1217,7 +1228,7 @@
   </div>
 
   <!-- Footer -->
-  <footer class="bg-white border-t border-slate-200 mt-auto py-4">
+  <footer class="bg-white/85 backdrop-blur-md border-t border-sky-200/70 mt-auto py-4">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
       <span>ប្រព័ន្ធគំរូ (Prototype) • ព័ត៌មានពាក់ព័ន្ធនឹងការចុះបញ្ជី (គម្រោងសាប៊ូ)</span>
       <span>អ.ស.ត.ម. (SME CU) • ទិន្នន័យយោង Sheet 15.11.26</span>
