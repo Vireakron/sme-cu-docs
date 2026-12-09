@@ -523,7 +523,6 @@
               <select id="selectSize" onchange="recalculate()" class="custom-select w-full h-10 pl-3.5 pr-9 rounded-lg border border-slate-200 bg-slate-50/60 hover:bg-white focus:bg-white text-sm font-medium text-slate-800 focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/15 transition-all cursor-pointer">
                 <option value="small">សហគ្រាសធុនតូច</option>
                 <option value="medium">សហគ្រាសធុនមធ្យម</option>
-                <option value="large">សហគ្រាសធុនធំ</option>
               </select>
             </div>
 
@@ -545,9 +544,9 @@
                 ផលិតផល
               </label>
               <select id="selectProduct" onchange="recalculate()" class="custom-select w-full h-10 pl-3.5 pr-9 rounded-lg border border-slate-200 bg-slate-50/60 hover:bg-white focus:bg-white text-sm font-medium text-slate-800 focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/15 transition-all cursor-pointer">
-                <option value="cosmetic">សាប៊ូគ្រឿងសម្អាង</option>
-                <option value="food">អាហារ និងភេសជ្ជៈ</option>
-                <option value="medical">ឱសថ និងបរិក្ខារពេទ្យ</option>
+                <option value="cosmetic">សាប៊ូមិនមែនជាគ្រឿងសម្អាង</option>
+                <option value="food">សាប៊ូជាគ្រឿងសម្អាង</option>
+                <option value="medical">សាប៊ូ និងគ្រឿងសម្អាង</option>
               </select>
             </div>
 
@@ -558,7 +557,7 @@
               </label>
               <select id="selectForm" onchange="recalculate()" class="custom-select w-full h-10 pl-3.5 pr-9 rounded-lg border border-slate-200 bg-slate-50/60 hover:bg-white focus:bg-white text-sm font-medium text-slate-800 focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/15 transition-all cursor-pointer">
                 <option value="sole">ឯកបុគ្គល</option>
-                <option value="llc">ក្រុមហ៊ុនឯកជនទទួលខុសត្រូវមានកម្រិត</option>
+                <option value="llc">សហកម្មសិទ្ធិ</option>
               </select>
             </div>
           </div>
@@ -1970,7 +1969,6 @@
       const sizeMap = {
         small: { kh: 'សហគ្រាសធុនតូច', short: 'ធុនតូច', mult: 1.0, daysAdd: 0, pkg: 'B.2' },
         medium: { kh: 'សហគ្រាសធុនមធ្យម', short: 'ធុនមធ្យម', mult: 1.45, daysAdd: 4, pkg: 'B.3' },
-        large: { kh: 'សហគ្រាសធុនធំ', short: 'ធុនធំ', mult: 2.1, daysAdd: 7, pkg: 'B.4' }
       };
 
       const opMap = {
