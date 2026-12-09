@@ -170,7 +170,7 @@
   </header>
 
   <!-- Main Content Container -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
 
     <!-- ===================================================================== -->
     <!-- VIEW 1: ផ្ទាំងដើម (HOME OVERVIEW)                                     -->
@@ -265,9 +265,9 @@
     <!-- VIEW 2: ផ្នែកទី ១៖ ប៉ារ៉ាម៉ែត្រ កំណត់ខ្នាតអាជីវកម្ម (image_fad449.png)  -->
     <!-- ===================================================================== -->
     <section id="view-size" class="hidden animate-view">
-      <div class="max-w-4xl mx-auto">
+      <div class="max-w-7xl mx-auto">
         <!-- Top Back Bar -->
-        <div class="no-print flex flex-wrap items-center justify-between gap-3 mb-6">
+        <div class="no-print flex flex-wrap items-center justify-between gap-3 mb-3">
           <button onclick="navigateTo('home')" class="inline-flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-[#0c4a6e] bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-xs">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
             ត្រឡប់ទៅផ្ទាំងដើម
@@ -279,172 +279,175 @@
 
         <div class="bg-white rounded-3xl border border-slate-200 shadow-md overflow-hidden">
           <!-- Wireframe Header -->
-          <div class="bg-gradient-to-r from-[#0c4a6e] to-sky-700 px-6 sm:px-10 py-7 text-white text-center">
-            <p class="text-sky-200 text-xs sm:text-sm font-bold mb-1">ប៉ារ៉ាមែត្រ</p>
-            <h2 class="text-2xl sm:text-3xl font-bold">ចាត់ថ្នាក់សហគ្រាស</h2>
-            <p class="text-sky-100/90 text-xs sm:text-sm mt-2 max-w-xl mx-auto">
+          <div class="bg-gradient-to-r from-[#0c4a6e] to-sky-700 px-6 sm:px-8 py-4 text-white text-center">
+            <p class="text-sky-200 text-xs font-bold mb-0.5">ប៉ារ៉ាមែត្រ</p>
+            <h2 class="text-xl sm:text-2xl font-bold">ចាត់ថ្នាក់សហគ្រាស</h2>
+            <p class="text-sky-100/90 text-xs sm:text-sm mt-1 max-w-2xl mx-auto">
               បញ្ចូលចំនួនបុគ្គលិក និងផលរបរ (ចំណូលប្រចាំឆ្នាំ) ដើម្បីកំណត់ខ្នាតអាជីវកម្មដោយស្វ័យប្រវត្តិ
             </p>
           </div>
 
-          <div class="p-6 sm:p-10">
-            <!-- Two Large Rounded Input Boxes Side-by-Side (matching image_fad449.png) -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-9">
-              <!-- Box 1: ចំនួនបុគ្គលិក -->
-              <div>
-                <label for="staffInput" class="block text-base sm:text-lg font-bold text-[#0c4a6e] mb-2.5">
-                  ចំនួនបុគ្គលិក
-                </label>
-                <div class="relative">
-                  <input
-                    id="staffInput"
-                    type="number"
-                    min="0"
-                    inputmode="numeric"
-                    placeholder="១០ នាក់"
-                    oninput="calculateBusinessSize()"
-                    class="w-full px-5 py-4 text-lg font-bold text-slate-900 bg-white border-2 border-slate-200 rounded-2xl shadow-sm focus:border-[#0c4a6e] focus:ring-4 focus:ring-sky-100 outline-none transition"
-                  />
-                  <span class="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-400 pointer-events-none">នាក់</span>
-                </div>
-                <p id="staffHelperText" class="text-xs font-medium text-slate-500 mt-2 min-h-[18px]">
-                  បញ្ចូលចំនួនបុគ្គលិកសរុប (ឧ. 10)
-                </p>
-              </div>
-
-              <!-- Box 2: ផលរបរ (ចំណូលប្រចាំឆ្នាំ) -->
-              <div>
-                <label for="revenueInput" class="block text-base sm:text-lg font-bold text-[#0c4a6e] mb-2.5">
-                  ផលរបរ (ចំណូលប្រចាំឆ្នាំ)
-                </label>
-                <div class="relative">
-                  <input
-                    id="revenueInput"
-                    type="text"
-                    inputmode="numeric"
-                    placeholder="២០ ០០០ ០០០ រៀល"
-                    oninput="handleRevenueInput(this)"
-                    class="w-full px-5 py-4 text-lg font-bold text-slate-900 bg-white border-2 border-slate-200 rounded-2xl shadow-sm focus:border-[#0c4a6e] focus:ring-4 focus:ring-sky-100 outline-none transition"
-                  />
-                  <span class="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-400 pointer-events-none">រៀល</span>
-                </div>
-                <p id="revenueHelperText" class="text-xs font-medium text-slate-500 mt-2 min-h-[18px]">
-                  បញ្ចូលផលរបរប្រចាំឆ្នាំគិតជារៀល (អត្រាប្តូរប្រាក់យោង៖ ១ ដុល្លារ ≈ ៤,០០០ រៀល)
-                </p>
-              </div>
-
-              <!-- Box 3: ប្រភេទអាជីវកម្ម -->
-              <div>
-                <label for="businessTypeInput" class="block text-base sm:text-lg font-bold text-[#0c4a6e] mb-2.5">
-                  ប្រភេទអាជីវកម្ម
-                </label>
-                <div class="relative">
-                  <select
-                    id="businessTypeInput"
-                    onchange="calculateBusinessSize()"
-                    class="w-full appearance-none px-5 py-4 pr-11 text-base sm:text-lg font-bold text-slate-900 bg-white border-2 border-slate-200 rounded-2xl shadow-sm focus:border-[#0c4a6e] focus:ring-4 focus:ring-sky-100 outline-none transition cursor-pointer"
-                  >
-                    <option value="manufacturing">ផលិតសាប៊ូ</option>
-                    <option value="distribution">ចែកចាយ / លក់ដុំ-រាយសាប៊ូ</option>
-                  </select>
-                  <svg class="w-5 h-5 text-slate-400 pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
-                  </svg>
-                </div>
-              </div>
-
-              <!-- Box 4: លេខរងចាំ -->
-              <div>
-                <label for="counterNumberInput" class="block text-base sm:text-lg font-bold text-[#0c4a6e] mb-2.5">
-                  លេខរងចាំ
-                </label>
-                <div class="relative flex items-center bg-white border-2 border-slate-200 rounded-2xl shadow-sm focus-within:border-[#0c4a6e] focus-within:ring-4 focus-within:ring-sky-100 transition overflow-hidden">
-                  <span class="pl-5 pr-3 py-4 text-lg font-bold text-[#0c4a6e] bg-sky-50 border-r border-slate-200 select-none">8</span>
-                  <input
-                    id="counterNumberInput"
-                    type="text"
-                    inputmode="numeric"
-                    placeholder="103"
-                    oninput="handleCounterInput(this)"
-                    class="w-full pl-3.5 pr-16 py-4 text-lg font-bold text-slate-900 bg-transparent outline-none"
-                  />
-                  <span class="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-400 pointer-events-none">បញ្ជរ</span>
-                </div>
-                <p id="counterHelperText" class="text-xs font-medium text-slate-500 mt-2 min-h-[18px]">
-                  បញ្ចូលតែលេខខាងក្រោយ (ឧ. 103 → 8103)
-                </p>
-              </div>
-            </div>
-
-            <!-- Live Classification Display under "ខ្នាតអាជីវកម្ម" (matching image_fad449.png) -->
-            <div id="sizeResultSection" class="bg-slate-100 border border-slate-200 rounded-2xl p-5 sm:p-6 transition-colors">
-              <div class="flex flex-col items-center text-center gap-2 mb-5">
-                <h3 class="text-lg sm:text-xl font-bold text-[#0c4a6e]">ខ្នាតអាជីវកម្ម</h3>
-                <span id="classificationStatusBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-white text-slate-600 border border-slate-200">
-                  រង់ចាំការបញ្ចូលទិន្នន័យ
-                </span>
-              </div>
-
-              <!-- Rounded Pill Cards (Display-Only, Auto-Calculated) -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-                <!-- Pill Card 1: សហគ្រាសធុនតូច -->
-                <div id="pillCardSmall" class="text-left p-5 sm:p-6 rounded-2xl bg-slate-100/80 border-2 border-slate-200 opacity-55 transition-all flex items-center justify-between gap-4 select-none cursor-default">
-                  <div>
-                    <span id="pillSmallSub" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
-                      ចំណាត់ថ្នាក់ទី ១
-                    </span>
-                    <span id="pillSmallTitle" class="text-lg sm:text-xl font-bold text-slate-400 block">
-                      សហគ្រាសធុនតូច
-                    </span>
-                    <span id="pillSmallDesc" class="text-xs text-slate-500 mt-1 block">
-                      បុគ្គលិក ៥–១៩៩ នាក់ និងផលរបរ ២៥០–១,៦០០ លានរៀល
-                    </span>
+          <div class="p-5 sm:p-6">
+            <!-- 2-Part Split Layout (No Vertical Scroll on Desktop) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+              <!-- PART 1 (LEFT): Parameter Inputs -->
+              <div class="lg:col-span-6 flex flex-col justify-between gap-3 bg-slate-50/70 border border-slate-200/80 rounded-2xl p-4 sm:p-5">
+                <!-- Box 1: ចំនួនបុគ្គលិក -->
+                <div>
+                  <label for="staffInput" class="block text-sm font-bold text-[#0c4a6e] mb-1">
+                    ចំនួនបុគ្គលិក
+                  </label>
+                  <div class="relative">
+                    <input
+                      id="staffInput"
+                      type="number"
+                      min="0"
+                      inputmode="numeric"
+                      placeholder="១០ នាក់"
+                      oninput="calculateBusinessSize()"
+                      class="w-full px-4 py-2.5 pr-14 text-base font-bold text-slate-900 bg-white border-2 border-slate-200 rounded-xl shadow-xs focus:border-[#0c4a6e] focus:ring-4 focus:ring-sky-100 outline-none transition"
+                    />
+                    <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs sm:text-sm font-bold text-slate-400 pointer-events-none">នាក់</span>
                   </div>
-                  <div id="pillSmallCheck" class="w-8 h-8 rounded-full border-2 border-slate-200 flex items-center justify-center shrink-0 text-transparent transition-all">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                  <p id="staffHelperText" class="text-[11px] font-medium text-slate-500 mt-1 min-h-[16px]">
+                    បញ្ចូលចំនួនបុគ្គលិកសរុប (ឧ. 10)
+                  </p>
+                </div>
+
+                <!-- Box 2: ផលរបរ (ចំណូលប្រចាំឆ្នាំ) -->
+                <div>
+                  <label for="revenueInput" class="block text-sm font-bold text-[#0c4a6e] mb-1">
+                    ផលរបរ (ចំណូលប្រចាំឆ្នាំ)
+                  </label>
+                  <div class="relative">
+                    <input
+                      id="revenueInput"
+                      type="text"
+                      inputmode="numeric"
+                      placeholder="២០ ០០០ ០០០ រៀល"
+                      oninput="handleRevenueInput(this)"
+                      class="w-full px-4 py-2.5 pr-14 text-base font-bold text-slate-900 bg-white border-2 border-slate-200 rounded-xl shadow-xs focus:border-[#0c4a6e] focus:ring-4 focus:ring-sky-100 outline-none transition"
+                    />
+                    <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs sm:text-sm font-bold text-slate-400 pointer-events-none">រៀល</span>
+                  </div>
+                  <p id="revenueHelperText" class="text-[11px] font-medium text-slate-500 mt-1 min-h-[16px]">
+                    បញ្ចូលផលរបរប្រចាំឆ្នាំគិតជារៀល (អត្រាប្តូរប្រាក់យោង៖ ១ ដុល្លារ ≈ ៤,០០០ រៀល)
+                  </p>
+                </div>
+
+                <!-- Box 3: ប្រភេទអាជីវកម្ម -->
+                <div>
+                  <label for="businessTypeInput" class="block text-sm font-bold text-[#0c4a6e] mb-1">
+                    ប្រភេទអាជីវកម្ម
+                  </label>
+                  <div class="relative">
+                    <select
+                      id="businessTypeInput"
+                      onchange="calculateBusinessSize()"
+                      class="w-full appearance-none px-4 py-2.5 pr-10 text-base font-bold text-slate-900 bg-white border-2 border-slate-200 rounded-xl shadow-xs focus:border-[#0c4a6e] focus:ring-4 focus:ring-sky-100 outline-none transition cursor-pointer"
+                    >
+                      <option value="manufacturing">ផលិតសាប៊ូ</option>
+                      <option value="distribution">ចែកចាយ / លក់ដុំ-រាយសាប៊ូ</option>
+                    </select>
+                    <svg class="w-5 h-5 text-slate-400 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+                    </svg>
                   </div>
                 </div>
 
-                <!-- Pill Card 2: សហគ្រាសធុនមធ្យម -->
-                <div id="pillCardMedium" class="text-left p-5 sm:p-6 rounded-2xl bg-slate-100/80 border-2 border-slate-200 opacity-55 transition-all flex items-center justify-between gap-4 select-none cursor-default">
-                  <div>
-                    <span id="pillMediumSub" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
-                      ចំណាត់ថ្នាក់ទី ២
-                    </span>
-                    <span id="pillMediumTitle" class="text-lg sm:text-xl font-bold text-slate-400 block">
-                      សហគ្រាសធុនមធ្យម
-                    </span>
-                    <span id="pillMediumDesc" class="text-xs text-slate-500 mt-1 block">
-                      បុគ្គលិក ៥–១៩៩ នាក់ និងផលរបរ > ១,៦០០–៨,០០០ លានរៀល
-                    </span>
+                <!-- Box 4: លេខរងចាំ -->
+                <div>
+                  <label for="counterNumberInput" class="block text-sm font-bold text-[#0c4a6e] mb-1">
+                    លេខរងចាំ
+                  </label>
+                  <div class="relative flex items-center bg-white border-2 border-slate-200 rounded-xl shadow-xs focus-within:border-[#0c4a6e] focus-within:ring-4 focus-within:ring-sky-100 transition overflow-hidden">
+                    <span class="pl-4 pr-2.5 py-2.5 text-base font-bold text-[#0c4a6e] bg-sky-50 border-r border-slate-200 select-none">8</span>
+                    <input
+                      id="counterNumberInput"
+                      type="text"
+                      inputmode="numeric"
+                      placeholder="103"
+                      oninput="handleCounterInput(this)"
+                      class="w-full pl-3 pr-14 py-2.5 text-base font-bold text-slate-900 bg-transparent outline-none"
+                    />
+                    <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs sm:text-sm font-bold text-slate-400 pointer-events-none">បញ្ជរ</span>
                   </div>
-                  <div id="pillMediumCheck" class="w-8 h-8 rounded-full border-2 border-slate-200 flex items-center justify-center shrink-0 text-transparent transition-all">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
-                  </div>
+                  <p id="counterHelperText" class="text-[11px] font-medium text-slate-500 mt-1 min-h-[16px]">
+                    បញ្ចូលតែលេខខាងក្រោយ (ឧ. 103 → 8103)
+                  </p>
+                </div>
+              </div>
+
+              <!-- PART 2 (RIGHT): Live Classification Display under "ខ្នាតអាជីវកម្ម" -->
+              <div id="sizeResultSection" class="lg:col-span-6 bg-slate-100 border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col justify-between transition-colors">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <h3 class="text-base sm:text-lg font-bold text-[#0c4a6e]">ខ្នាតអាជីវកម្ម</h3>
+                  <span id="classificationStatusBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-white text-slate-600 border border-slate-200">
+                    រង់ចាំការបញ្ចូលទិន្នន័យ
+                  </span>
                 </div>
 
-                <!-- Pill Card 3: មិនស្ថិតក្នុងខ្នាតសហគ្រាសធុនតូច ឬមធ្យម -->
-                <div id="pillCardOther" class="text-left p-5 sm:p-6 rounded-2xl bg-slate-100/80 border-2 border-slate-200 opacity-55 transition-all flex items-center justify-between gap-4 select-none cursor-default">
-                  <div>
-                    <span id="pillOtherSub" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
-                      ចំណាត់ថ្នាក់ទី ៣
-                    </span>
-                    <span id="pillOtherTitle" class="text-lg sm:text-xl font-bold text-slate-400 block">
-                      មិនស្ថិតក្នុងខ្នាតសហគ្រាសធុនតូច ឬមធ្យម
-                    </span>
-                    <span id="pillOtherDesc" class="text-xs text-slate-500 mt-1 block">
-                      បុគ្គលិក < ៥ ឬ > ១៩៩ នាក់ ឬផលរបរ < ២៥០ ឬ > ៨,០០០ លានរៀល
-                    </span>
+                <!-- Rounded Pill Cards (Display-Only, Auto-Calculated) -->
+                <div class="grid grid-cols-1 gap-3 flex-1">
+                  <!-- Pill Card 1: សហគ្រាសធុនតូច -->
+                  <div id="pillCardSmall" class="text-left p-3.5 sm:p-4 rounded-xl bg-slate-100/80 border-2 border-slate-200 opacity-55 transition-all flex items-center justify-between gap-3 select-none cursor-default">
+                    <div>
+                      <span id="pillSmallSub" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
+                        ចំណាត់ថ្នាក់ទី ១
+                      </span>
+                      <span id="pillSmallTitle" class="text-base sm:text-lg font-bold text-slate-400 block">
+                        សហគ្រាសធុនតូច
+                      </span>
+                      <span id="pillSmallDesc" class="text-xs text-slate-500 mt-0.5 block">
+                        បុគ្គលិក ៥–១៩៩ នាក់ និងផលរបរ ២៥០–១,៦០០ លានរៀល
+                      </span>
+                    </div>
+                    <div id="pillSmallCheck" class="w-7 h-7 rounded-full border-2 border-slate-200 flex items-center justify-center shrink-0 text-transparent transition-all">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                    </div>
                   </div>
-                  <div id="pillOtherCheck" class="w-8 h-8 rounded-full border-2 border-slate-200 flex items-center justify-center shrink-0 text-transparent transition-all">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+
+                  <!-- Pill Card 2: សហគ្រាសធុនមធ្យម -->
+                  <div id="pillCardMedium" class="text-left p-3.5 sm:p-4 rounded-xl bg-slate-100/80 border-2 border-slate-200 opacity-55 transition-all flex items-center justify-between gap-3 select-none cursor-default">
+                    <div>
+                      <span id="pillMediumSub" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
+                        ចំណាត់ថ្នាក់ទី ២
+                      </span>
+                      <span id="pillMediumTitle" class="text-base sm:text-lg font-bold text-slate-400 block">
+                        សហគ្រាសធុនមធ្យម
+                      </span>
+                      <span id="pillMediumDesc" class="text-xs text-slate-500 mt-0.5 block">
+                        បុគ្គលិក ៥–១៩៩ នាក់ និងផលរបរ > ១,៦០០–៨,០០០ លានរៀល
+                      </span>
+                    </div>
+                    <div id="pillMediumCheck" class="w-7 h-7 rounded-full border-2 border-slate-200 flex items-center justify-center shrink-0 text-transparent transition-all">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                    </div>
+                  </div>
+
+                  <!-- Pill Card 3: មិនស្ថិតក្នុងខ្នាតសហគ្រាសធុនតូច ឬមធ្យម -->
+                  <div id="pillCardOther" class="text-left p-3.5 sm:p-4 rounded-xl bg-slate-100/80 border-2 border-slate-200 opacity-55 transition-all flex items-center justify-between gap-3 select-none cursor-default">
+                    <div>
+                      <span id="pillOtherSub" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
+                        ចំណាត់ថ្នាក់ទី ៣
+                      </span>
+                      <span id="pillOtherTitle" class="text-base sm:text-lg font-bold text-slate-400 block">
+                        មិនស្ថិតក្នុងខ្នាតសហគ្រាសធុនតូច ឬមធ្យម
+                      </span>
+                      <span id="pillOtherDesc" class="text-xs text-slate-500 mt-0.5 block">
+                        បុគ្គលិក < ៥ ឬ > ១៩៩ នាក់ ឬផលរបរ < ២៥០ ឬ > ៨,០០០ លានរៀល
+                      </span>
+                    </div>
+                    <div id="pillOtherCheck" class="w-7 h-7 rounded-full border-2 border-slate-200 flex items-center justify-center shrink-0 text-transparent transition-all">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
 
             <!-- Action Buttons (Share to Telegram, Print, Continue to Section 2) -->
-            <div class="no-print flex flex-wrap items-center justify-between gap-3 mt-6">
+            <div class="no-print flex flex-wrap items-center justify-between gap-3 mt-4 pt-4 border-t border-slate-100">
               <div id="sizeSharePrintActions" class="hidden flex-wrap items-center gap-2.5">
                 <button type="button" onclick="shareSizeToTelegram()" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#229ED9] hover:bg-[#1a8bc2] text-white font-bold text-xs sm:text-sm shadow-sm hover:shadow-md transition">
                   <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
@@ -520,7 +523,6 @@
               <select id="selectSize" onchange="recalculate()" class="custom-select w-full h-10 pl-3.5 pr-9 rounded-lg border border-slate-200 bg-slate-50/60 hover:bg-white focus:bg-white text-sm font-medium text-slate-800 focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/15 transition-all cursor-pointer">
                 <option value="small">សហគ្រាសធុនតូច</option>
                 <option value="medium">សហគ្រាសធុនមធ្យម</option>
-                <option value="large">សហគ្រាសធុនធំ</option>
               </select>
             </div>
 
@@ -542,9 +544,9 @@
                 ផលិតផល
               </label>
               <select id="selectProduct" onchange="recalculate()" class="custom-select w-full h-10 pl-3.5 pr-9 rounded-lg border border-slate-200 bg-slate-50/60 hover:bg-white focus:bg-white text-sm font-medium text-slate-800 focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/15 transition-all cursor-pointer">
-                <option value="cosmetic">សាប៊ូគ្រឿងសម្អាង</option>
-                <option value="food">អាហារ និងភេសជ្ជៈ</option>
-                <option value="medical">ឱសថ និងបរិក្ខារពេទ្យ</option>
+                <option value="cosmetic">សាប៊ូមិនមែនជាគ្រឿងសម្អាង</option>
+                <option value="food">សាប៊ូជាគ្រឿងសម្អាង</option>
+                <option value="medical">សាប៊ូ និងគ្រឿងសម្អាង</option>
               </select>
             </div>
 
@@ -555,7 +557,7 @@
               </label>
               <select id="selectForm" onchange="recalculate()" class="custom-select w-full h-10 pl-3.5 pr-9 rounded-lg border border-slate-200 bg-slate-50/60 hover:bg-white focus:bg-white text-sm font-medium text-slate-800 focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/15 transition-all cursor-pointer">
                 <option value="sole">ឯកបុគ្គល</option>
-                <option value="llc">ក្រុមហ៊ុនឯកជនទទួលខុសត្រូវមានកម្រិត</option>
+                <option value="llc">សហកម្មសិទ្ធិ</option>
               </select>
             </div>
           </div>
@@ -1689,39 +1691,39 @@
       // Toggle outer section background based on selected option (grey when unselected)
       if (resultSection) {
         if (activeKey === 'small') {
-          resultSection.className = 'bg-sky-50 border border-sky-200 rounded-2xl p-5 sm:p-6 transition-colors';
+          resultSection.className = 'lg:col-span-6 bg-sky-50 border border-sky-200 rounded-2xl p-4 sm:p-5 flex flex-col justify-between transition-colors';
         } else if (activeKey === 'medium') {
-          resultSection.className = 'bg-orange-50 border border-orange-200 rounded-2xl p-5 sm:p-6 transition-colors';
+          resultSection.className = 'lg:col-span-6 bg-orange-50 border border-orange-200 rounded-2xl p-4 sm:p-5 flex flex-col justify-between transition-colors';
         } else if (activeKey === 'other') {
-          resultSection.className = 'bg-rose-50 border border-rose-200 rounded-2xl p-5 sm:p-6 transition-colors';
+          resultSection.className = 'lg:col-span-6 bg-rose-50 border border-rose-200 rounded-2xl p-4 sm:p-5 flex flex-col justify-between transition-colors';
         } else {
-          resultSection.className = 'bg-slate-100 border border-slate-200 rounded-2xl p-5 sm:p-6 transition-colors';
+          resultSection.className = 'lg:col-span-6 bg-slate-100 border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col justify-between transition-colors';
         }
       }
 
       // Reset all to greyed-out unselected state
-      cardSmall.className = 'text-left p-5 sm:p-6 rounded-2xl bg-slate-100/80 border-2 border-slate-200 opacity-55 transition-all flex items-center justify-between gap-4 select-none cursor-default';
-      cardMedium.className = 'text-left p-5 sm:p-6 rounded-2xl bg-slate-100/80 border-2 border-slate-200 opacity-55 transition-all flex items-center justify-between gap-4 select-none cursor-default';
-      cardOther.className = 'text-left p-5 sm:p-6 rounded-2xl bg-slate-100/80 border-2 border-slate-200 opacity-55 transition-all flex items-center justify-between gap-4 select-none cursor-default';
-      checkSmall.className = 'w-8 h-8 rounded-full border-2 border-slate-200 flex items-center justify-center shrink-0 text-transparent transition-all';
-      checkMedium.className = 'w-8 h-8 rounded-full border-2 border-slate-200 flex items-center justify-center shrink-0 text-transparent transition-all';
-      checkOther.className = 'w-8 h-8 rounded-full border-2 border-slate-200 flex items-center justify-center shrink-0 text-transparent transition-all';
-      titleSmall.className = 'text-lg sm:text-xl font-bold text-slate-400 block';
-      titleMedium.className = 'text-lg sm:text-xl font-bold text-slate-400 block';
-      titleOther.className = 'text-lg sm:text-xl font-bold text-slate-400 block';
+      cardSmall.className = 'text-left p-3.5 sm:p-4 rounded-xl bg-slate-100/80 border-2 border-slate-200 opacity-55 transition-all flex items-center justify-between gap-3 select-none cursor-default';
+      cardMedium.className = 'text-left p-3.5 sm:p-4 rounded-xl bg-slate-100/80 border-2 border-slate-200 opacity-55 transition-all flex items-center justify-between gap-3 select-none cursor-default';
+      cardOther.className = 'text-left p-3.5 sm:p-4 rounded-xl bg-slate-100/80 border-2 border-slate-200 opacity-55 transition-all flex items-center justify-between gap-3 select-none cursor-default';
+      checkSmall.className = 'w-7 h-7 rounded-full border-2 border-slate-200 flex items-center justify-center shrink-0 text-transparent transition-all';
+      checkMedium.className = 'w-7 h-7 rounded-full border-2 border-slate-200 flex items-center justify-center shrink-0 text-transparent transition-all';
+      checkOther.className = 'w-7 h-7 rounded-full border-2 border-slate-200 flex items-center justify-center shrink-0 text-transparent transition-all';
+      titleSmall.className = 'text-base sm:text-lg font-bold text-slate-400 block';
+      titleMedium.className = 'text-base sm:text-lg font-bold text-slate-400 block';
+      titleOther.className = 'text-base sm:text-lg font-bold text-slate-400 block';
 
       if (activeKey === 'small') {
-        cardSmall.className = 'text-left p-5 sm:p-6 rounded-2xl bg-white border-2 border-sky-600 ring-4 ring-sky-100 shadow-md opacity-100 transition-all flex items-center justify-between gap-4 select-none cursor-default';
-        checkSmall.className = 'w-8 h-8 rounded-full bg-sky-600 border-2 border-sky-600 flex items-center justify-center shrink-0 text-white transition-all';
-        titleSmall.className = 'text-lg sm:text-xl font-bold text-[#0c4a6e] block';
+        cardSmall.className = 'text-left p-3.5 sm:p-4 rounded-xl bg-white border-2 border-sky-600 ring-4 ring-sky-100 shadow-md opacity-100 transition-all flex items-center justify-between gap-3 select-none cursor-default';
+        checkSmall.className = 'w-7 h-7 rounded-full bg-sky-600 border-2 border-sky-600 flex items-center justify-center shrink-0 text-white transition-all';
+        titleSmall.className = 'text-base sm:text-lg font-bold text-[#0c4a6e] block';
       } else if (activeKey === 'medium') {
-        cardMedium.className = 'text-left p-5 sm:p-6 rounded-2xl bg-white border-2 border-orange-500 ring-4 ring-orange-100 shadow-md opacity-100 transition-all flex items-center justify-between gap-4 select-none cursor-default';
-        checkMedium.className = 'w-8 h-8 rounded-full bg-orange-500 border-2 border-orange-500 flex items-center justify-center shrink-0 text-white transition-all';
-        titleMedium.className = 'text-lg sm:text-xl font-bold text-orange-900 block';
+        cardMedium.className = 'text-left p-3.5 sm:p-4 rounded-xl bg-white border-2 border-orange-500 ring-4 ring-orange-100 shadow-md opacity-100 transition-all flex items-center justify-between gap-3 select-none cursor-default';
+        checkMedium.className = 'w-7 h-7 rounded-full bg-orange-500 border-2 border-orange-500 flex items-center justify-center shrink-0 text-white transition-all';
+        titleMedium.className = 'text-base sm:text-lg font-bold text-orange-900 block';
       } else if (activeKey === 'other') {
-        cardOther.className = 'text-left p-5 sm:p-6 rounded-2xl bg-white border-2 border-rose-600 ring-4 ring-rose-100 shadow-md opacity-100 transition-all flex items-center justify-between gap-4 select-none cursor-default';
-        checkOther.className = 'w-8 h-8 rounded-full bg-rose-600 border-2 border-rose-600 flex items-center justify-center shrink-0 text-white transition-all';
-        titleOther.className = 'text-lg sm:text-xl font-bold text-rose-900 block';
+        cardOther.className = 'text-left p-3.5 sm:p-4 rounded-xl bg-white border-2 border-rose-600 ring-4 ring-rose-100 shadow-md opacity-100 transition-all flex items-center justify-between gap-3 select-none cursor-default';
+        checkOther.className = 'w-7 h-7 rounded-full bg-rose-600 border-2 border-rose-600 flex items-center justify-center shrink-0 text-white transition-all';
+        titleOther.className = 'text-base sm:text-lg font-bold text-rose-900 block';
       }
       // Show Share & Print buttons once a classification is selected
       const actionGroup = document.getElementById('sizeSharePrintActions');
@@ -1739,6 +1741,7 @@
     function buildSizeSummaryText() {
       const businessTypeEl = document.getElementById('businessTypeInput');
       const businessTypeVal = businessTypeEl ? businessTypeEl.value : 'manufacturing';
+      const businessTypeIcon = businessTypeVal === 'distribution' ? '🛒' : '🏭';
       const businessTypeLabel = businessTypeVal === 'distribution'
         ? 'ចែកចាយ / លក់ដុំ-រាយសាប៊ូ (សេវាកម្មនិងពាណិជ្ជកម្ម)'
         : 'ផលិតសាប៊ូ (ឧស្សាហកម្មនិងកសិកម្ម)';
@@ -1747,11 +1750,11 @@
       const revStr = document.getElementById('revenueInput').value.replace(/[^\d]/g, '');
 
       const sizeLabels = {
-        small: 'សហគ្រាសធុនតូច',
-        medium: 'សហគ្រាសធុនមធ្យម',
-        other: 'មិនស្ថិតក្នុងខ្នាតសហគ្រាសធុនតូច ឬមធ្យម'
+        small: '✅ សហគ្រាសធុនតូច',
+        medium: '✅ សហគ្រាសធុនមធ្យម',
+        other: '⚠️ មិនស្ថិតក្នុងខ្នាតសហគ្រាសធុនតូច ឬមធ្យម'
       };
-      const resultLabel = sizeLabels[state.detectedSize] || 'មិនទាន់កំណត់';
+      const resultLabel = sizeLabels[state.detectedSize] || '⏳ មិនទាន់កំណត់';
 
       const descId = state.detectedSize === 'small'
         ? 'pillSmallDesc'
@@ -1763,26 +1766,34 @@
         ? counterEl.value.replace(/[០-៩]/g, (d) => String('០១២៣៤៥៦៧៨៩'.indexOf(d))).replace(/[^\d]/g, '')
         : '';
 
+      const now = new Date();
+      const pad2 = (n) => String(n).padStart(2, '0');
+      const timestamp = `${pad2(now.getDate())}/${pad2(now.getMonth() + 1)}/${now.getFullYear()} ${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+
       const lines = [
-        'លទ្ធផលចាត់ថ្នាក់សហគ្រាស (អ.ស.ត.ម. • គម្រោងសាប៊ូ)',
-        '────────────────────',
-        `• ប្រភេទអាជីវកម្ម៖ ${businessTypeLabel}`
+        '🏢 លទ្ធផលចាត់ថ្នាក់សហគ្រាស',
+        '📌 អ.ស.ត.ម. (SME-CU) • គម្រោងសាប៊ូ',
+        '',
+        `${businessTypeIcon} ប្រភេទអាជីវកម្ម៖ ${businessTypeLabel}`
       ];
       if (counterSuffix) {
-        lines.push(`• លេខរងចាំ៖ 8${counterSuffix}`);
+        lines.push(`🎫 លេខរងចាំ៖ 8${counterSuffix}`);
       }
       if (staffStr !== '') {
-        lines.push(`• ចំនួនបុគ្គលិក៖ ${toKhmerNum(Number(staffStr))} នាក់`);
+        lines.push(`👥 ចំនួនបុគ្គលិក៖ ${toKhmerNum(Number(staffStr))} នាក់`);
       }
       if (revStr !== '') {
         const revNum = Number(revStr);
         const usdApprox = Math.round(revNum / 4000);
-        lines.push(`• ផលរបរប្រចាំឆ្នាំ៖ ${toKhmerNum(formatCommas(revNum))} រៀល (≈ $${formatCommas(usdApprox)} USD)`);
+        lines.push(`💰 ផលរបរប្រចាំឆ្នាំ៖ ${toKhmerNum(formatCommas(revNum))} រៀល (≈ $${formatCommas(usdApprox)} USD)`);
       }
-      lines.push(`• ខ្នាតអាជីវកម្ម៖ ${resultLabel}`);
+      lines.push('');
+      lines.push(`📊 ខ្នាតអាជីវកម្ម៖ ${resultLabel}`);
       if (ruleText) {
-        lines.push(`• លក្ខខណ្ឌ៖ ${ruleText}`);
+        lines.push(`📋 លក្ខខណ្ឌ៖ ${ruleText}`);
       }
+      lines.push('');
+      lines.push(`🕒 កាលបរិច្ឆេទ៖ ${timestamp}`);
       return lines.join('\n');
     }
 
@@ -1958,7 +1969,6 @@
       const sizeMap = {
         small: { kh: 'សហគ្រាសធុនតូច', short: 'ធុនតូច', mult: 1.0, daysAdd: 0, pkg: 'B.2' },
         medium: { kh: 'សហគ្រាសធុនមធ្យម', short: 'ធុនមធ្យម', mult: 1.45, daysAdd: 4, pkg: 'B.3' },
-        large: { kh: 'សហគ្រាសធុនធំ', short: 'ធុនធំ', mult: 2.1, daysAdd: 7, pkg: 'B.4' }
       };
 
       const opMap = {
