@@ -1,7 +1,8 @@
-const CACHE_NAME = 'smecu-soap-pwa-v4';
+const CACHE_NAME = 'smecu-soap-pwa-v5';
 const CORE_ASSETS = [
   './',
   './index.html',
+  './pill-menu.html',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',

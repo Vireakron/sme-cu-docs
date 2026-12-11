@@ -1,0 +1,2884 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu នៃសេវា អ.ស.ត.ម. — ដំណើរការចុះបញ្ជី និងអាជ្ញាបណ្ណ (7 សេវា)</title>
+
+  <!-- Google Fonts: Kantumruy Pro & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & RESET
+       ========================================================================= */
+    :root {
+      --bg-base: #f3f8fd;
+      --accent-blue: #2563eb;
+      --accent-blue-dark: #1d4ed8;
+      --accent-cyan: #38bdf8;
+      --navy-text: #0f2a5c;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --card-border: #c7daf2;
+      --surface-white: rgba(255, 255, 255, 0.94);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Kantumruy Pro', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      user-select: none;
+    }
+
+    /* =========================================================================
+       AMBIENT PEARL-ICE BACKDROP, SILKY WAVES & SOAP BUBBLES
+       ========================================================================= */
+    .stage-bg {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 62% 54% at 50% 47%, rgba(186, 230, 253, 0.52) 0%, rgba(125, 211, 252, 0.16) 38%, rgba(243, 248, 253, 0) 72%),
+        radial-gradient(circle at 16% 18%, rgba(207, 250, 254, 0.45) 0%, transparent 45%),
+        radial-gradient(circle at 84% 82%, rgba(186, 230, 253, 0.35) 0%, transparent 48%),
+        linear-gradient(155deg, #f3f8fd 0%, #e7f1fa 52%, #ddeaf6 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .shampoo-waves {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .backdrop-bubbles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .soap-bubble {
+      position: absolute;
+      bottom: -80px;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle at 30% 28%,
+        rgba(255, 255, 255, 0.78) 0%,
+        rgba(224, 242, 254, 0.25) 36%,
+        rgba(186, 230, 253, 0.10) 68%,
+        rgba(56, 189, 248, 0.18) 100%
+      );
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow:
+        inset -3px -4px 8px rgba(56, 189, 248, 0.16),
+        inset 2px 2px 6px rgba(255, 255, 255, 0.82),
+        0 4px 14px rgba(14, 116, 144, 0.05);
+      animation: soapDrift var(--drift-dur, 22s) linear infinite;
+      animation-delay: var(--drift-delay, 0s);
+      opacity: 0;
+    }
+
+    .soap-bubble::after {
+      content: '';
+      position: absolute;
+      top: 16%;
+      left: 18%;
+      width: 30%;
+      height: 18%;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.86);
+      transform: rotate(-32deg);
+      filter: blur(0.4px);
+    }
+
+    @keyframes soapDrift {
+      0% { transform: translate3d(0, 0, 0) scale(0.92); opacity: 0; }
+      12% { opacity: var(--b-opacity, 0.42); }
+      50% { transform: translate3d(var(--sway-x, 18px), -52vh, 0) scale(1); }
+      88% { opacity: var(--b-opacity, 0.42); }
+      100% { transform: translate3d(calc(var(--sway-x, 18px) * -0.6), -112vh, 0) scale(1.06); opacity: 0; }
+    }
+
+    /* =========================================================================
+       MAIN STAGE & SVG ORBIT / SPOKE LAYER
+       ========================================================================= */
+    #infographic-stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    #orbit-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    @keyframes outerDashFlow {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -120; }
+    }
+
+    @keyframes spokeDashInward {
+      from { stroke-dashoffset: 40; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    .orbit-ellipse-main {
+      animation: outerDashFlow 16s linear infinite;
+    }
+
+    .spoke-line {
+      animation: spokeDashInward 1.8s linear infinite;
+      transition: opacity 0.28s ease, stroke 0.28s ease, stroke-width 0.28s ease;
+    }
+
+    /* =========================================================================
+       CENTERED DARK NAVY-BLUE CIRCULAR HUB
+       ========================================================================= */
+    .center-hub-wrapper {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 25;
+    }
+
+    .water-ripples {
+      position: absolute;
+      width: 188px;
+      height: 188px;
+      pointer-events: none;
+    }
+
+    .ripple-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      box-shadow: 0 0 10px rgba(125, 211, 252, 0.14);
+      opacity: 0;
+      animation: waterRipple 9s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+    }
+
+    .ripple-ring:nth-child(2) { animation-delay: 3s; }
+    .ripple-ring:nth-child(3) { animation-delay: 6s; }
+
+    @keyframes waterRipple {
+      0% { transform: scale(0.98); opacity: 0; }
+      18% { opacity: 0.48; }
+      100% { transform: scale(2.35); opacity: 0; }
+    }
+
+    .hub-pulse-shockwave {
+      position: absolute;
+      width: 188px;
+      height: 188px;
+      border-radius: 50%;
+      border: 3px solid #38bdf8;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .hub-pulse-shockwave.active {
+      animation: shockwavePulse 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes shockwavePulse {
+      0% { transform: scale(1); opacity: 0.9; }
+      100% { transform: scale(1.75); opacity: 0; }
+    }
+
+    .center-hub-card {
+      position: relative;
+      z-index: 2;
+      width: 188px;
+      height: 188px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #1e3f85 0%, #132a5c 48%, #0a1a3d 100%);
+      border: 2px solid rgba(191, 219, 254, 0.35);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      box-shadow:
+        0 0 0 6px rgba(37, 99, 235, 0.22),
+        0 16px 38px rgba(10, 26, 61, 0.36),
+        0 4px 12px rgba(37, 99, 235, 0.18);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .center-hub-card:hover,
+    .center-hub-card:focus-visible {
+      transform: scale(1.04);
+      border-color: rgba(147, 197, 253, 0.72);
+      box-shadow:
+        0 0 0 8px rgba(37, 99, 235, 0.28),
+        0 20px 46px rgba(10, 26, 61, 0.44),
+        0 0 22px rgba(56, 189, 248, 0.32);
+      outline: none;
+    }
+
+    .center-hub-card.hub-surging {
+      transform: scale(1.1);
+      border-color: #7dd3fc;
+      box-shadow:
+        0 0 0 12px rgba(56, 189, 248, 0.34),
+        0 0 40px rgba(37, 99, 235, 0.68),
+        0 22px 50px rgba(10, 26, 61, 0.5);
+    }
+
+    .hub-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #e0f2fe;
+    }
+
+    .hub-accent-bar {
+      width: 46px;
+      height: 2.5px;
+      margin: 6px 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #60a5fa 0%, #38bdf8 100%);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.65);
+    }
+
+    .hub-subtitle {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
+    }
+
+    .hub-status-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 9px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(10, 26, 61, 0.6);
+      border: 1px solid rgba(147, 197, 253, 0.4);
+      font-size: 10px;
+      font-weight: 600;
+      color: #e0f2fe;
+      max-width: 162px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* =========================================================================
+       7 STATIONARY CIRCULAR MEDALLION NODES
+       ========================================================================= */
+    #nodes-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .service-node {
+      position: absolute;
+      left: 0;
+      top: 0;
+      pointer-events: auto;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      transition: opacity 0.3s ease, filter 0.3s ease;
+      will-change: transform;
+    }
+
+    .service-node:focus-visible {
+      outline: none;
+    }
+
+    .service-node-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .service-node:hover .service-node-inner,
+    .service-node:focus-visible .service-node-inner,
+    .service-node.is-active .service-node-inner {
+      transform: translateY(-4px) scale(1.06);
+    }
+
+    .service-node:hover,
+    .service-node.is-active {
+      z-index: 40;
+    }
+
+    .service-node.is-dimmed {
+      opacity: 0.26;
+      filter: grayscale(42%);
+    }
+
+    .service-node.is-dimmed:hover {
+      opacity: 0.94;
+      filter: none;
+    }
+
+    .service-medallion {
+      position: relative;
+      display: inline-flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: auto;
+      height: auto;
+      min-height: 48px;
+      max-width: 340px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid #c7daf2;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+      padding: 11px 22px;
+      text-align: center;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, padding 0.25s ease;
+    }
+
+    body.show-step-numbers .service-medallion {
+      padding: 6px 20px 6px 7px;
+    }
+
+    .service-medallion::before {
+      display: none;
+    }
+
+    .service-node:hover .service-medallion,
+    .service-node:focus-visible .service-medallion,
+    .service-node.is-active .service-medallion {
+      background: #ffffff;
+      border: 1.5px solid #2563eb;
+      box-shadow:
+        0 12px 32px rgba(37, 99, 235, 0.22),
+        0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    /* Hidden by default; optionally toggled via bottom control bar */
+    .step-badge {
+      position: relative;
+      z-index: 1;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffffff;
+      background: #132a5c;
+      border: 1.5px solid rgba(59, 130, 246, 0.25);
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
+    }
+
+    body.show-step-numbers .step-badge {
+      display: flex;
+    }
+
+    .medallion-title {
+      position: relative;
+      z-index: 1;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #0f2a5c;
+      text-shadow: none;
+      white-space: nowrap;
+      transition: color 0.25s ease;
+    }
+
+    .service-node:hover .medallion-title,
+    .service-node:focus-visible .medallion-title,
+    .service-node.is-active .medallion-title {
+      color: #0a1a3d;
+    }
+
+    body.show-step-numbers .medallion-title {
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .sub-pills {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .sub-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(6px);
+      border: 1px solid #c7daf2;
+      border-radius: 999px;
+      padding: 2.5px 11px;
+      font-size: 10.5px;
+      font-weight: 500;
+      color: #334155;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+      white-space: nowrap;
+      transition: border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .service-node:hover .sub-pill,
+    .service-node.is-active .sub-pill {
+      border-color: #93c5fd;
+      color: #0f172a;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.12);
+    }
+
+    .dot-indicator {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       FLOATING BOTTOM CONTROL BAR
+       ========================================================================= */
+    .control-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 12px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.1);
+      max-width: calc(100vw - 24px);
+    }
+
+    .ctrl-divider {
+      width: 1px;
+      height: 20px;
+      background: #cbd5e1;
+      margin: 0 2px;
+    }
+
+    .ctrl-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .ctrl-pill:hover {
+      background: #eff6ff;
+      color: var(--accent-blue-dark);
+    }
+
+    .ctrl-pill.active {
+      background: #eff6ff;
+      border-color: var(--accent-blue);
+      color: var(--accent-blue-dark);
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.16);
+    }
+
+    .ctrl-btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .ctrl-btn-action:hover {
+      border-color: #60a5fa;
+      background: #eff6ff;
+      color: var(--accent-blue-dark);
+    }
+
+    .ctrl-btn-action.is-toggled {
+      border-color: var(--accent-blue);
+      background: #eff6ff;
+      color: var(--accent-blue-dark);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.16);
+    }
+
+    .ctrl-btn-primary {
+      background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+
+    .ctrl-btn-primary:hover {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    body.screenshot-mode .control-bar {
+      display: none !important;
+    }
+
+    /* =========================================================================
+       MODALS (DETAIL MODAL & FULL SERVICE MENU MODAL)
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(5px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      border-radius: 24px;
+      border: 1px solid #bfdbfe;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.24);
+      padding: 22px 24px;
+      color: var(--text-primary);
+      animation: modalFadeIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-panel.modal-wide {
+      max-width: 820px;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .modal-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .badge-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .badge-solid {
+      color: #ffffff;
+      background: var(--accent-blue);
+    }
+
+    .badge-soft-blue {
+      color: #1e40af;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+    }
+
+    .badge-soft-sky {
+      color: #0369a1;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+    }
+
+    .badge-soft-amber {
+      color: #92400e;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .modal-subtitle {
+      margin: 4px 0 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-blue-dark);
+    }
+
+    .modal-close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .modal-close-btn:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .modal-body {
+      margin-top: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-right: 4px;
+    }
+
+    .fee-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      font-size: 13px;
+    }
+
+    .fee-label {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .fee-value {
+      color: var(--text-primary);
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .note-box {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #1e293b;
+    }
+
+    /* Two-column Service Action Buttons inside Detail Modal */
+    .detail-action-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .detail-action-btn {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 15px;
+      border: 1.2px solid #bfdbfe;
+      background: linear-gradient(180deg, #f8fbff 0%, #eff6ff 100%);
+      color: #0f2a5c;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .detail-action-btn:hover,
+    .detail-action-btn:focus-visible {
+      transform: translateY(-2px);
+      border-color: #2563eb;
+      background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.14);
+      outline: none;
+    }
+
+    .detail-action-btn.is-sample {
+      border-color: #99f6e4;
+      background: linear-gradient(180deg, #f5fefe 0%, #f0fdfa 100%);
+      color: #0f3d4c;
+    }
+
+    .detail-action-btn.is-sample:hover,
+    .detail-action-btn.is-sample:focus-visible {
+      border-color: #0d9488;
+      background: linear-gradient(180deg, #ffffff 0%, #ccfbf1 100%);
+      box-shadow: 0 8px 20px rgba(13, 148, 136, 0.16);
+    }
+
+    .detail-action-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .detail-action-btn.is-sample .detail-action-icon {
+      background: #ccfbf1;
+      color: #0f766e;
+    }
+
+    .detail-action-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .detail-action-title {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .detail-action-meta {
+      font-size: 11px;
+      font-weight: 500;
+      color: #475569;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Secondary Sub-Views inside Detail Modal (Docs & Sample Result) */
+    .subview-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .subview-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f2a5c;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .subview-back-btn:hover {
+      border-color: #2563eb;
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .subview-switch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .subview-switch-btn:hover {
+      border-color: #2563eb;
+      background: #dbeafe;
+    }
+
+    .subview-heading {
+      margin: 2px 0 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f2a5c;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .docs-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .docs-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 13px;
+      border-radius: 13px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #1e293b;
+    }
+
+    .docs-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .sample-preview-card {
+      border-radius: 16px;
+      border: 1.5px solid #bfdbfe;
+      background: linear-gradient(160deg, #f8fbff 0%, #eff6ff 55%, #f0f9ff 100%);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .sample-preview-card img {
+      width: 100%;
+      max-height: 310px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      object-fit: contain;
+      background: #ffffff;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+      cursor: zoom-in;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .sample-preview-card img:hover {
+      transform: scale(1.01);
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.16);
+    }
+
+    .media-tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .media-tab-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+      background: #ffffff;
+      color: #1e3a8a;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .media-tab-btn:hover {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+
+    .media-tab-btn.active {
+      background: linear-gradient(135deg, #132a5c 0%, #2563eb 100%);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.24);
+    }
+
+    .preview-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* Fullscreen Lightbox for Zooming Official Document & Certificate Images */
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 20px;
+      background: rgba(10, 26, 61, 0.84);
+      backdrop-filter: blur(6px);
+    }
+
+    .lightbox-backdrop.open {
+      display: flex;
+    }
+
+    .lightbox-img {
+      max-width: min(94vw, 1120px);
+      max-height: 82vh;
+      border-radius: 14px;
+      background: #ffffff;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+      object-fit: contain;
+    }
+
+    .lightbox-caption {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      color: #0f2a5c;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .lightbox-close-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: #e2e8f0;
+      color: #0f172a;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-close-btn:hover {
+      background: #cbd5e1;
+    }
+
+    .sample-cert-mock {
+      width: 100%;
+      max-width: 340px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      box-shadow: 0 8px 22px rgba(15, 42, 92, 0.08);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      position: relative;
+    }
+
+    .sample-cert-seal {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #132a5c 0%, #0d9488 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(15, 42, 92, 0.2);
+    }
+
+    .sample-cert-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f2a5c;
+      line-height: 1.4;
+    }
+
+    .sample-cert-issuer {
+      font-size: 11px;
+      font-weight: 600;
+      color: #0f766e;
+    }
+
+    .sample-cert-lines {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 4px;
+    }
+
+    .sample-cert-line {
+      height: 6px;
+      border-radius: 999px;
+      background: #e2e8f0;
+    }
+
+    .sample-placeholder-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      font-size: 11px;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .sample-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #132a5c 0%, #2563eb 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.24);
+    }
+
+    .sample-link-btn:hover {
+      opacity: 0.94;
+    }
+
+    @media (max-width: 520px) {
+      .detail-action-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .modal-footer {
+        flex-wrap: wrap;
+      }
+    }
+
+    .modal-footer {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Catalog Toolbar */
+    .catalog-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .tab-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .sme-toggle-group {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+    }
+
+    .sme-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .sme-btn.active {
+      background: #ffffff;
+      color: var(--accent-blue-dark);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .search-input {
+      width: 100%;
+      max-width: 240px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-family: inherit;
+      font-size: 12px;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .search-input:focus {
+      background: #ffffff;
+      border-color: var(--accent-blue);
+    }
+
+    .catalog-card {
+      padding: 13px 16px;
+      border-radius: 16px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .catalog-card:hover {
+      border-color: #93c5fd;
+      background: #f0f9ff;
+    }
+
+    .catalog-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .catalog-card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .catalog-card-fee {
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .catalog-card-fee strong {
+      color: var(--text-primary);
+    }
+
+    /* =========================================================================
+       RESPONSIVE ADJUSTMENTS (TABLET & SMALL SCREENS)
+       ========================================================================= */
+    @media (max-width: 1024px) {
+      .center-hub-card {
+        width: 160px;
+        height: 160px;
+        padding: 12px;
+      }
+      .water-ripples,
+      .hub-pulse-shockwave {
+        width: 160px;
+        height: 160px;
+      }
+      .hub-title {
+        font-size: 14px;
+      }
+      .hub-subtitle {
+        font-size: 17px;
+      }
+      .service-medallion {
+        min-height: 40px;
+        max-width: 230px;
+        padding: 8px 16px;
+        gap: 8px;
+      }
+      body.show-step-numbers .service-medallion {
+        padding: 5px 14px 5px 6px;
+      }
+      .step-badge {
+        width: 26px;
+        height: 26px;
+        font-size: 10.5px;
+      }
+      .medallion-title {
+        font-size: 11.5px;
+        line-height: 1.3;
+        max-width: 190px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      body.show-step-numbers .medallion-title {
+        font-size: 11.5px;
+        line-height: 1.3;
+      }
+      .sub-pill {
+        font-size: 9.5px;
+        padding: 1.5px 8px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .center-hub-card {
+        width: 132px;
+        height: 132px;
+        padding: 10px;
+      }
+      .water-ripples,
+      .hub-pulse-shockwave {
+        width: 132px;
+        height: 132px;
+      }
+      .hub-title {
+        font-size: 12px;
+      }
+      .hub-subtitle {
+        font-size: 15px;
+      }
+      .hub-status-pill {
+        font-size: 8.5px;
+        padding: 2px 7px;
+      }
+      .service-medallion {
+        min-height: 34px;
+        max-width: 165px;
+        padding: 6px 12px;
+        gap: 6px;
+      }
+      body.show-step-numbers .service-medallion {
+        padding: 4px 10px 4px 5px;
+      }
+      .step-badge {
+        width: 22px;
+        height: 22px;
+        font-size: 9.5px;
+      }
+      .medallion-title {
+        font-size: 10px;
+        line-height: 1.25;
+        max-width: 135px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      body.show-step-numbers .medallion-title {
+        font-size: 10px;
+        line-height: 1.25;
+      }
+      .sub-pills {
+        display: none;
+      }
+      .control-bar {
+        bottom: 10px;
+        border-radius: 20px;
+        padding: 6px 8px;
+        gap: 4px;
+      }
+      .ctrl-divider {
+        display: none;
+      }
+      .ctrl-pill,
+      .ctrl-btn-action {
+        font-size: 10.5px;
+        padding: 5px 9px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Cool Pearl-Ice & Aqua Radial Background -->
+  <div class="stage-bg" aria-hidden="true"></div>
+
+  <!-- Soft Silky Bottom Liquid Waves -->
+  <svg class="shampoo-waves" viewBox="0 0 1440 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="waveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.24" />
+        <stop offset="50%" stop-color="#e0f2fe" stop-opacity="0.34" />
+        <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.2" />
+      </linearGradient>
+      <linearGradient id="waveGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.4" />
+        <stop offset="60%" stop-color="#bae6fd" stop-opacity="0.22" />
+        <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0.1" />
+      </linearGradient>
+    </defs>
+    <path d="M 880 0 C 1020 95, 1210 55, 1440 165 L 1440 0 Z" fill="url(#waveGrad2)" />
+    <path d="M 0 745 C 280 685, 520 815, 840 755 C 1110 705, 1290 740, 1440 700 L 1440 900 L 0 900 Z" fill="url(#waveGrad1)" />
+    <path d="M 0 805 C 340 855, 640 735, 980 795 C 1190 832, 1340 790, 1440 768 L 1440 900 L 0 900 Z" fill="url(#waveGrad2)" />
+  </svg>
+
+  <!-- 12 Subtle Floating Glass Soap Bubbles -->
+  <div class="backdrop-bubbles" id="backdrop-bubbles" aria-hidden="true"></div>
+
+  <!-- Main Infographic Stage -->
+  <main id="infographic-stage" aria-label="Menu នៃសេវា អ.ស.ត.ម. — ទាំង ៧ មុខសេវា">
+    <!-- SVG Track, Clockwise Chevrons, Radial Spokes & Inward Flow Particles -->
+    <svg id="orbit-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <filter id="glowFilter" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="3" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+      <ellipse id="orbit-ellipse-outer" fill="none" stroke="#dbeafe" stroke-width="1.1" opacity="0.9" />
+      <ellipse id="orbit-ellipse-main" class="orbit-ellipse-main" fill="none" stroke="#93c5fd" stroke-width="1.6" stroke-dasharray="7 7" opacity="0.95" />
+      <g id="outer-chevrons-group"></g>
+      <g id="spokes-group"></g>
+      <g id="inward-particles-group"></g>
+      <g id="launch-orb-group"></g>
+    </svg>
+
+    <!-- Centered Dark Navy-Blue Circular Hub -->
+    <section class="center-hub-wrapper">
+      <div class="water-ripples" aria-hidden="true">
+        <span class="ripple-ring"></span>
+        <span class="ripple-ring"></span>
+        <span class="ripple-ring"></span>
+      </div>
+      <div class="hub-pulse-shockwave" id="hub-shockwave" aria-hidden="true"></div>
+      <div class="center-hub-card" id="center-hub-card" role="button" tabindex="0" title="ចុចដើម្បីបើកតារាង Menu នៃសេវា">
+        <h1 class="hub-title">Menu នៃសេវា</h1>
+        <div class="hub-accent-bar" aria-hidden="true"></div>
+        <p class="hub-subtitle">អ.ស.ត.ម.</p>
+        <div class="hub-status-pill" id="hub-status-pill">
+          <span class="dot-indicator" id="hub-status-dot" style="background: #38bdf8;"></span>
+          <span id="hub-status-text">ទាំងអស់ • ៧ មុខសេវា</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 Stationary Circular Medallion Nodes -->
+    <div id="nodes-layer"></div>
+  </main>
+
+  <!-- Floating Bottom Control Bar -->
+  <nav class="control-bar" aria-label="ឧបករណ៍គ្រប់គ្រង និងចម្រោះដំណាក់កាល">
+    <button type="button" class="ctrl-pill active" data-filter="all">
+      <span>ទាំងអស់</span>
+    </button>
+    <button type="button" class="ctrl-pill" data-filter="reg">
+      <span class="dot-indicator" style="background: #92400e;"></span>
+      <span>ការចុះបញ្ជីអាជីវកម្ម</span>
+    </button>
+    <button type="button" class="ctrl-pill" data-filter="core">
+      <span class="dot-indicator" style="background: #2563eb;"></span>
+      <span>អាជ្ញាបណ្ណគោល</span>
+    </button>
+    <button type="button" class="ctrl-pill" data-filter="essential">
+      <span class="dot-indicator" style="background: #16a34a;"></span>
+      <span>អាជ្ញាបណ្ណចាំបាច់</span>
+    </button>
+
+    <div class="ctrl-divider"></div>
+
+    <button type="button" class="ctrl-btn-action" id="btn-flow-demo" title="បង្ហាញចលនាភ្ជាប់ទៅកាន់សេវា">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="5 3 19 12 5 21 5 3" />
+      </svg>
+      <span>ចលនាទៅកាន់សេវា</span>
+    </button>
+
+    <button type="button" class="ctrl-btn-action" id="btn-toggle-numbers" aria-pressed="false" title="បង្ហាញ ឬ លាក់លេខរៀង ១–៧">
+      <span>លេខរៀង ១–៧</span>
+    </button>
+
+    <button type="button" class="ctrl-btn-action ctrl-btn-primary" id="btn-open-catalog">
+      <span>បញ្ជីសេវា</span>
+    </button>
+
+    <button type="button" class="ctrl-btn-action" id="btn-screenshot">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+        <circle cx="12" cy="13" r="4" />
+      </svg>
+      <span>ថតរូប</span>
+    </button>
+  </nav>
+
+  <!-- Single Service Detail Modal -->
+  <div id="detail-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <div class="modal-badges">
+            <span id="detail-step-badge" class="badge-chip badge-solid">សេវាទី ១</span>
+            <span id="detail-form-badge" class="badge-chip badge-soft-blue">ទម្រង់ "3"</span>
+            <span id="detail-duration-badge" class="badge-chip badge-soft-sky">រយៈពេល ២ ថ្ងៃធ្វើការ</span>
+          </div>
+          <h2 id="detail-title" class="modal-title">ចុះបញ្ជីអាជីវកម្ម</h2>
+          <p id="detail-institution" class="modal-subtitle">MoC, GDT, MLVT</p>
+        </div>
+        <button type="button" class="modal-close-btn" id="btn-close-detail" aria-label="បិទ">✕</button>
+      </div>
+      <div id="detail-body" class="modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="ctrl-btn-action" id="btn-detail-to-catalog">មើលតារាងបញ្ជីសេវាទាំងអស់ →</button>
+        <button type="button" class="ctrl-btn-action ctrl-btn-primary" id="btn-detail-ok">យល់ព្រម</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Interactive Service Menu Modal -->
+  <div id="catalog-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="catalog-title">
+    <div class="modal-panel modal-wide">
+      <div class="modal-header">
+        <div>
+          <div class="modal-badges">
+            <span class="badge-chip badge-soft-blue">Menu នៃសេវា អ.ស.ត.ម.</span>
+            <span class="badge-chip badge-soft-sky">សាប៊ូ (SME Soap Services)</span>
+          </div>
+          <h2 id="catalog-title" class="modal-title">តារាងបញ្ជីសេវាសាប៊ូ (A. សេវាដាច់ដោយឡែក និង B. សេវាជាកញ្ចប់)</h2>
+          <p id="catalog-count-subtitle" class="modal-subtitle">បង្ហាញ ១១ មុខសេវា</p>
+        </div>
+        <button type="button" class="modal-close-btn" id="btn-close-catalog" aria-label="បិទ">✕</button>
+      </div>
+
+      <div class="catalog-toolbar">
+        <div class="tab-group">
+          <button type="button" class="tab-btn active" data-cat="all">ទាំងអស់ (១១)</button>
+          <button type="button" class="tab-btn" data-cat="standalone">A. សេវាដាច់ដោយឡែក (៧)</button>
+          <button type="button" class="tab-btn" data-cat="package">B. សេវាជាកញ្ចប់ (៤)</button>
+        </div>
+
+        <div class="sme-toggle-group" role="group" aria-label="ទំហំសហគ្រាស">
+          <button type="button" class="sme-btn active" data-sme="small">សហគ្រាសតូច</button>
+          <button type="button" class="sme-btn" data-sme="medium">សហគ្រាសមធ្យម</button>
+        </div>
+
+        <input type="search" id="catalog-search" class="search-input" placeholder="ស្វែងរកសេវា ស្ថាប័ន ឬទម្រង់..." />
+      </div>
+
+      <div id="catalog-list" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Lightbox for Zooming ឯកសារតម្រូវ / គំរូលទ្ធផល Images -->
+  <div id="image-lightbox" class="lightbox-backdrop" role="dialog" aria-modal="true" aria-label="ពង្រីកមើលរូបភាព">
+    <img id="lightbox-img" class="lightbox-img" src="" alt="" referrerpolicy="no-referrer" />
+    <div class="lightbox-caption">
+      <span id="lightbox-label"></span>
+      <button type="button" class="lightbox-close-btn" id="btn-close-lightbox" aria-label="បិទ">✕</button>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 7 MERGED SERVICES DATA (CLOCKWISE FROM FAR LEFT = 180 DEG)
+     * =========================================================================
+     */
+    const SERVICES = [
+      {
+        num: '១',
+        title: 'ចុះបញ្ជីអាជីវកម្ម',
+        stageKey: 'reg',
+        stageLabel: 'ការចុះបញ្ជីអាជីវកម្ម',
+        stageColor: '#92400e',
+        form: 'ទម្រង់ "3"',
+        institution: 'MoC, GDT, MLVT (ក្រសួងពាណិជ្ជកម្ម • អគ្គនាយកដ្ឋានពន្ធដារ • ក្រសួងការងារ)',
+        duration: 'រយៈពេល ២ ថ្ងៃធ្វើការ',
+        feesSmall: 'ឯកបុគ្គល៖ 545,000 ៛ / សហកម្មសិទ្ធិ៖ 1,375,000 ៛',
+        feesMedium: 'ឯកបុគ្គល៖ 1,325,000 ៛ / សហកម្មសិទ្ធិ៖ 2,155,000 ៛',
+        subItems: null,
+        note: 'រួមបញ្ចូលការចុះបញ្ជីពាណិជ្ជកម្ម ការចុះបញ្ជីពន្ធដារ និងការប្រកាសដំណើរការសហគ្រាសតាមប្រព័ន្ធ Single Portal។',
+        docsUrl: '',
+        docsImages: [
+          {
+            label: 'ឯកសារតម្រូវ — ចុះបញ្ជីអាជីវកម្ម',
+            url: 'https://www.des.gov.kh/uploads/Screenshot_2026_11_20_145831_f4b4a2f52e.png'
+          }
+        ],
+        requiredDocs: [
+          'អត្តសញ្ញាណប័ណ្ណសញ្ជាតិខ្មែរ ឬលិខិតឆ្លងដែនរបស់ម្ចាស់សហគ្រាស / ភាគហ៊ុនិក និងអភិបាល',
+          'រូបថតបច្ចុប្បន្ន ៤x៦ (ផ្ទៃខាងក្រោយពណ៌ស) របស់ម្ចាស់ ឬអភិបាលក្រុមហ៊ុន',
+          'កិច្ចសន្យាជួលទីតាំង ឬប័ណ្ណកម្មសិទ្ធិដីធ្លី/ផ្ទះ និងវិក្កយបត្រអគ្គិសនី ឬទឹកស្អាត',
+          'លក្ខន្តិកៈក្រុមហ៊ុន និងលិខិតសម្រេចបង្កើតសហគ្រាស (សម្រាប់ក្រុមហ៊ុនសហកម្មសិទ្ធិ/ឯកជនទទួលខុសត្រូវមានកម្រិត)',
+          'ព័ត៌មានគណនីធនាគារ និងលិខិតប្រគល់សិទ្ធិ (ប្រសិនបើដាក់ពាក្យតាមតំណាង)'
+        ],
+        sampleResult: {
+          title: 'វិញ្ញាបនបត្រចុះបញ្ជីពាណិជ្ជកម្ម ប័ណ្ណប៉ាតង់ពន្ធដារ និងលិខិតប្រកាសដំណើរការសហគ្រាស',
+          issuer: 'ប្រព័ន្ធចុះបញ្ជីអាជីវកម្មតាមថ្នាលបច្ចេកវិទ្យាព័ត៌មាន (Single Portal • MoC, GDT, MLVT)',
+          description: 'ទទួលបានវិញ្ញាបនបត្រឌីជីថលចំនួន ៣ ព្រមគ្នាដែលមាន QR Code សម្រាប់ផ្ទៀងផ្ទាត់ភាពត្រឹមត្រូវតាមប្រព័ន្ធអនឡាញ។',
+          previewUrl: 'https://www.des.gov.kh/uploads/Screenshot_2026_11_18_165052_bcac858393.png',
+          images: [
+            {
+              label: 'លទ្ធផលស្នើសុំ — ចុះបញ្ជីអាជីវកម្ម',
+              url: 'https://www.des.gov.kh/uploads/Screenshot_2026_11_18_165052_bcac858393.png'
+            }
+          ]
+        }
+      },
+      {
+        num: '២',
+        title: 'អាជ្ញាបណ្ណគោល (ប្រកាសបង្កើត)',
+        stageKey: 'core',
+        stageLabel: 'អាជ្ញាបណ្ណគោល',
+        stageColor: '#2563eb',
+        form: 'ទម្រង់ "1"',
+        institution: 'MISTI (ក្រសួងឧស្សាហកម្ម វិទ្យាសាស្ត្រ បច្ចេកវិទ្យា និងនវានុវត្តន៍)',
+        duration: 'រយៈពេល ៣ ថ្ងៃធ្វើការ',
+        feesSmall: '300,000 ៛',
+        feesMedium: '500,000 ៛',
+        subItems: null,
+        note: 'វិញ្ញាបនបត្រប្រកាសបង្កើតសិប្បកម្ម ឬសហគ្រាសផលិតកម្មមុនពេលចាប់ផ្តើមផលិត។',
+        docsUrl: '',
+        docsImages: [
+          {
+            label: 'ឯកសារតម្រូវ — អាជ្ញាបណ្ណគោល (ប្រកាសបង្កើត)',
+            url: 'https://www.des.gov.kh/uploads/Screenshot_2026_11_18_163144_26d1888a66.png'
+          }
+        ],
+        requiredDocs: [
+          'ពាក្យស្នើសុំប្រកាសបង្កើតសិប្បកម្ម ឬសហគ្រាសធុនតូច និងមធ្យម (ទម្រង់ "1")',
+          'វិញ្ញាបនបត្រចុះបញ្ជីពាណិជ្ជកម្ម និងប័ណ្ណប៉ាតង់ពន្ធដារដែលមានសុពលភាព',
+          'អត្តសញ្ញាណប័ណ្ណ ឬលិខិតឆ្លងដែនរបស់ម្ចាស់សហគ្រាស',
+          'ប្លង់ទីតាំងសហគ្រាស កិច្ចសន្យាជួល ឬប័ណ្ណកម្មសិទ្ធិទីតាំងផលិតកម្ម',
+          'បញ្ជីរាយនាមគ្រឿងចក្រ ឧបករណ៍ផលិតកម្ម និងដំណើរការផលិតសាប៊ូសង្ខេប'
+        ],
+        sampleResult: {
+          title: 'ប្រកាសបង្កើតសិប្បកម្ម ឬសហគ្រាសធុនតូច និងមធ្យម',
+          issuer: 'ក្រសួងឧស្សាហកម្ម វិទ្យាសាស្ត្រ បច្ចេកវិទ្យា និងនវានុវត្តន៍ (MISTI)',
+          description: 'ជាអាជ្ញាបណ្ណគោលបញ្ជាក់ការអនុញ្ញាតបង្កើតទីតាំងផលិតកម្មស្របច្បាប់ មុនឈានទៅស្នើសុំវិញ្ញាបនបត្រដំណើរការ និងចុះបញ្ជីផលិតផល។',
+          previewUrl: 'https://www.des.gov.kh/uploads/Screenshot_2026_11_18_163407_eb14c46c24.png',
+          images: [
+            {
+              label: 'លទ្ធផលស្នើសុំ — អាជ្ញាបណ្ណគោល',
+              url: 'https://www.des.gov.kh/uploads/Screenshot_2026_11_18_163407_eb14c46c24.png'
+            }
+          ]
+        }
+      },
+      {
+        num: '៣',
+        title: 'វិញ្ញាបនបត្រដំណើរការសហគ្រាស',
+        stageKey: 'essential',
+        stageLabel: 'អាជ្ញាបណ្ណចាំបាច់',
+        stageColor: '#16a34a',
+        form: 'ទម្រង់ "N"',
+        institution: 'MISTI (ក្រសួងឧស្សាហកម្ម វិទ្យាសាស្ត្រ បច្ចេកវិទ្យា និងនវានុវត្តន៍)',
+        duration: 'រយៈពេល ៣ ថ្ងៃធ្វើការ',
+        feesSmall: '150,000 ៛',
+        feesMedium: '300,000 ៛',
+        subItems: null,
+        note: 'បញ្ជាក់ពីលក្ខខណ្ឌបច្ចេកទេស សុវត្ថិភាព និងបរិស្ថានរបស់ទីតាំងផលិតកម្ម។',
+        docsUrl: '',
+        docsImages: [
+          {
+            label: 'ឯកសារតម្រូវ — វិញ្ញាបនបត្រដំណើរការសហគ្រាស',
+            url: 'https://www.des.gov.kh/uploads/Screenshot_2026_11_18_191055_1ac16baafe.png'
+          }
+        ],
+        requiredDocs: [
+          'ពាក្យស្នើសុំវិញ្ញាបនបត្រដំណើរការសិប្បកម្ម ឬសហគ្រាសធុនតូច និងមធ្យម',
+          'ច្បាប់ចម្លងប្រកាសបង្កើតសហគ្រាស (អាជ្ញាបណ្ណគោលពី MISTI)',
+          'រូបភាពទីតាំងផលិតកម្ម កន្លែងស្តុកវត្ថុធាតុដើម និងផលិតផលសម្រេច',
+          'ឯកសារបញ្ជាក់ពីប្រព័ន្ធគ្រប់គ្រងសុវត្ថិភាព អនាម័យ និងការគ្រប់គ្រងសំណល់រាវ/រឹង'
+        ],
+        sampleResult: {
+          title: 'វិញ្ញាបនបត្រដំណើរការសិប្បកម្ម ឬសហគ្រាសធុនតូច និងមធ្យម',
+          issuer: 'ក្រសួងឧស្សាហកម្ម វិទ្យាសាស្ត្រ បច្ចេកវិទ្យា និងនវានុវត្តន៍ (MISTI)',
+          description: 'បញ្ជាក់ថាទីតាំងផលិតកម្មបានបំពេញលក្ខខណ្ឌបច្ចេកទេស សុវត្ថិភាព និងបរិស្ថានគ្រប់គ្រាន់សម្រាប់ដំណើរការផលិតជាផ្លូវការ។',
+          previewUrl: 'https://www.des.gov.kh/uploads/Screenshot_2026_11_18_191850_04227991cd.png',
+          images: [
+            {
+              label: 'គំរូលទ្ធផល — វិញ្ញាបនបត្រដំណើរការសហគ្រាស',
+              url: 'https://www.des.gov.kh/uploads/Screenshot_2026_11_18_191850_04227991cd.png'
+            }
+          ]
+        }
+      },
+      {
+        num: '៤',
+        title: 'ចុះបញ្ជីផលិតផល (ចបផ)',
+        stageKey: 'essential',
+        stageLabel: 'អាជ្ញាបណ្ណចាំបាច់',
+        stageColor: '#16a34a',
+        form: 'ទម្រង់ "N"',
+        institution: 'MISTI (ក្រសួងឧស្សាហកម្ម វិទ្យាសាស្ត្រ បច្ចេកវិទ្យា និងនវានុវត្តន៍)',
+        duration: 'រយៈពេល ៣ ថ្ងៃធ្វើការ',
+        feesSmall: '200,000 ៛ / ១ ផលិតផល',
+        feesMedium: '200,000 ៛ / ១ ផលិតផល',
+        subItems: [
+          { label: 'ចបផ ក្នុងស្រុក', value: '200,000 ៛' },
+          { label: 'ចបផ នាំចូល', value: '200,000 ៛' }
+        ],
+        note: 'ច្របាច់បញ្ចូលទាំងការចុះបញ្ជីផលិតផលក្នុងស្រុក និងផលិតផលនាំចូល។',
+        docsUrl: '',
+        docsImages: [
+          {
+            label: 'ច.ប.ផ. ក្នុងស្រុក',
+            url: 'https://www.des.gov.kh/uploads/Screenshot_2026_11_18_191218_9b2cf6ebfe.png'
+          },
+          {
+            label: 'ច.ប.ផ. នាំចូល',
+            url: 'https://www.des.gov.kh/uploads/Screenshot_2026_11_18_191406_ea6c0e0d5e.png'
+          }
+        ],
+        requiredDocs: [
+          'ពាក្យស្នើសុំចុះបញ្ជីផលិតផល (ចបផ) តាមប្រភេទផលិតផលក្នុងស្រុក ឬនាំចូល',
+          'វិញ្ញាបនបត្រចុះបញ្ជីពាណិជ្ជកម្ម ប័ណ្ណប៉ាតង់ និងប្រកាសបង្កើត/ដំណើរការសហគ្រាស',
+          'គំរូស្លាកសញ្ញាផលិតផល (Label Artwork) ជាភាសាខ្មែរ ដែលបញ្ជាក់គ្រឿងផ្សំ និងវិធីប្រើប្រាស់',
+          'លទ្ធផលវិភាគគុណភាពផលិតផលពីមន្ទីរពិសោធន៍ទទួលស្គាល់ (Certificate of Analysis)'
+        ],
+        sampleResult: {
+          title: 'អាជ្ញាបណ្ណប្រើសញ្ញា ច.ប.ផ. (ចុះបញ្ជីផលិតផល)',
+          issuer: 'វិទ្យាស្ថានស្តង់ដារកម្ពុជា • MISTI',
+          description: 'ផ្តល់លេខកូដចុះបញ្ជីផលិតផលផ្លូវការ (ចបផ) សម្រាប់បោះពុម្ពលើសំបកវេចខ្ចប់ផលិតផលសាប៊ូប្រើប្រាស់ទូទៅ។',
+          previewUrl: 'https://www.des.gov.kh/uploads/Screenshot_2026_11_18_192007_9272dd1297.png',
+          images: [
+            {
+              label: 'អាជ្ញាបណ្ណប្រើសញ្ញា ច.ប.ផ.',
+              url: 'https://www.des.gov.kh/uploads/Screenshot_2026_11_18_192007_9272dd1297.png'
+            }
+          ]
+        }
+      },
+      {
+        num: '៥',
+        title: 'អាជ្ញាបណ្ណផលិតគ្រឿងសម្អាងជាសាប៊ូ',
+        stageKey: 'essential',
+        stageLabel: 'អាជ្ញាបណ្ណចាំបាច់',
+        stageColor: '#16a34a',
+        form: 'ទម្រង់ "N"',
+        institution: 'MoH (ក្រសួងសុខាភិបាល)',
+        duration: 'រយៈពេល ១០ ថ្ងៃធ្វើការ',
+        feesSmall: '4,000,000 ៛',
+        feesMedium: '4,000,000 ៛',
+        subItems: null,
+        note: 'តម្រូវសម្រាប់ការផលិតសាប៊ូប្រភេទគ្រឿងសម្អាង (សាប៊ូកក់សក់ សាប៊ូដុសខ្លួន សាប៊ូលាងដៃ)។',
+        docsUrl: '',
+        docsImages: [
+          {
+            label: 'អាជ្ញាបណ្ណផលិតគ្រឿងសម្អាងជាសាប៊ូ',
+            url: 'https://www.des.gov.kh/uploads/Screenshot_2026_11_18_214308_260f2c7e28.png'
+          },
+          {
+            label: 'អាជ្ញាបណ្ណផលិតសាប៊ូ និងគ្រឿងសម្អាងផ្សេងៗ',
+            url: 'https://www.des.gov.kh/uploads/Screenshot_2026_11_18_214751_4581cddf56.png'
+          }
+        ],
+        requiredDocs: [
+          'ពាក្យស្នើសុំអាជ្ញាបណ្ណគ្រឹះស្ថានផលិតគ្រឿងសម្អាង (ក្រសួងសុខាភិបាល)',
+          'វិញ្ញាបនបត្រចុះបញ្ជីពាណិជ្ជកម្ម ប័ណ្ណប៉ាតង់ និងប្រកាសបង្កើតសហគ្រាស',
+          'ប្លង់បច្ចេកទេសទីតាំងផលិតកម្មស្របតាមគោលការណ៍ ASEAN Cosmetic GMP',
+          'សញ្ញាបត្រ និងប្រវត្តិរូបអ្នកបច្ចេកទេសទទួលខុសត្រូវផលិតកម្ម (ឱសថការី ឬអ្នកជំនាញគីមី)',
+          'បញ្ជីរាយនាមគ្រឿងចក្រ ឧបករណ៍ និងនីតិវិធីស្តង់ដារប្រតិបត្តិការ (SOP)'
+        ],
+        sampleResult: {
+          title: 'អាជ្ញាបណ្ណបើកគ្រឹះស្ថានផលិតគ្រឿងសម្អាង',
+          issuer: 'នាយកដ្ឋានឱសថ ចំណីអាហារ បរិក្ខារពេទ្យ និងគ្រឿងសម្អាង (DDF • ក្រសួងសុខាភិបាល)',
+          description: 'អនុញ្ញាតជាផ្លូវការឱ្យសហគ្រាសផលិតសាប៊ូប្រភេទគ្រឿងសម្អាង (សាប៊ូកក់សក់ សាប៊ូដុសខ្លួន សាប៊ូលាងដៃ) ស្របតាមស្តង់ដារសុខាភិបាល។',
+          previewUrl: 'https://www.des.gov.kh/uploads/Screenshot_2026_11_21_230218_28d7d2c1be.png',
+          images: [
+            {
+              label: 'អាជ្ញាបណ្ណផលិតគ្រឿងសម្អាងជាសាប៊ូ',
+              url: 'https://www.des.gov.kh/uploads/Screenshot_2026_11_21_230218_28d7d2c1be.png'
+            },
+            {
+              label: 'អាជ្ញាបណ្ណផលិតសាប៊ូ និងគ្រឿងសម្អាងផ្សេងៗ',
+              url: 'https://www.des.gov.kh/uploads/N_MISTI_d78c076031.png'
+            }
+          ]
+        }
+      },
+      {
+        num: '៦',
+        title: 'វិញ្ញាបនបត្រប្រវេទន៍',
+        stageKey: 'essential',
+        stageLabel: 'អាជ្ញាបណ្ណចាំបាច់',
+        stageColor: '#16a34a',
+        form: 'ទម្រង់ "N"',
+        institution: 'MoH (ក្រសួងសុខាភិបាល)',
+        duration: 'រយៈពេល ៤ - ៩ ថ្ងៃធ្វើការ',
+        feesSmall: '80,000 ៛ / ១ មុខផលិតផល',
+        feesMedium: '80,000 ៛ / ១ មុខផលិតផល',
+        subItems: [
+          { label: 'ផលិតផលក្នុងស្រុក', value: '80,000 ៛ (៤ ថ្ងៃធ្វើការ)' },
+          { label: 'ផលិតផលនាំចូល', value: '80,000 ៛ (៩ ថ្ងៃធ្វើការ)' }
+        ],
+        note: 'ច្របាច់បញ្ចូលទាំងវិញ្ញាបនបត្រប្រវេទន៍ផលិតផលក្នុងស្រុក និងផលិតផលនាំចូល។',
+        docsUrl: '',
+        docsImages: [
+          {
+            label: 'ប្រវេទន៍ ផលិតផលក្នុងស្រុក',
+            url: 'https://www.des.gov.kh/uploads/Screenshot_2026_11_18_215526_8d21d35e5e.png'
+          },
+          {
+            label: 'ប្រវេទន៍ ផលិតផលនាំចូល',
+            url: 'https://www.des.gov.kh/uploads/Screenshot_2026_11_18_215713_a9e7346e52.png'
+          }
+        ],
+        requiredDocs: [
+          'ទម្រង់ប្រវេទន៍គ្រឿងសម្អាង (Cosmetic Notification Form) សម្រាប់ផលិតផលនីមួយៗ',
+          'ច្បាប់ចម្លងអាជ្ញាបណ្ណផលិត ឬអាជ្ញាបណ្ណនីហរ័ណ អាហរ័ណគ្រឿងសម្អាង',
+          'តារាងគ្រឿងផ្សំលម្អិតគិតជាភាគរយ (Formula & Ingredient List តាមស្តង់ដារ INCI)',
+          'គំរូស្លាកសញ្ញា និងសំបកវេចខ្ចប់ផលិតផលដែលមានព័ត៌មានជាភាសាខ្មែរ/អង់គ្លេស',
+          'លិខិតប្រគល់សិទ្ធិពីរោងចក្រផលិត (Letter of Authorization • សម្រាប់ផលិតផលនាំចូល)'
+        ],
+        sampleResult: {
+          title: 'លិខិតបញ្ជាក់ប្រវេទន៍គ្រឿងសម្អាង (Cosmetic Notification)',
+          issuer: 'នាយកដ្ឋានឱសថ ចំណីអាហារ បរិក្ខារពេទ្យ និងគ្រឿងសម្អាង (DDF • ក្រសួងសុខាភិបាល)',
+          description: 'ផ្តល់លេខប្រវេទន៍ផ្លូវការសម្រាប់ផលិតផលសាប៊ូគ្រឿងសម្អាងនីមួយៗ មុនដាក់លក់ និងចែកចាយលើទីផ្សារកម្ពុជា។',
+          previewUrl: 'https://www.des.gov.kh/uploads/Screenshot_2026_11_21_164618_5be7516983.png',
+          images: [
+            {
+              label: 'ប្រវេទន៍ ផលិតផលក្នុងស្រុក និងនាំចូល',
+              url: 'https://www.des.gov.kh/uploads/Screenshot_2026_11_21_164618_5be7516983.png'
+            }
+          ]
+        }
+      },
+      {
+        num: '៧',
+        title: 'អាជ្ញាបណ្ណនីហរ័ណ អាហរ័ណគ្រឿងសម្អាង',
+        stageKey: 'essential',
+        stageLabel: 'អាជ្ញាបណ្ណចាំបាច់',
+        stageColor: '#16a34a',
+        form: 'ទម្រង់ "N"',
+        institution: 'MoH (ក្រសួងសុខាភិបាល)',
+        duration: 'រយៈពេល ១០ ថ្ងៃធ្វើការ',
+        feesSmall: '1,200,000 ៛',
+        feesMedium: '1,200,000 ៛',
+        subItems: null,
+        note: 'តម្រូវសម្រាប់សហគ្រាសនាំចេញ ឬនាំចូលផលិតផលសាប៊ូគ្រឿងសម្អាង។',
+        docsUrl: '',
+        docsImages: [
+          {
+            label: 'អាជ្ញាបណ្ណអាហរ័ណ នីហរ័ណគ្រឿងសម្អាង',
+            url: 'https://www.des.gov.kh/uploads/Screenshot_2026_11_18_215217_35655ab653.png'
+          }
+        ],
+        requiredDocs: [
+          'ពាក្យស្នើសុំអាជ្ញាបណ្ណគ្រឹះស្ថាននីហរ័ណ អាហរ័ណគ្រឿងសម្អាង',
+          'វិញ្ញាបនបត្រចុះបញ្ជីពាណិជ្ជកម្ម និងប័ណ្ណប៉ាតង់ពន្ធដារដែលមានសុពលភាព',
+          'អត្តសញ្ញាណប័ណ្ណ ឬលិខិតឆ្លងដែនរបស់ម្ចាស់ក្រុមហ៊ុន និងអ្នកទទួលខុសត្រូវបច្ចេកទេស',
+          'កិច្ចសន្យាជួល ឬប័ណ្ណកម្មសិទ្ធិទីស្នាក់ការ និងឃ្លាំងស្តុកគ្រឿងសម្អាងសមស្រប'
+        ],
+        sampleResult: {
+          title: 'អាជ្ញាបណ្ណបើកគ្រឹះស្ថាននីហរ័ណ អាហរ័ណគ្រឿងសម្អាង',
+          issuer: 'នាយកដ្ឋានឱសថ ចំណីអាហារ បរិក្ខារពេទ្យ និងគ្រឿងសម្អាង (DDF • ក្រសួងសុខាភិបាល)',
+          description: 'ផ្តល់សិទ្ធិស្របច្បាប់ដល់ក្រុមហ៊ុនក្នុងការនាំចូល ឬនាំចេញផលិតផលសាប៊ូគ្រឿងសម្អាងឆ្លងកាត់គយ។',
+          previewUrl: 'https://www.des.gov.kh/uploads/Screenshot_2026_11_21_230552_8c83641674.png',
+          images: [
+            {
+              label: 'អាជ្ញាបណ្ណអាហរ័ណ នីហរ័ណគ្រឿងសម្អាង',
+              url: 'https://www.des.gov.kh/uploads/Screenshot_2026_11_21_230552_8c83641674.png'
+            }
+          ]
+        }
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * B. PACKAGE SERVICES DATA
+     * =========================================================================
+     */
+    const PACKAGES = [
+      {
+        code: 'B-១',
+        title: 'កញ្ចប់ទី ១៖ ចុះបញ្ជីអាជីវកម្ម + ចុះបញ្ជីផលិតផល (3 + ចបផ) សាប៊ូប្រើប្រាស់ទូទៅ',
+        form: '3 + ចបផ',
+        institution: 'MoC, GDT, MLVT + MISTI',
+        duration: 'រយៈពេល ៥ ថ្ងៃធ្វើការ',
+        feesSmall: 'ឯកបុគ្គល៖ 745,000 ៛ / សហកម្មសិទ្ធិ៖ 1,575,000 ៛',
+        feesMedium: 'ឯកបុគ្គល៖ 1,525,000 ៛ / សហកម្មសិទ្ធិ៖ 2,355,000 ៛'
+      },
+      {
+        code: 'B-២',
+        title: 'កញ្ចប់ទី ២៖ កញ្ចប់នាំចូល និងចែកចាយសាប៊ូគ្រឿងសម្អាងពីក្រៅប្រទេស',
+        form: '3 + N (នាំចូល)',
+        institution: 'MoC, GDT, MLVT + MoH',
+        duration: 'រយៈពេល ២១ ថ្ងៃធ្វើការ',
+        feesSmall: 'ឯកបុគ្គល៖ 1,825,000 ៛ / សហកម្មសិទ្ធិ៖ 2,655,000 ៛',
+        feesMedium: 'ឯកបុគ្គល៖ 2,605,000 ៛ / សហកម្មសិទ្ធិ៖ 3,435,000 ៛'
+      },
+      {
+        code: 'B-៣',
+        title: 'កញ្ចប់ទី ៣៖ កញ្ចប់ផលិតកម្មសាប៊ូប្រើប្រាស់ទូទៅក្នុងស្រុក (3 + 1 + N1)',
+        form: '3 + 1 + N1',
+        institution: 'MoC, GDT, MLVT + MISTI',
+        duration: 'រយៈពេល ១១ ថ្ងៃធ្វើការ',
+        feesSmall: 'ឯកបុគ្គល៖ 1,195,000 ៛ / សហកម្មសិទ្ធិ៖ 2,025,000 ៛',
+        feesMedium: 'ឯកបុគ្គល៖ 2,325,000 ៛ / សហកម្មសិទ្ធិ៖ 3,155,000 ៛'
+      },
+      {
+        code: 'B-៤',
+        title: 'កញ្ចប់ទី ៤៖ កញ្ចប់ពេញលេញផលិតសាប៊ូគ្រឿងសម្អាងក្នុងស្រុក (3 + 1 + N1 + N2)',
+        form: '3 + 1 + N1 + N2',
+        institution: 'MoC, GDT, MLVT + MISTI + MoH',
+        duration: 'រយៈពេល ២៥ ថ្ងៃធ្វើការ',
+        feesSmall: 'ឯកបុគ្គល៖ 5,275,000 ៛ / សហកម្មសិទ្ធិ៖ 6,105,000 ៛',
+        feesMedium: 'ឯកបុគ្គល៖ 6,405,000 ៛ / សហកម្មសិទ្ធិ៖ 7,235,000 ៛'
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * STATE & DOM REFERENCES
+     * =========================================================================
+     */
+    const state = {
+      activeFilter: 'all',
+      hoveredIndex: null,
+      showNumbers: false,
+      cx: 0,
+      cy: 0,
+      rx: 360,
+      ry: 210,
+      nodeCoords: [],
+      nodeElements: [],
+      flowPhase: 0,
+      launchOrb: null, // { index, startTime, duration, openModalOnDone }
+      flowDemoQueue: null // sequential indices for "ចលនាទៅកាន់សេវា"
+    };
+
+    const nodesLayer = document.getElementById('nodes-layer');
+    const orbitEllipseOuter = document.getElementById('orbit-ellipse-outer');
+    const orbitEllipseMain = document.getElementById('orbit-ellipse-main');
+    const outerChevronsGroup = document.getElementById('outer-chevrons-group');
+    const spokesGroup = document.getElementById('spokes-group');
+    const inwardParticlesGroup = document.getElementById('inward-particles-group');
+    const launchOrbGroup = document.getElementById('launch-orb-group');
+    const centerHubCard = document.getElementById('center-hub-card');
+    const hubShockwave = document.getElementById('hub-shockwave');
+    const hubStatusDot = document.getElementById('hub-status-dot');
+    const hubStatusText = document.getElementById('hub-status-text');
+
+    /**
+     * =========================================================================
+     * GENERATE 12 FLOATING GLASS SOAP BUBBLES
+     * =========================================================================
+     */
+    function generateSoapBubbles() {
+      const container = document.getElementById('backdrop-bubbles');
+      if (!container) return;
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < 12; i++) {
+        const b = document.createElement('span');
+        b.className = 'soap-bubble';
+        const size = 16 + Math.random() * 40;
+        const leftPct = 4 + (i / 12) * 92 + (Math.random() - 0.5) * 5;
+        const dur = 19 + Math.random() * 14;
+        const delay = -Math.random() * dur;
+        const sway = (Math.random() - 0.5) * 38;
+        const op = (0.24 + Math.random() * 0.24).toFixed(2);
+
+        b.style.width = `${size.toFixed(1)}px`;
+        b.style.height = `${size.toFixed(1)}px`;
+        b.style.left = `${leftPct.toFixed(1)}%`;
+        b.style.setProperty('--drift-dur', `${dur.toFixed(1)}s`);
+        b.style.setProperty('--drift-delay', `${delay.toFixed(1)}s`);
+        b.style.setProperty('--sway-x', `${sway.toFixed(1)}px`);
+        b.style.setProperty('--b-opacity', op);
+        frag.appendChild(b);
+      }
+      container.appendChild(frag);
+    }
+
+    /**
+     * =========================================================================
+     * CREATE 7 STATIONARY CIRCULAR MEDALLION NODES
+     * =========================================================================
+     */
+    function buildServiceNodes() {
+      nodesLayer.innerHTML = '';
+      state.nodeElements = [];
+
+      SERVICES.forEach((srv, index) => {
+        const node = document.createElement('article');
+        node.className = 'service-node';
+        node.dataset.index = index;
+        node.dataset.stage = srv.stageKey;
+        node.setAttribute('role', 'button');
+        node.setAttribute('tabindex', '0');
+        node.setAttribute('aria-label', `${srv.num}. ${srv.title}`);
+
+        node.innerHTML = `
+          <div class="service-node-inner">
+            <div class="service-medallion">
+              <span class="step-badge">${srv.num}</span>
+              <span class="medallion-title">${srv.title}</span>
+            </div>
+            <div class="sub-pills">
+              <div class="sub-pill">
+                <span class="dot-indicator" style="background: ${srv.stageColor};"></span>
+                <span>${srv.stageLabel}</span>
+              </div>
+              <div class="sub-pill">
+                <span class="dot-indicator" style="background: #2563eb;"></span>
+                <span>${srv.duration}</span>
+              </div>
+            </div>
+          </div>
+        `;
+
+        node.addEventListener('mouseenter', () => {
+          state.hoveredIndex = index;
+          updateFilterAndHubUI();
+        });
+
+        node.addEventListener('mouseleave', () => {
+          state.hoveredIndex = null;
+          updateFilterAndHubUI();
+        });
+
+        const triggerNode = (e) => {
+          e.stopPropagation();
+          launchOrbToHub(index);
+        };
+
+        node.addEventListener('click', triggerNode);
+        node.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            triggerNode(e);
+          }
+        });
+
+        nodesLayer.appendChild(node);
+        state.nodeElements.push(node);
+      });
+    }
+
+    /**
+     * =========================================================================
+     * RESPONSIVE ELLIPSE LAYOUT & SVG SPOKES
+     * =========================================================================
+     */
+    function updateLayout() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+
+      state.cx = w / 2;
+      state.cy = h * 0.46;
+
+      // Safe padding so horizontal pills + sub-pills never clip viewport edges or bottom control bar
+      const horizontalMargin = w <= 720 ? 86 : w <= 1024 ? 122 : 148;
+      const verticalMargin = w <= 720 ? 74 : w <= 1024 ? 92 : 102;
+
+      state.rx = Math.max(120, Math.min(w * 0.37, 480, w / 2 - horizontalMargin));
+      state.ry = Math.max(105, Math.min((h - 155) * 0.39, 250, Math.min(state.cy - verticalMargin, h - state.cy - verticalMargin - 36)));
+
+      // Update outer elliptical rings
+      orbitEllipseMain.setAttribute('cx', state.cx.toFixed(1));
+      orbitEllipseMain.setAttribute('cy', state.cy.toFixed(1));
+      orbitEllipseMain.setAttribute('rx', state.rx.toFixed(1));
+      orbitEllipseMain.setAttribute('ry', state.ry.toFixed(1));
+
+      orbitEllipseOuter.setAttribute('cx', state.cx.toFixed(1));
+      orbitEllipseOuter.setAttribute('cy', state.cy.toFixed(1));
+      orbitEllipseOuter.setAttribute('rx', (state.rx + 14).toFixed(1));
+      orbitEllipseOuter.setAttribute('ry', (state.ry + 12).toFixed(1));
+
+      // Position all 7 nodes clockwise starting from far left (theta = Math.PI)
+      state.nodeCoords = [];
+      let chevronsSvg = '';
+
+      for (let i = 0; i < SERVICES.length; i++) {
+        const theta = Math.PI + (i * Math.PI * 2) / SERVICES.length;
+        const x = state.cx + state.rx * Math.cos(theta);
+        const y = state.cy + state.ry * Math.sin(theta);
+
+        state.nodeCoords.push({ x, y });
+
+        const el = state.nodeElements[i];
+        if (el) {
+          el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%)`;
+        }
+
+        // Place 7 small clockwise directional chevron arrows cleanly between nodes
+        const midTheta = theta + Math.PI / SERVICES.length;
+        const mx = state.cx + state.rx * Math.cos(midTheta);
+        const my = state.cy + state.ry * Math.sin(midTheta);
+        const tx = -state.rx * Math.sin(midTheta);
+        const ty = state.ry * Math.cos(midTheta);
+        const deg = (Math.atan2(ty, tx) * 180) / Math.PI;
+
+        chevronsSvg += `
+          <g transform="translate(${mx.toFixed(1)}, ${my.toFixed(1)}) rotate(${deg.toFixed(1)})" opacity="0.82">
+            <path d="M -5 -3.5 L 2 0 L -5 3.5" fill="none" stroke="#3b82f6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="3" cy="0" r="2" fill="#38bdf8" opacity="0.85" />
+          </g>
+        `;
+      }
+
+      outerChevronsGroup.innerHTML = chevronsSvg;
+      renderSpokes();
+    }
+
+    /**
+     * Draw a temporary glowing beam ONLY when hovering a node, clicking a node,
+     * or running the "ចលនាទៅកាន់សេវា" animation. Default/static state has zero radial spokes.
+     */
+    function renderSpokes() {
+      const activeIndices = new Set();
+      if (state.hoveredIndex !== null) activeIndices.add(state.hoveredIndex);
+      if (state.launchOrb) activeIndices.add(state.launchOrb.index);
+
+      if (activeIndices.size === 0) {
+        spokesGroup.innerHTML = '';
+        return;
+      }
+
+      let spokesSvg = '';
+      activeIndices.forEach((idx) => {
+        const pt = state.nodeCoords[idx];
+        if (!pt) return;
+        const gradId = `beamGrad-${idx}`;
+        spokesSvg += `
+          <defs>
+            <linearGradient id="${gradId}" gradientUnits="userSpaceOnUse"
+                            x1="${pt.x.toFixed(1)}" y1="${pt.y.toFixed(1)}"
+                            x2="${state.cx.toFixed(1)}" y2="${state.cy.toFixed(1)}">
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.7" />
+              <stop offset="55%" stop-color="#3b82f6" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="#2563eb" stop-opacity="1" />
+            </linearGradient>
+          </defs>
+          <line x1="${pt.x.toFixed(1)}" y1="${pt.y.toFixed(1)}"
+                x2="${state.cx.toFixed(1)}" y2="${state.cy.toFixed(1)}"
+                stroke="url(#${gradId})" stroke-width="2.6"
+                stroke-dasharray="6 5" opacity="0.96"
+                filter="url(#glowFilter)" class="spoke-line" />
+        `;
+      });
+      spokesGroup.innerHTML = spokesSvg;
+    }
+
+    /**
+     * =========================================================================
+     * FILTERING & CENTER HUB STATUS UI
+     * =========================================================================
+     */
+    function updateFilterAndHubUI() {
+      const activeOrbIdx = state.launchOrb ? state.launchOrb.index : null;
+      state.nodeElements.forEach((el, idx) => {
+        const srv = SERVICES[idx];
+        const matches = state.activeFilter === 'all' || srv.stageKey === state.activeFilter;
+        const isHighlighted = state.hoveredIndex === idx || activeOrbIdx === idx;
+        el.classList.toggle('is-active', isHighlighted);
+        el.classList.toggle('is-dimmed', !matches && !isHighlighted);
+      });
+
+      const focusedIdx = state.hoveredIndex !== null ? state.hoveredIndex : activeOrbIdx;
+      if (focusedIdx !== null) {
+        const srv = SERVICES[focusedIdx];
+        hubStatusDot.style.backgroundColor = srv.stageColor;
+        hubStatusText.textContent = `${srv.stageLabel} • ${srv.form}`;
+      } else if (state.activeFilter === 'all') {
+        hubStatusDot.style.backgroundColor = '#38bdf8';
+        hubStatusText.textContent = 'ទាំងអស់ • ៧ មុខសេវា';
+      } else if (state.activeFilter === 'reg') {
+        hubStatusDot.style.backgroundColor = '#92400e';
+        hubStatusText.textContent = 'ការចុះបញ្ជីអាជីវកម្ម';
+      } else if (state.activeFilter === 'core') {
+        hubStatusDot.style.backgroundColor = '#2563eb';
+        hubStatusText.textContent = 'អាជ្ញាបណ្ណគោល';
+      } else if (state.activeFilter === 'essential') {
+        hubStatusDot.style.backgroundColor = '#16a34a';
+        hubStatusText.textContent = 'អាជ្ញាបណ្ណចាំបាច់';
+      }
+
+      renderSpokes();
+    }
+
+    /**
+     * =========================================================================
+     * TEMPORARY HOVER BEAM & CLICK / DEMO "ចលនាទៅកាន់សេវា" ORB ANIMATION
+     * =========================================================================
+     */
+    function launchOrbToHub(index, openModalOnDone = true) {
+      if (state.launchOrb && openModalOnDone) return;
+      if (openModalOnDone) {
+        state.flowDemoQueue = null;
+        document.getElementById('btn-flow-demo').classList.remove('is-toggled');
+      }
+      state.launchOrb = {
+        index,
+        startTime: performance.now(),
+        duration: openModalOnDone ? 360 : 340,
+        openModalOnDone
+      };
+      updateFilterAndHubUI();
+    }
+
+    function startFlowDemoAnimation() {
+      const btnDemo = document.getElementById('btn-flow-demo');
+      if (state.flowDemoQueue) {
+        state.flowDemoQueue = null;
+        state.launchOrb = null;
+        launchOrbGroup.innerHTML = '';
+        btnDemo.classList.remove('is-toggled');
+        updateFilterAndHubUI();
+        return;
+      }
+
+      const indices = SERVICES
+        .map((srv, idx) => ({ srv, idx }))
+        .filter(({ srv }) => state.activeFilter === 'all' || srv.stageKey === state.activeFilter)
+        .map(({ idx }) => idx);
+
+      if (indices.length === 0) return;
+
+      btnDemo.classList.add('is-toggled');
+      state.flowDemoQueue = indices.slice(1);
+      launchOrbToHub(indices[0], false);
+    }
+
+    let lastTime = performance.now();
+
+    function animate(now) {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      state.flowPhase = (state.flowPhase + dt * 0.55) % 1;
+
+      // Render inward glowing droplets ONLY along the hovered node's temporary beam
+      if (state.hoveredIndex !== null && state.nodeCoords[state.hoveredIndex]) {
+        const pt = state.nodeCoords[state.hoveredIndex];
+        const dx = state.cx - pt.x;
+        const dy = state.cy - pt.y;
+        const angleDeg = (Math.atan2(dy, dx) * 180) / Math.PI;
+        let particlesSvg = '';
+
+        for (let k = 0; k < 2; k++) {
+          const rawT = (state.flowPhase + k * 0.5) % 1;
+          const t = 0.2 + rawT * 0.62;
+          const px = pt.x + dx * t;
+          const py = pt.y + dy * t;
+          const fade = Math.sin(rawT * Math.PI);
+
+          particlesSvg += `
+            <g transform="translate(${px.toFixed(1)}, ${py.toFixed(1)}) rotate(${angleDeg.toFixed(1)})" opacity="${(fade * 0.95).toFixed(2)}">
+              <circle cx="0" cy="0" r="3.6" fill="#38bdf8" filter="url(#glowFilter)" />
+              <path d="M -4 -2.5 L 2 0 L -4 2.5" fill="none" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+          `;
+        }
+        inwardParticlesGroup.innerHTML = particlesSvg;
+      } else if (inwardParticlesGroup.innerHTML !== '') {
+        inwardParticlesGroup.innerHTML = '';
+      }
+
+      // Render active click-to-service or flow-demo glowing orb traveling into center hub
+      if (state.launchOrb) {
+        const { index, startTime, duration, openModalOnDone } = state.launchOrb;
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const pt = state.nodeCoords[index];
+
+        if (pt) {
+          const ox = pt.x + (state.cx - pt.x) * eased;
+          const oy = pt.y + (state.cy - pt.y) * eased;
+          launchOrbGroup.innerHTML = `
+            <circle cx="${ox.toFixed(1)}" cy="${oy.toFixed(1)}" r="9" fill="#38bdf8" opacity="0.45" filter="url(#glowFilter)" />
+            <circle cx="${ox.toFixed(1)}" cy="${oy.toFixed(1)}" r="4.6" fill="#ffffff" filter="url(#glowFilter)" />
+          `;
+        }
+
+        if (progress >= 1) {
+          const targetIdx = index;
+          state.launchOrb = null;
+          launchOrbGroup.innerHTML = '';
+
+          // Trigger expanding pulse ring on hub
+          centerHubCard.classList.add('hub-surging');
+          hubShockwave.classList.remove('active');
+          void hubShockwave.offsetWidth;
+          hubShockwave.classList.add('active');
+
+          if (openModalOnDone) {
+            setTimeout(() => {
+              centerHubCard.classList.remove('hub-surging');
+              updateFilterAndHubUI();
+              openDetailModal(targetIdx);
+            }, 180);
+          } else {
+            setTimeout(() => {
+              centerHubCard.classList.remove('hub-surging');
+              if (state.flowDemoQueue && state.flowDemoQueue.length > 0) {
+                const nextIdx = state.flowDemoQueue.shift();
+                launchOrbToHub(nextIdx, false);
+              } else {
+                state.flowDemoQueue = null;
+                document.getElementById('btn-flow-demo').classList.remove('is-toggled');
+                updateFilterAndHubUI();
+              }
+            }, 170);
+          }
+        }
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    /**
+     * =========================================================================
+     * DETAIL MODAL (OVERVIEW + ឯកសារតម្រូវ + គំរូលទ្ធផល INTERACTIVE SUB-VIEWS)
+     * =========================================================================
+     */
+    const detailModal = document.getElementById('detail-modal');
+    const detailBody = document.getElementById('detail-body');
+    const imageLightbox = document.getElementById('image-lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxLabel = document.getElementById('lightbox-label');
+    const KHMER_DIGITS = ['០', '១', '២', '៣', '៤', '៥', '៦', '៧', '៨', '៩'];
+    let activeDetailIndex = null;
+    let activeDetailView = 'overview'; // 'overview' | 'docs' | 'sample'
+    let activeMediaIdx = 0;
+
+    function toKhmerNum(n) {
+      return String(n).replace(/\d/g, (d) => KHMER_DIGITS[Number(d)]);
+    }
+
+    function isImageUrl(url) {
+      return /\.(png|jpe?g|webp|gif|svg)(\?.*)?$/i.test(url || '');
+    }
+
+    function openImageLightbox(url, label) {
+      if (!url) return;
+      lightboxImg.src = url;
+      lightboxImg.alt = label || '';
+      lightboxLabel.textContent = label || '';
+      imageLightbox.classList.add('open');
+    }
+
+    function closeImageLightbox() {
+      imageLightbox.classList.remove('open');
+      lightboxImg.src = '';
+    }
+
+    document.getElementById('btn-close-lightbox').addEventListener('click', closeImageLightbox);
+    imageLightbox.addEventListener('click', (e) => {
+      if (e.target === imageLightbox || e.target === lightboxImg) closeImageLightbox();
+    });
+
+    function buildMediaPreviewCard(images, fallbackHtml) {
+      if (!Array.isArray(images) || images.length === 0) {
+        return `<div class="sample-preview-card">${fallbackHtml}</div>`;
+      }
+
+      const safeIdx = Math.min(activeMediaIdx, images.length - 1);
+      const current = images[safeIdx];
+      const tabsHtml =
+        images.length > 1
+          ? `
+            <div class="media-tab-row">
+              ${images
+                .map(
+                  (imgItem, idx) => `
+                    <button type="button" class="media-tab-btn ${idx === safeIdx ? 'active' : ''}" data-media-idx="${idx}">
+                      ${imgItem.label}
+                    </button>
+                  `
+                )
+                .join('')}
+            </div>
+          `
+          : '';
+
+      return `
+        <div class="sample-preview-card">
+          ${tabsHtml}
+          <img
+            src="${current.url}"
+            alt="${current.label}"
+            referrerpolicy="no-referrer"
+            data-zoom-url="${current.url}"
+            data-zoom-label="${current.label}"
+            title="ចុចដើម្បីពង្រីកមើលពេញអេក្រង់"
+          />
+          <div class="preview-actions-row">
+            <button type="button" class="sample-link-btn" style="border:none;cursor:pointer;font-family:inherit;" data-zoom-url="${current.url}" data-zoom-label="${current.label}">
+              ពង្រីកមើលពេញអេក្រង់ ⤢
+            </button>
+            <a href="${current.url}" target="_blank" rel="noopener noreferrer" class="subview-switch-btn" style="text-decoration:none;">
+              បើកក្នុងផ្ទាំងថ្មី ↗
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDetailModalBody() {
+      const srv = SERVICES[activeDetailIndex];
+      if (!srv) return;
+
+      if (activeDetailView === 'docs') {
+        const docs = Array.isArray(srv.requiredDocs) ? srv.requiredDocs : [];
+        const docsImages = Array.isArray(srv.docsImages) ? srv.docsImages : [];
+        const docsItemsHtml = docs
+          .map(
+            (doc, idx) => `
+              <li class="docs-item">
+                <span class="docs-num">${toKhmerNum(idx + 1)}</span>
+                <span>${doc}</span>
+              </li>
+            `
+          )
+          .join('');
+
+        const mediaHtml = docsImages.length > 0 ? buildMediaPreviewCard(docsImages, '') : '';
+
+        detailBody.innerHTML = `
+          <div class="subview-bar">
+            <button type="button" class="subview-back-btn" data-detail-view="overview">← ត្រឡប់ក្រោយ</button>
+            <button type="button" class="subview-switch-btn" data-detail-view="sample">មើលគំរូលទ្ធផល →</button>
+          </div>
+          <h3 class="subview-heading">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="9" y1="13" x2="15" y2="13" />
+              <line x1="9" y1="17" x2="13" y2="17" />
+            </svg>
+            <span>ឯកសារតម្រូវ</span>
+          </h3>
+          ${mediaHtml}
+          <ul class="docs-list">${docsItemsHtml}</ul>
+        `;
+        return;
+      }
+
+      if (activeDetailView === 'sample') {
+        const sample = srv.sampleResult || {};
+        const sampleImages =
+          Array.isArray(sample.images) && sample.images.length > 0
+            ? sample.images
+            : sample.previewUrl && isImageUrl(sample.previewUrl)
+              ? [{ label: sample.title || srv.title, url: sample.previewUrl }]
+              : [];
+
+        const fallbackMockHtml = `
+          <div class="sample-cert-mock">
+            <div class="sample-cert-seal" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="5" />
+                <path d="M9 13l-1.5 8 4.5-2.5L16.5 21 15 13" />
+              </svg>
+            </div>
+            <div class="sample-cert-name">${sample.title || srv.title}</div>
+            <div class="sample-cert-issuer">${sample.issuer || srv.institution}</div>
+            <div class="sample-cert-lines" aria-hidden="true">
+              <span class="sample-cert-line" style="width: 92%; margin: 0 auto;"></span>
+              <span class="sample-cert-line" style="width: 78%; margin: 0 auto;"></span>
+              <span class="sample-cert-line" style="width: 60%; margin: 0 auto;"></span>
+            </div>
+          </div>
+          <span class="sample-placeholder-tag">មិនទាន់ភ្ជាប់រូបភាព ឬ PDF គំរូនៅឡើយទេ</span>
+        `;
+
+        detailBody.innerHTML = `
+          <div class="subview-bar">
+            <button type="button" class="subview-back-btn" data-detail-view="overview">← ត្រឡប់ក្រោយ</button>
+            <button type="button" class="subview-switch-btn" data-detail-view="docs">មើលឯកសារតម្រូវ →</button>
+          </div>
+          <h3 class="subview-heading">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="6" />
+              <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+            </svg>
+            <span>គំរូលទ្ធផល / វិញ្ញាបនបត្រ</span>
+          </h3>
+          ${buildMediaPreviewCard(sampleImages, fallbackMockHtml)}
+          <div class="note-box">
+            <strong>${sample.title || srv.title}៖</strong> ${sample.description || srv.note}
+          </div>
+        `;
+        return;
+      }
+
+      // Default Overview View
+      let rowsHtml = '';
+      if (srv.subItems && srv.subItems.length > 0) {
+        rowsHtml = srv.subItems
+          .map(
+            (sub) => `
+              <div class="fee-row">
+                <span class="fee-label">${sub.label}</span>
+                <span class="fee-value">${sub.value}</span>
+              </div>
+            `
+          )
+          .join('');
+      } else {
+        rowsHtml = `
+          <div class="fee-row">
+            <span class="fee-label">កម្រៃសេវា (សហគ្រាសតូច)</span>
+            <span class="fee-value">${srv.feesSmall}</span>
+          </div>
+          <div class="fee-row">
+            <span class="fee-label">កម្រៃសេវា (សហគ្រាសមធ្យម)</span>
+            <span class="fee-value">${srv.feesMedium}</span>
+          </div>
+        `;
+      }
+
+      const docsImgCount = Array.isArray(srv.docsImages) ? srv.docsImages.length : 0;
+      const sampleImgCount =
+        srv.sampleResult && Array.isArray(srv.sampleResult.images) ? srv.sampleResult.images.length : 0;
+
+      detailBody.innerHTML = `
+        ${rowsHtml}
+        <div class="note-box">
+          <strong>សម្គាល់៖</strong> ${srv.note}
+        </div>
+        <div class="detail-action-grid">
+          <button type="button" class="detail-action-btn" data-detail-view="docs">
+            <span class="detail-action-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="9" y1="13" x2="15" y2="13" />
+                <line x1="9" y1="17" x2="13" y2="17" />
+              </svg>
+            </span>
+            <span class="detail-action-text">
+              <span class="detail-action-title">ឯកសារតម្រូវ</span>
+              <span class="detail-action-meta">${docsImgCount > 1 ? `${toKhmerNum(docsImgCount)} គំរូឯកសារតម្រូវ` : 'មើលតារាងឯកសារតម្រូវ'}</span>
+            </span>
+          </button>
+
+          <button type="button" class="detail-action-btn is-sample" data-detail-view="sample">
+            <span class="detail-action-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="6" />
+                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+              </svg>
+            </span>
+            <span class="detail-action-text">
+              <span class="detail-action-title">គំរូលទ្ធផល</span>
+              <span class="detail-action-meta">${sampleImgCount > 1 ? `${toKhmerNum(sampleImgCount)} គំរូវិញ្ញាបនបត្រ` : 'មើលគំរូវិញ្ញាបនបត្រ'}</span>
+            </span>
+          </button>
+        </div>
+      `;
+    }
+
+    function openDetailModal(index) {
+      const srv = SERVICES[index];
+      if (!srv) return;
+
+      activeDetailIndex = index;
+      activeDetailView = 'overview';
+      activeMediaIdx = 0;
+
+      const stepBadge = document.getElementById('detail-step-badge');
+      stepBadge.textContent = `សេវាទី ${srv.num}`;
+      stepBadge.style.backgroundColor = srv.stageColor;
+
+      document.getElementById('detail-form-badge').textContent = srv.form;
+      document.getElementById('detail-duration-badge').textContent = srv.duration;
+      document.getElementById('detail-title').textContent = srv.title;
+      document.getElementById('detail-institution').textContent = srv.institution;
+
+      renderDetailModalBody();
+      detailBody.scrollTop = 0;
+      detailModal.classList.add('open');
+    }
+
+    detailBody.addEventListener('click', (e) => {
+      const zoomEl = e.target.closest('[data-zoom-url]');
+      if (zoomEl) {
+        openImageLightbox(zoomEl.dataset.zoomUrl, zoomEl.dataset.zoomLabel);
+        return;
+      }
+
+      const tabEl = e.target.closest('[data-media-idx]');
+      if (tabEl) {
+        activeMediaIdx = Number(tabEl.dataset.mediaIdx) || 0;
+        renderDetailModalBody();
+        return;
+      }
+
+      const trigger = e.target.closest('[data-detail-view]');
+      if (!trigger) return;
+      activeDetailView = trigger.dataset.detailView;
+      activeMediaIdx = 0;
+      renderDetailModalBody();
+      detailBody.scrollTop = 0;
+    });
+
+    function closeDetailModal() {
+      closeImageLightbox();
+      detailModal.classList.remove('open');
+      activeDetailView = 'overview';
+      activeMediaIdx = 0;
+    }
+
+    document.getElementById('btn-close-detail').addEventListener('click', closeDetailModal);
+    document.getElementById('btn-detail-ok').addEventListener('click', closeDetailModal);
+    document.getElementById('btn-detail-to-catalog').addEventListener('click', () => {
+      closeDetailModal();
+      openCatalogModal();
+    });
+    detailModal.addEventListener('click', (e) => {
+      if (e.target === detailModal) closeDetailModal();
+    });
+
+    /**
+     * =========================================================================
+     * FULL SERVICE MENU MODAL (A: STANDALONE, B: PACKAGES, SEARCH, SME TOGGLE)
+     * =========================================================================
+     */
+    const catalogModal = document.getElementById('catalog-modal');
+    const catalogSearch = document.getElementById('catalog-search');
+    const catalogList = document.getElementById('catalog-list');
+    const catalogCountSubtitle = document.getElementById('catalog-count-subtitle');
+
+    let catalogCat = 'all';
+    let catalogSme = 'small';
+    let catalogQuery = '';
+
+    function renderCatalog() {
+      const standalone = SERVICES.map((s) => ({
+        category: 'standalone',
+        code: `A-${s.num}`,
+        title: s.title,
+        form: s.form,
+        institution: s.institution,
+        duration: s.duration,
+        fee: catalogSme === 'small' ? s.feesSmall : s.feesMedium
+      }));
+
+      const packages = PACKAGES.map((p) => ({
+        category: 'package',
+        code: p.code,
+        title: p.title,
+        form: p.form,
+        institution: p.institution,
+        duration: p.duration,
+        fee: catalogSme === 'small' ? p.feesSmall : p.feesMedium
+      }));
+
+      const all = [...standalone, ...packages];
+      const q = catalogQuery.trim().toLowerCase();
+
+      const filtered = all.filter((item) => {
+        const catOk = catalogCat === 'all' || item.category === catalogCat;
+        const qOk =
+          !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.institution.toLowerCase().includes(q) ||
+          item.form.toLowerCase().includes(q) ||
+          item.code.toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+
+      const smeText = catalogSme === 'small' ? 'សហគ្រាសតូច' : 'សហគ្រាសមធ្យម';
+      catalogCountSubtitle.textContent = `បង្ហាញ ${filtered.length} មុខសេវា • តម្លៃសម្រាប់ ${smeText}`;
+
+      if (filtered.length === 0) {
+        catalogList.innerHTML = `<div class="note-box" style="text-align:center;">មិនមានមុខសេវាត្រូវនឹងការស្វែងរករបស់អ្នកទេ។</div>`;
+        return;
+      }
+
+      catalogList.innerHTML = filtered
+        .map((item) => {
+          const isPkg = item.category === 'package';
+          const chipClass = isPkg ? 'badge-soft-amber' : 'badge-soft-blue';
+          return `
+            <div class="catalog-card">
+              <div class="catalog-card-top">
+                <div class="modal-badges" style="margin-bottom:0;">
+                  <span class="badge-chip ${chipClass}">${item.code} • ${isPkg ? 'សេវាជាកញ្ចប់' : 'សេវាដាច់ដោយឡែក'}</span>
+                  <span class="badge-chip badge-soft-sky">${item.form}</span>
+                </div>
+                <span class="badge-chip badge-soft-blue">${item.duration}</span>
+              </div>
+              <div class="catalog-card-title">${item.title}</div>
+              <div style="font-size:12px; color:#1d4ed8; font-weight:600;">${item.institution}</div>
+              <div class="catalog-card-fee">
+                កម្រៃសេវា (${smeText})៖ <strong>${item.fee}</strong>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function openCatalogModal() {
+      renderCatalog();
+      catalogModal.classList.add('open');
+    }
+
+    function closeCatalogModal() {
+      catalogModal.classList.remove('open');
+    }
+
+    document.getElementById('btn-close-catalog').addEventListener('click', closeCatalogModal);
+    catalogModal.addEventListener('click', (e) => {
+      if (e.target === catalogModal) closeCatalogModal();
+    });
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        catalogCat = btn.dataset.cat;
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        renderCatalog();
+      });
+    });
+
+    document.querySelectorAll('.sme-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        catalogSme = btn.dataset.sme;
+        document.querySelectorAll('.sme-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        renderCatalog();
+      });
+    });
+
+    catalogSearch.addEventListener('input', (e) => {
+      catalogQuery = e.target.value;
+      renderCatalog();
+    });
+
+    /**
+     * =========================================================================
+     * CONTROL BAR & HUB EVENTS
+     * =========================================================================
+     */
+    document.querySelectorAll('.ctrl-pill[data-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.activeFilter = btn.dataset.filter;
+        document.querySelectorAll('.ctrl-pill[data-filter]').forEach((b) => b.classList.toggle('active', b === btn));
+        updateFilterAndHubUI();
+      });
+    });
+
+    const handleHubClick = (e) => {
+      e.stopPropagation();
+      if (state.activeFilter !== 'all') {
+        state.activeFilter = 'all';
+        document.querySelectorAll('.ctrl-pill[data-filter]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.filter === 'all');
+        });
+        updateFilterAndHubUI();
+      } else {
+        openCatalogModal();
+      }
+    };
+
+    centerHubCard.addEventListener('click', handleHubClick);
+    centerHubCard.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        handleHubClick(e);
+      }
+    });
+
+    document.getElementById('btn-flow-demo').addEventListener('click', (e) => {
+      e.stopPropagation();
+      startFlowDemoAnimation();
+    });
+
+    const btnToggleNumbers = document.getElementById('btn-toggle-numbers');
+    btnToggleNumbers.addEventListener('click', (e) => {
+      e.stopPropagation();
+      state.showNumbers = !state.showNumbers;
+      document.body.classList.toggle('show-step-numbers', state.showNumbers);
+      btnToggleNumbers.classList.toggle('is-toggled', state.showNumbers);
+      btnToggleNumbers.setAttribute('aria-pressed', String(state.showNumbers));
+    });
+
+    document.getElementById('btn-open-catalog').addEventListener('click', (e) => {
+      e.stopPropagation();
+      openCatalogModal();
+    });
+
+    document.getElementById('btn-screenshot').addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeDetailModal();
+      closeCatalogModal();
+      state.hoveredIndex = null;
+      state.flowDemoQueue = null;
+      state.launchOrb = null;
+      launchOrbGroup.innerHTML = '';
+      inwardParticlesGroup.innerHTML = '';
+      document.getElementById('btn-flow-demo').classList.remove('is-toggled');
+      updateFilterAndHubUI();
+      document.body.classList.add('screenshot-mode');
+    });
+
+    document.body.addEventListener('click', () => {
+      if (document.body.classList.contains('screenshot-mode')) {
+        document.body.classList.remove('screenshot-mode');
+      }
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (imageLightbox.classList.contains('open')) {
+          closeImageLightbox();
+          return;
+        }
+        closeDetailModal();
+        closeCatalogModal();
+        document.body.classList.remove('screenshot-mode');
+      }
+    });
+
+    /**
+     * =========================================================================
+     * INITIALIZATION
+     * =========================================================================
+     */
+    function init() {
+      generateSoapBubbles();
+      buildServiceNodes();
+      updateLayout();
+      updateFilterAndHubUI();
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+    window.addEventListener('resize', updateLayout);
+    window.onload = function () {
+      updateLayout();
+      lastTime = performance.now();
+      requestAnimationFrame(animate);
+    };
+  </script>
+</body>
+</html>

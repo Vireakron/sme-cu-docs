@@ -872,123 +872,43 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- VIEW 4: ផ្នែកទី ៣៖ សំណុំឯកសារតម្រូវ រយៈពេល និងកម្រៃសេវា (image_fad42c) -->
+    <!-- VIEW 4: ផ្នែកទី ៣៖ សំណុំឯកសារ & តារាង Menu (Pill Menu Infographic)     -->
     <!-- ===================================================================== -->
     <section id="view-documents" class="hidden animate-view">
       <!-- Top Back Bar -->
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-        <button onclick="navigateTo('home')" class="inline-flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-[#14532d] bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-xs">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <button onclick="navigateTo('home')" class="inline-flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-[#0c4a6e] bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-xs">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
           ត្រឡប់ទៅផ្ទាំងដើម
         </button>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
           <button onclick="navigateTo('requirements')" class="text-xs font-bold text-[#78350f] bg-[#fdf5f0] hover:bg-amber-100 border border-amber-200 px-3.5 py-1.5 rounded-xl transition">
             ← តម្រូវការតាមប្រភេទអាជីវកម្ម
           </button>
-          <span class="text-xs font-bold text-[#14532d] bg-[#f2faf3] border border-emerald-200 px-3.5 py-1.5 rounded-full">
+          <span class="text-xs font-bold text-[#0c4a6e] bg-[#f2f8fb] border border-sky-200 px-3.5 py-1.5 rounded-full">
             ផ្នែកទី ៣ • សំណុំឯកសារ &amp; តារាង Menu
           </span>
+          <a
+            href="./pill-menu.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 text-xs font-bold text-white bg-[#0c4a6e] hover:bg-sky-900 px-3.5 py-1.5 rounded-xl shadow-xs transition"
+          >
+            <span>បើកពេញអេក្រង់</span>
+            <span aria-hidden="true">↗</span>
+          </a>
         </div>
       </div>
 
-      <!-- Dark Blue Header Banner (Exact match to Section 1 & 2) -->
-      <div class="bg-gradient-to-r from-[#0c4a6e] to-sky-700 rounded-3xl px-6 sm:px-10 py-7 text-white text-center shadow-md mb-8">
-        <p class="text-sky-200 text-xs sm:text-sm font-bold mb-1">សំណុំឯកសារ &amp; តារាង Menu</p>
-        <h2 class="text-2xl sm:text-3xl font-bold">
-          សំណុំឯកសារតម្រូវ រយៈពេល និងកម្រៃសេវា តាមការស្នើសុំ
-        </h2>
-        <p class="text-sky-100/90 text-xs sm:text-sm mt-2 max-w-2xl mx-auto">
-          ផ្អែកតាមតារាង Menu មុខសេវាសម្រាប់សាប៊ូ (Sheet 15.11.26) — ចុចលើមុខសេវានីមួយៗ ដើម្បីបើកបញ្ជីផ្ទៀងផ្ទាត់ និងតំណភ្ជាប់ Canva/Drive
-        </p>
-      </div>
-
-      <!-- VIEW A: ទម្រង់ "៣ + ១ + N" 3-Column Layout (Commented out - no longer used)
-      <div id="subViewCols" class="bg-[#f2faf3]/60 rounded-3xl border border-emerald-200/70 p-5 sm:p-8">
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-          
-          [Column 1: ទម្រង់ “៣”]
-          <div class="bg-white rounded-3xl border-2 border-emerald-200/80 shadow-sm overflow-hidden">
-            <div class="bg-[#f2faf3] border-b border-emerald-200/80 px-6 py-4 flex items-center justify-between">
-              <div>
-                <span class="text-[11px] font-bold text-emerald-800 block">ដំណាក់កាលចុះបញ្ជីរួម</span>
-                <h3 class="text-xl font-bold text-[#14532d]">ទម្រង់ “៣”</h3>
-              </div>
-              <span class="w-9 h-9 rounded-xl bg-[#14532d] text-white font-bold flex items-center justify-center shadow-xs">៣</span>
-            </div>
-            <div id="colForm3" class="p-5 space-y-3"></div>
-          </div>
-
-          [Column 2: ទម្រង់ “១”]
-          <div class="bg-white rounded-3xl border-2 border-emerald-200/80 shadow-sm overflow-hidden">
-            <div class="bg-[#f2faf3] border-b border-emerald-200/80 px-6 py-4 flex items-center justify-between">
-              <div>
-                <span class="text-[11px] font-bold text-emerald-800 block">ដំណាក់កាលអនុញ្ញាតបង្កើត</span>
-                <h3 class="text-xl font-bold text-[#14532d]">ទម្រង់ “១”</h3>
-              </div>
-              <span class="w-9 h-9 rounded-xl bg-[#14532d] text-white font-bold flex items-center justify-center shadow-xs">១</span>
-            </div>
-            <div id="colForm1" class="p-5 space-y-3"></div>
-          </div>
-
-          [Column 3: ទម្រង់ “N”]
-          <div class="bg-white rounded-3xl border-2 border-emerald-200/80 shadow-sm overflow-hidden">
-            <div class="bg-[#f2faf3] border-b border-emerald-200/80 px-6 py-4 flex items-center justify-between">
-              <div>
-                <span class="text-[11px] font-bold text-emerald-800 block">អាជ្ញាបណ្ណប្រតិបត្តិការ &amp; ផលិតផល</span>
-                <h3 class="text-xl font-bold text-[#14532d]">ទម្រង់ “N”</h3>
-              </div>
-              <span class="w-9 h-9 rounded-xl bg-[#14532d] text-white font-bold flex items-center justify-center shadow-xs">N</span>
-            </div>
-            <div id="colFormN" class="p-5 space-y-3"></div>
-          </div>
-
-        </div>
-      </div>
-      -->
-
-      <!-- VIEW B: តារាង Menu មុខសេវាពេញលេញ (A & B) from Sheet 15.11.26 -->
-      <div id="subViewTable" class="space-y-8 animate-view">
-        <!-- Part A: Individual Services A.1 - A.10 -->
-        <div class="bg-white rounded-3xl border-2 border-slate-200 shadow-sm overflow-hidden">
-          <div class="bg-[#0c4a6e] px-6 py-4 text-white flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <span class="text-[11px] font-bold text-sky-200 uppercase tracking-wider">តារាង Menu មុខសេវាសម្រាប់ សាប៊ូ (Sheet 15.11.26)</span>
-              <h3 class="text-lg font-bold">ផ្នែក A៖ មុខសេវាចុះបញ្ជី និងអាជ្ញាបណ្ណ (A.1 – A.10)</h3>
-            </div>
-            <span class="text-xs bg-white/15 px-3 py-1 rounded-full font-semibold">ចុចលើឈ្មោះសេវា ដើម្បីបើក Modal លម្អិត</span>
-          </div>
-
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse min-w-[1020px]">
-              <thead>
-                <tr class="bg-slate-100 border-b border-slate-200 text-xs font-bold text-slate-700">
-                  <th class="py-3.5 px-4">កូដ</th>
-                  <th class="py-3.5 px-4">ឈ្មោះមុខសេវា</th>
-                  <th class="py-3.5 px-4">ទម្រង់</th>
-                  <th class="py-3.5 px-4">ក្រសួង/ស្ថាប័ន</th>
-                  <th class="py-3.5 px-4">រយៈពេល</th>
-                  <th class="py-3.5 px-4 bg-[#f2f8fb] text-[#0c4a6e]">កម្រៃ (សហគ្រាសធុនតូច)</th>
-                  <th class="py-3.5 px-4 bg-[#fdf5f0] text-[#78350f]">កម្រៃ (សហគ្រាសធុនមធ្យម)</th>
-                  <th class="py-3.5 px-4 text-center">តំណភ្ជាប់ Canva</th>
-                </tr>
-              </thead>
-              <tbody id="tablePartABody" class="divide-y divide-slate-200 text-xs sm:text-sm"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Part B: Packages B.1 - B.4 (Commented out - hidden)
-        <div class="bg-white rounded-3xl border-2 border-emerald-200 shadow-sm overflow-hidden">
-          <div class="bg-[#14532d] px-6 py-4 text-white flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <span class="text-[11px] font-bold text-emerald-200 uppercase tracking-wider">កញ្ចប់សេវាចុះបញ្ជីរួមបញ្ចូលគ្នា</span>
-              <h3 class="text-lg font-bold">ផ្នែក B៖ សេវាជាកញ្ចប់ (Package B.1 – B.4)</h3>
-            </div>
-            <span class="text-xs bg-white/15 px-3 py-1 rounded-full font-semibold">គម្រោងសាប៊ូ</span>
-          </div>
-          <div id="tablePartBGrid" class="p-6 grid grid-cols-1 md:grid-cols-2 gap-5"></div>
-        </div>
-        -->
+      <!-- Interactive Pill Menu Infographic (registration/pill-menu.html) -->
+      <div class="bg-[#f3f8fd] rounded-3xl border-2 border-sky-200/90 shadow-md overflow-hidden">
+        <iframe
+          id="pillMenuFrame"
+          data-src="./pill-menu.html"
+          title="Menu នៃសេវា អ.ស.ត.ម. — ដំណើរការចុះបញ្ជី និងអាជ្ញាបណ្ណ (7 សេវា)"
+          class="w-full h-[calc(100vh-175px)] min-h-[640px] border-0 block"
+          loading="lazy"
+        ></iframe>
       </div>
     </section>
 
@@ -1651,8 +1571,16 @@
       if (view === 'requirements') {
         renderRequirements();
       } else if (view === 'documents') {
-        // renderDocumentsCols(); // Disabled: ទម្រង់ “៣ + ១ + N” tab removed
-        renderFullMenuTables();
+        const frame = document.getElementById('pillMenuFrame');
+        if (frame) {
+          if (!frame.getAttribute('src') && frame.dataset.src) {
+            frame.setAttribute('src', frame.dataset.src);
+          } else {
+            try {
+              frame.contentWindow.dispatchEvent(new Event('resize'));
+            } catch (e) {}
+          }
+        }
       }
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
