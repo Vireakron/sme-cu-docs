@@ -872,43 +872,120 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- VIEW 4: ផ្នែកទី ៣៖ សំណុំឯកសារ & តារាង Menu (Pill Menu Infographic)     -->
+    <!-- VIEW 4: ផ្នែកទី ៣៖ សំណុំឯកសារ & តារាង Menu (Menu / Table Switcher)    -->
     <!-- ===================================================================== -->
     <section id="view-documents" class="hidden animate-view">
-      <!-- Top Back Bar -->
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-        <button onclick="navigateTo('home')" class="inline-flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-[#0c4a6e] bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-xs">
+      <!-- Top Back Bar & View Switcher -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <button onclick="navigateTo('home')" class="inline-flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-[#0c4a6e] bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-xs transition">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
           ត្រឡប់ទៅផ្ទាំងដើម
         </button>
-        <div class="flex flex-wrap items-center gap-2">
+
+        <div class="flex flex-wrap items-center justify-end gap-2">
           <button onclick="navigateTo('requirements')" class="text-xs font-bold text-[#78350f] bg-[#fdf5f0] hover:bg-amber-100 border border-amber-200 px-3.5 py-1.5 rounded-xl transition">
             ← តម្រូវការតាមប្រភេទអាជីវកម្ម
           </button>
-          <span class="text-xs font-bold text-[#0c4a6e] bg-[#f2f8fb] border border-sky-200 px-3.5 py-1.5 rounded-full">
+          <span class="text-xs font-bold text-[#14532d] bg-[#f2faf3] border border-emerald-200 px-3.5 py-1.5 rounded-full">
             ផ្នែកទី ៣ • សំណុំឯកសារ &amp; តារាង Menu
           </span>
           <a
+            id="btnOpenMenuFullscreen"
             href="./pill-menu.html"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 text-xs font-bold text-white bg-[#0c4a6e] hover:bg-sky-900 px-3.5 py-1.5 rounded-xl shadow-xs transition"
+            class="hidden items-center gap-1 text-xs font-bold text-white bg-[#0c4a6e] hover:bg-sky-900 px-3.5 py-1.5 rounded-xl shadow-xs transition"
           >
             <span>បើកពេញអេក្រង់</span>
             <span aria-hidden="true">↗</span>
           </a>
+
+          <!-- 2-View Switcher: Table (default) vs Menu -->
+          <div role="tablist" aria-label="ប្តូរទម្រង់បង្ហាញ" class="inline-flex items-center p-1 rounded-2xl bg-white border border-slate-200 shadow-xs gap-1">
+            <button
+              id="btnViewTable"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              onclick="switchDocSubView('table')"
+              class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-[#0c4a6e] text-white shadow-xs transition cursor-pointer"
+            >
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18M9 4v16M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6z" />
+              </svg>
+              <span>ទម្រង់តារាង (Table)</span>
+            </button>
+            <button
+              id="btnViewMenu"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              onclick="switchDocSubView('menu')"
+              class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-[#0c4a6e] hover:bg-slate-100 transition cursor-pointer"
+            >
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+              </svg>
+              <span>ទម្រង់ Menu</span>
+            </button>
+          </div>
         </div>
       </div>
 
-      <!-- Interactive Pill Menu Infographic (registration/pill-menu.html) -->
-      <div class="bg-[#f3f8fd] rounded-3xl border-2 border-sky-200/90 shadow-md overflow-hidden">
-        <iframe
-          id="pillMenuFrame"
-          data-src="./pill-menu.html"
-          title="Menu នៃសេវា អ.ស.ត.ម. — ដំណើរការចុះបញ្ជី និងអាជ្ញាបណ្ណ (7 សេវា)"
-          class="w-full h-[calc(100vh-175px)] min-h-[640px] border-0 block"
-          loading="lazy"
-        ></iframe>
+      <!-- SUB-VIEW 1: Interactive Pill Menu Infographic (registration/pill-menu.html) -->
+      <div id="subViewMenu" class="hidden animate-view">
+        <div class="bg-[#f3f8fd] rounded-3xl border-2 border-sky-200/90 shadow-md overflow-hidden">
+          <iframe
+            id="pillMenuFrame"
+            data-src="./pill-menu.html"
+            title="Menu នៃសេវា អ.ស.ត.ម. — ដំណើរការចុះបញ្ជី និងអាជ្ញាបណ្ណ (7 សេវា)"
+            class="w-full h-[calc(100vh-185px)] min-h-[640px] border-0 block"
+            loading="lazy"
+          ></iframe>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW 2: តារាង Menu មុខសេវាពេញលេញ (Sheet 15.11.26) -->
+      <div id="subViewTable" class="space-y-8 animate-view">
+        <!-- Dark Blue Header Banner (Exact match to Section 1 & 2) -->
+        <div class="bg-gradient-to-r from-[#0c4a6e] to-sky-700 rounded-3xl px-6 sm:px-10 py-7 text-white text-center shadow-md">
+          <p class="text-sky-200 text-xs sm:text-sm font-bold mb-1">សំណុំឯកសារ &amp; តារាង Menu</p>
+          <h2 class="text-2xl sm:text-3xl font-bold">
+            សំណុំឯកសារតម្រូវ រយៈពេល និងកម្រៃសេវា តាមការស្នើសុំ
+          </h2>
+          <p class="text-sky-100/90 text-xs sm:text-sm mt-2 max-w-2xl mx-auto">
+            ផ្អែកតាមតារាង Menu មុខសេវាសម្រាប់សាប៊ូ (Sheet 15.11.26) — ចុចលើមុខសេវានីមួយៗ ដើម្បីបើកបញ្ជីផ្ទៀងផ្ទាត់ និងតំណភ្ជាប់ Canva/Drive
+          </p>
+        </div>
+
+        <!-- Part A: Individual Services A.1 - A.10 -->
+        <div class="bg-white rounded-3xl border-2 border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-[#0c4a6e] px-6 py-4 text-white flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold text-sky-200 uppercase tracking-wider">តារាង Menu មុខសេវាសម្រាប់ សាប៊ូ (Sheet 15.11.26)</span>
+              <h3 class="text-lg font-bold">ផ្នែក A៖ មុខសេវាចុះបញ្ជី និងអាជ្ញាបណ្ណ (A.1 – A.10)</h3>
+            </div>
+            <span class="text-xs bg-white/15 px-3 py-1 rounded-full font-semibold">ចុចលើឈ្មោះសេវា ដើម្បីបើក Modal លម្អិត</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[1020px]">
+              <thead>
+                <tr class="bg-slate-100 border-b border-slate-200 text-xs font-bold text-slate-700">
+                  <th class="py-3.5 px-4">កូដ</th>
+                  <th class="py-3.5 px-4">ឈ្មោះមុខសេវា</th>
+                  <th class="py-3.5 px-4">ទម្រង់</th>
+                  <th class="py-3.5 px-4">ក្រសួង/ស្ថាប័ន</th>
+                  <th class="py-3.5 px-4">រយៈពេល</th>
+                  <th class="py-3.5 px-4 bg-[#f2f8fb] text-[#0c4a6e]">កម្រៃ (សហគ្រាសធុនតូច)</th>
+                  <th class="py-3.5 px-4 bg-[#fdf5f0] text-[#78350f]">កម្រៃ (សហគ្រាសធុនមធ្យម)</th>
+                  <th class="py-3.5 px-4 text-center">តំណភ្ជាប់ Canva</th>
+                </tr>
+              </thead>
+              <tbody id="tablePartABody" class="divide-y divide-slate-200 text-xs sm:text-sm"></tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -920,8 +997,8 @@
   <div id="detailModal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modalTitle" role="dialog" aria-modal="true">
     <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity" onclick="closeDetailModal()"></div>
 
-    <div class="flex min-h-full items-center justify-center p-3 sm:p-6">
-      <div class="relative w-full max-w-4xl bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden animate-view">
+    <div class="relative z-10 flex min-h-full items-center justify-center p-3 sm:p-6 pointer-events-none">
+      <div class="relative pointer-events-auto w-full max-w-4xl bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden animate-view">
         
         <!-- Modal Header -->
         <div class="bg-gradient-to-r from-[#0c4a6e] to-sky-700 px-6 py-5 text-white flex items-start justify-between gap-4">
@@ -1520,6 +1597,7 @@
     // Application State
     let state = {
       currentView: 'home',
+      docSubView: 'table', // 'table' | 'menu'
       detectedSize: 'small', // 'small' | 'medium'
       activeModalData: null, // service or package object
       checkedItems: {}
@@ -1571,16 +1649,7 @@
       if (view === 'requirements') {
         renderRequirements();
       } else if (view === 'documents') {
-        const frame = document.getElementById('pillMenuFrame');
-        if (frame) {
-          if (!frame.getAttribute('src') && frame.dataset.src) {
-            frame.setAttribute('src', frame.dataset.src);
-          } else {
-            try {
-              frame.contentWindow.dispatchEvent(new Event('resize'));
-            } catch (e) {}
-          }
-        }
+        switchDocSubView(state.docSubView || 'table');
       }
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2732,11 +2801,50 @@ ${certLines}`;
     // 6. VIEW 4: DOCUMENTS 3+1+N & FULL EXCEL TABLE (ផ្នែកទី ៣)
     // =========================================================================
     function switchDocSubView(mode) {
-      // ទម្រង់ “៣ + ១ + N” (cols) sub-view is commented out; always show table view
+      const targetMode = mode === 'menu' ? 'menu' : 'table';
+      state.docSubView = targetMode;
+
+      const menuEl = document.getElementById('subViewMenu');
       const tableEl = document.getElementById('subViewTable');
+      const btnMenu = document.getElementById('btnViewMenu');
       const btnTable = document.getElementById('btnViewTable');
-      if (tableEl) tableEl.classList.remove('hidden');
-      if (btnTable) btnTable.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#14532d] text-white shadow-xs transition';
+      const fullscreenBtn = document.getElementById('btnOpenMenuFullscreen');
+
+      const activeBtnCls = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-[#0c4a6e] text-white shadow-xs transition cursor-pointer';
+      const inactiveBtnCls = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-[#0c4a6e] hover:bg-slate-100 transition cursor-pointer';
+
+      if (menuEl) menuEl.classList.toggle('hidden', targetMode !== 'menu');
+      if (tableEl) tableEl.classList.toggle('hidden', targetMode !== 'table');
+
+      if (btnMenu) {
+        btnMenu.className = targetMode === 'menu' ? activeBtnCls : inactiveBtnCls;
+        btnMenu.setAttribute('aria-selected', String(targetMode === 'menu'));
+      }
+      if (btnTable) {
+        btnTable.className = targetMode === 'table' ? activeBtnCls : inactiveBtnCls;
+        btnTable.setAttribute('aria-selected', String(targetMode === 'table'));
+      }
+      if (fullscreenBtn) {
+        fullscreenBtn.classList.toggle('hidden', targetMode !== 'menu');
+        fullscreenBtn.classList.toggle('inline-flex', targetMode === 'menu');
+      }
+
+      if (targetMode === 'table') {
+        renderFullMenuTables();
+      } else {
+        const frame = document.getElementById('pillMenuFrame');
+        if (frame) {
+          if (!frame.getAttribute('src') && frame.dataset.src) {
+            frame.setAttribute('src', frame.dataset.src);
+          } else {
+            setTimeout(() => {
+              try {
+                frame.contentWindow.dispatchEvent(new Event('resize'));
+              } catch (e) {}
+            }, 50);
+          }
+        }
+      }
     }
 
     /* Disabled: ទម្រង់ “៣ + ១ + N” 3-column component no longer used
