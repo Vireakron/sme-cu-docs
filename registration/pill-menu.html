@@ -379,13 +379,9 @@
       backdrop-filter: blur(8px);
       border: 1px solid #c7daf2;
       box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
-      padding: 11px 22px;
+      padding: 6px 20px 6px 7px;
       text-align: center;
       transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, padding 0.25s ease;
-    }
-
-    body.show-step-numbers .service-medallion {
-      padding: 6px 20px 6px 7px;
     }
 
     .service-medallion::before {
@@ -402,14 +398,14 @@
         0 0 0 3px rgba(37, 99, 235, 0.14);
     }
 
-    /* Hidden by default; optionally toggled via bottom control bar */
+    /* Always visible step number badge (១–៧) */
     .step-badge {
       position: relative;
       z-index: 1;
       width: 32px;
       height: 32px;
       border-radius: 999px;
-      display: none;
+      display: flex;
       align-items: center;
       justify-content: center;
       font-size: 12px;
@@ -419,10 +415,6 @@
       border: 1.5px solid rgba(59, 130, 246, 0.25);
       flex-shrink: 0;
       box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
-    }
-
-    body.show-step-numbers .step-badge {
-      display: flex;
     }
 
     .medallion-title {
@@ -1328,11 +1320,8 @@
       .service-medallion {
         min-height: 40px;
         max-width: 230px;
-        padding: 8px 16px;
-        gap: 8px;
-      }
-      body.show-step-numbers .service-medallion {
         padding: 5px 14px 5px 6px;
+        gap: 8px;
       }
       .step-badge {
         width: 26px;
@@ -1380,11 +1369,8 @@
       .service-medallion {
         min-height: 34px;
         max-width: 165px;
-        padding: 6px 12px;
-        gap: 6px;
-      }
-      body.show-step-numbers .service-medallion {
         padding: 4px 10px 4px 5px;
+        gap: 6px;
       }
       .step-badge {
         width: 22px;
@@ -1422,7 +1408,7 @@
     }
   </style>
 </head>
-<body>
+<body class="show-step-numbers">
   <!-- Cool Pearl-Ice & Aqua Radial Background -->
   <div class="stage-bg" aria-hidden="true"></div>
 
@@ -1517,10 +1503,6 @@
         <polygon points="5 3 19 12 5 21 5 3" />
       </svg>
       <span>ចលនាទៅកាន់សេវា</span>
-    </button>
-
-    <button type="button" class="ctrl-btn-action" id="btn-toggle-numbers" aria-pressed="false" title="បង្ហាញ ឬ លាក់លេខរៀង ១–៧">
-      <span>លេខរៀង ១–៧</span>
     </button>
 
     <button type="button" class="ctrl-btn-action ctrl-btn-primary" id="btn-open-catalog">
@@ -1962,7 +1944,7 @@
     const state = {
       activeFilter: 'all',
       hoveredIndex: null,
-      showNumbers: false,
+      showNumbers: true,
       cx: 0,
       cy: 0,
       rx: 360,
@@ -2812,15 +2794,6 @@
     document.getElementById('btn-flow-demo').addEventListener('click', (e) => {
       e.stopPropagation();
       startFlowDemoAnimation();
-    });
-
-    const btnToggleNumbers = document.getElementById('btn-toggle-numbers');
-    btnToggleNumbers.addEventListener('click', (e) => {
-      e.stopPropagation();
-      state.showNumbers = !state.showNumbers;
-      document.body.classList.toggle('show-step-numbers', state.showNumbers);
-      btnToggleNumbers.classList.toggle('is-toggled', state.showNumbers);
-      btnToggleNumbers.setAttribute('aria-pressed', String(state.showNumbers));
     });
 
     document.getElementById('btn-open-catalog').addEventListener('click', (e) => {

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'smecu-soap-pwa-v6';
+const CACHE_NAME = 'smecu-soap-pwa-v7';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -29,8 +29,8 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
 
-  // Network-first for HTML navigation so updates show up when online
-  if (req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html')) {
+  // Network-first for HTML navigation & iframe documents so updates show up when online
+  if (req.mode === 'navigate' || req.destination === 'document' || req.destination === 'iframe' || (req.headers.get('accept') || '').includes('text/html')) {
     event.respondWith(
       fetch(req)
         .then((res) => {
