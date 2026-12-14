@@ -415,11 +415,34 @@
         </button>
       </div>
 
-      <!-- Case Filter Tabs -->
-      <div class="p-3 border-b border-gray-100 bg-gray-50/70">
-        <div class="text-[11px] font-semibold text-gray-500 mb-2">ប្រភេទករណី (Filter)៖</div>
-        <div id="caseFilterTabs" class="grid grid-cols-1 gap-1.5">
-          <!-- Populated by JavaScript -->
+      <!-- Cascading / Independent Dropdown Filters -->
+      <div class="p-3.5 border-b border-gray-100 bg-gray-50/70 space-y-2.5">
+        <div>
+          <label for="businessTypeSelect" class="block text-[11px] font-semibold text-gray-600 mb-1">
+            ប្រភេទអាជីវកម្ម (Business Type)៖
+          </label>
+          <select
+            id="businessTypeSelect"
+            onchange="handleFilterChange()"
+            class="w-full rounded-lg border border-gray-300 bg-white px-2.5 py-2 text-xs font-semibold text-[#0B2545] shadow-sm focus:outline-none focus:ring-2 focus:ring-[#0B2545]/30 focus:border-[#0B2545] cursor-pointer"
+          >
+            <option value="local">ផលិត (ផលិតក្នុងស្រុក)</option>
+            <option value="import">នាំចូល (Import)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="productCategorySelect" class="block text-[11px] font-semibold text-gray-600 mb-1">
+            ប្រភេទផលិតផល (Product Category)៖
+          </label>
+          <select
+            id="productCategorySelect"
+            onchange="handleFilterChange()"
+            class="w-full rounded-lg border border-gray-300 bg-white px-2.5 py-2 text-xs font-semibold text-[#0B2545] shadow-sm focus:outline-none focus:ring-2 focus:ring-[#0B2545]/30 focus:border-[#0B2545] cursor-pointer"
+          >
+            <option value="cosmetic">សាប៊ូ និងគ្រឿងសម្អាង</option>
+            <option value="non-cosmetic">មិនមែនគ្រឿងសម្អាង</option>
+          </select>
         </div>
       </div>
 
@@ -582,7 +605,10 @@
                 <th class="border border-gray-300 px-3 py-2 text-left font-bold">
                   ដំណាក់កាល / ឯកសារតម្រូវ
                 </th>
-                <th class="border border-gray-300 px-2 py-2 text-center font-bold w-24 sm:w-28">
+                <th class="border border-gray-300 px-2.5 py-2 text-left font-bold w-40 sm:w-48 print:w-[28%]">
+                  លក្ខខណ្ឌ
+                </th>
+                <th class="border border-gray-300 px-2 py-2 text-center font-bold w-20 sm:w-24 print:w-[12%]">
                   បានទទួល
                 </th>
               </tr>
@@ -871,10 +897,21 @@
     ];
 
     // Sidebar Menu Configuration
+    const BUSINESS_TYPE_LABELS = {
+      local: 'ផលិត',
+      import: 'នាំចូល'
+    };
+
+    const PRODUCT_CATEGORY_LABELS = {
+      cosmetic: 'សាប៊ូ និងគ្រឿងសម្អាង',
+      'non-cosmetic': 'មិនមែនគ្រឿងសម្អាង'
+    };
+
     const MENU_ITEMS = [
       {
         id: 'step-1',
         caseId: 'local',
+        productCategories: ['cosmetic', 'non-cosmetic'],
         title: 'ការចុះបញ្ជីអាជីវកម្ម',
         subtitle: 'ផ្នែក៖ ការចុះបញ្ជីអាជីវកម្ម',
         sectionIds: ['sec-1a', 'sec-1b']
@@ -882,6 +919,7 @@
       {
         id: 'step-2',
         caseId: 'local',
+        productCategories: ['cosmetic', 'non-cosmetic'],
         title: 'ប្រកាសបង្កើតសហគ្រាស',
         subtitle: 'ផ្នែក៖ ប្រកាសបង្កើតសហគ្រាស',
         sectionIds: ['sec-2a']
@@ -889,6 +927,7 @@
       {
         id: 'step-3',
         caseId: 'local',
+        productCategories: ['cosmetic', 'non-cosmetic'],
         title: 'ដំណើរការសហគ្រាស',
         subtitle: 'ផ្នែក៖ ដំណើរការសហគ្រាស',
         sectionIds: ['sec-3a']
@@ -896,6 +935,7 @@
       {
         id: 'step-4',
         caseId: 'local',
+        productCategories: ['cosmetic', 'non-cosmetic'],
         title: 'ចុះបញ្ជីផលិតផល',
         subtitle: 'ផ្នែក៖ ចុះបញ្ជីផលិតផល',
         sectionIds: ['sec-4a']
@@ -903,6 +943,7 @@
       {
         id: 'step-3b',
         caseId: 'local',
+        productCategories: ['cosmetic'],
         title: 'អាជ្ញាបណ្ណផលិតគ្រឿងសម្អាងជាសាប៊ូ',
         subtitle: 'ផ្នែក៖ អាជ្ញាបណ្ណផលិតគ្រឿងសម្អាងជាសាប៊ូ',
         sectionIds: ['sec-3b']
@@ -910,6 +951,7 @@
       {
         id: 'step-3c',
         caseId: 'local',
+        productCategories: ['cosmetic'],
         title: 'អាជ្ញាបណ្ណផលិតសាប៊ូ និងគ្រឿងសម្អាងផ្សេងៗ',
         subtitle: 'ផ្នែក៖ អាជ្ញាបណ្ណផលិតសាប៊ូ និងគ្រឿងសម្អាងផ្សេងៗ',
         sectionIds: ['sec-3c']
@@ -917,6 +959,7 @@
       {
         id: 'step-4b',
         caseId: 'local',
+        productCategories: ['cosmetic'],
         title: 'ប្រវេទន៍ (ក្នុងស្រុក)',
         subtitle: 'ផ្នែក៖ ប្រវេទន៍ (ក្នុងស្រុក)',
         sectionIds: ['sec-4b']
@@ -924,6 +967,7 @@
       {
         id: 'imp-non-cosmetic',
         caseId: 'import',
+        productCategories: ['cosmetic', 'non-cosmetic'],
         title: 'ករណីសាប៊ូ មិនមែនគ្រឿងសម្អាង',
         subtitle: 'ផ្នែក៖ ករណីសាប៊ូ មិនមែនគ្រឿងសម្អាង',
         sectionIds: ['imp-a', 'imp-b']
@@ -931,7 +975,8 @@
       {
         id: 'imp-cosmetic',
         caseId: 'import',
-        title: 'ករណីសាប៊ូ ជាគ្រឿងសម្អាង ',
+        productCategories: ['cosmetic'],
+        title: 'ករណីសាប៊ូ ជាគ្រឿងសម្អាង',
         subtitle: 'ផ្នែក៖ ករណីសាប៊ូ ជាគ្រឿងសម្អាង',
         sectionIds: ['imp-c', 'imp-d']
       }
@@ -948,11 +993,14 @@
 
     let state = {
       activeCaseId: 'local',
+      activeProductCategory: 'cosmetic',
       selectedByCase: {
-        local: ['step-1'],
-        import: ['imp-non-cosmetic']
+        'local:cosmetic': ['step-1'],
+        'local:non-cosmetic': ['step-1'],
+        'import:cosmetic': ['imp-non-cosmetic'],
+        'import:non-cosmetic': ['imp-non-cosmetic']
       },
-      checks: {}, // key: `${secId}-${idx}-has` or `${secId}-${idx}-recv` => boolean
+      checks: {}, // key: `${secId}-${idx}-recv` => boolean
       meta: {
         client: '',
         company: '',
@@ -967,12 +1015,46 @@
       letterhead: { ...DEFAULT_LETTERHEAD }
     };
 
-    function getSelectedMenuIds(caseId = state.activeCaseId) {
-      const validIds = MENU_ITEMS.filter(m => m.caseId === caseId).map(m => m.id);
-      const list = (state.selectedByCase && Array.isArray(state.selectedByCase[caseId]))
-        ? state.selectedByCase[caseId].filter(id => validIds.includes(id))
-        : [];
-      return list;
+    function getFilterKey(caseId = state.activeCaseId, category = state.activeProductCategory) {
+      return `${caseId}:${category}`;
+    }
+
+    function getFilteredMenuItems(caseId = state.activeCaseId, category = state.activeProductCategory) {
+      return MENU_ITEMS.filter(m => m.caseId === caseId && m.productCategories.includes(category));
+    }
+
+    function getSelectedMenuIds(caseId = state.activeCaseId, category = state.activeProductCategory) {
+      const key = getFilterKey(caseId, category);
+      const validIds = getFilteredMenuItems(caseId, category).map(m => m.id);
+      const raw = (state.selectedByCase && Array.isArray(state.selectedByCase[key]))
+        ? state.selectedByCase[key]
+        : (state.selectedByCase && Array.isArray(state.selectedByCase[caseId]) ? state.selectedByCase[caseId] : []);
+      return raw.filter(id => validIds.includes(id));
+    }
+
+    function getItemCondition(text) {
+      const isSystem = text.includes('[ប្រព័ន្ធ]');
+      if (isSystem) {
+        if (text.includes('តាមចាំបាច់')) return 'ទាញពីប្រព័ន្ធ / តាមចាំបាច់';
+        if (text.includes('ច្បាប់ដើម')) return 'ទាញពីប្រព័ន្ធ / ច្បាប់ដើម';
+        if (text.includes('ឯកបុគ្គល')) return 'ទាញពីប្រព័ន្ធ (លើកលែងឯកបុគ្គល)';
+        return 'ទាញចេញពីប្រព័ន្ធ';
+      }
+      if (text.includes('ច្បាប់ដើម')) return 'ច្បាប់ដើម';
+      if (text.includes('នីត្យានុកូលកម្ម')) return 'ច្បាប់ចម្លងមាននីត្យានុកូលកម្ម';
+      if (text.includes('តាមចាំបាច់') || text.includes('បើចាំបាច់')) return 'ភ្ជាប់តាមចាំបាច់';
+      if (text.includes('CS001-2000')) return 'ពណ៌ធម្មជាតិ ១ច្បាប់';
+      if (text.includes('៦ខែ')) return 'សុពលភាព ≤ ៦ខែ';
+      if (text.includes('៣ខែ')) return 'រូបថតថ្មី (≤ ៣ខែ)';
+      if (text.includes('រូបថត') || text.includes('រូបភាព')) return 'រូបភាពជាក់ស្តែង / ថ្មី';
+      if (text.includes('ឃុំ/សង្កាត់')) return 'បញ្ជាក់ពីអាជ្ញាធរឃុំ/សង្កាត់';
+      if (text.includes('គណនីធនាគារ')) return 'ផ្តល់ក្រោយអនុញ្ញាតពន្ធដារ';
+      if (text.includes('ក្រោយពេលចុះពិនិត្យ')) return 'ក្រោយចុះពិនិត្យទីតាំង';
+      if (text.includes('សហកម្មសិទ្ធិ')) return 'សម្រាប់សហកម្មសិទ្ធិ';
+      if (text.includes('ភ្នាក់ងារ')) return 'សម្រាប់ភ្នាក់ងារ (មានអត្តសញ្ញាណប័ណ្ណ)';
+      if (text.includes('អត្តសញ្ញាណប័ណ្ណ')) return 'ច្បាប់ចម្លង (មានសុពលភាព)';
+      if (text.includes('Free Sale') || text.includes('LOA') || text.includes('Ingredient')) return 'ឯកសារពីរោងចក្រ/ប្រទេសដើម';
+      return 'ឯកសារភ្ជាប់ចាំបាច់';
     }
 
     function loadState() {
@@ -991,15 +1073,18 @@
             letterhead: { ...state.letterhead, ...(parsed.letterhead || {}) }
           };
 
-          if (!CASE_FILTERS.some(c => c.id === state.activeCaseId)) {
-            state.activeCaseId = CASE_FILTERS[0].id;
+          if (!BUSINESS_TYPE_LABELS[state.activeCaseId]) {
+            state.activeCaseId = 'local';
+          }
+          if (!PRODUCT_CATEGORY_LABELS[state.activeProductCategory]) {
+            state.activeProductCategory = 'cosmetic';
           }
 
           // Migrate legacy single activeMenuId if selectedByCase was not yet saved
           if (!parsed.selectedByCase && parsed.activeMenuId) {
             const matched = MENU_ITEMS.find(m => m.id === parsed.activeMenuId);
             if (matched) {
-              state.selectedByCase[matched.caseId] = [matched.id];
+              state.selectedByCase[getFilterKey(matched.caseId, state.activeProductCategory)] = [matched.id];
             }
           }
 
@@ -1042,34 +1127,18 @@
     }
 
     function renderSidebar() {
-      // 1. Render Case Filter Tabs
-      const tabsEl = document.getElementById('caseFilterTabs');
-      if (tabsEl) {
-        tabsEl.innerHTML = '';
-        CASE_FILTERS.forEach(cf => {
-          const isSelected = state.activeCaseId === cf.id;
-          const tabBtn = document.createElement('button');
-          tabBtn.type = 'button';
-          tabBtn.onclick = () => selectCase(cf.id);
-          tabBtn.className = `w-full text-left px-3 py-2 rounded-lg text-xs font-bold transition-all duration-150 cursor-pointer flex items-center justify-between gap-2 ${
-            isSelected
-              ? 'bg-[#0B2545] text-white shadow-sm'
-              : 'bg-white text-gray-700 border border-gray-200 hover:bg-blue-50 hover:border-blue-200'
-          }`;
-          tabBtn.innerHTML = `
-            <span class="truncate">${cf.label}</span>
-            ${isSelected ? '<span class="w-2 h-2 rounded-full bg-amber-300 shrink-0"></span>' : ''}
-          `;
-          tabsEl.appendChild(tabBtn);
-        });
-      }
+      // 1. Sync Dropdown Values
+      const bizSelect = document.getElementById('businessTypeSelect');
+      if (bizSelect) bizSelect.value = state.activeCaseId;
+      const catSelect = document.getElementById('productCategorySelect');
+      if (catSelect) catSelect.value = state.activeProductCategory;
 
-      // 2. Render Filtered Sidebar Menu Items as Checkboxes for Active Case
+      // 2. Render Filtered Sidebar Menu Items as Checkboxes for Active Filters
       const nav = document.getElementById('sidebarNav');
       nav.innerHTML = '';
 
-      const filteredMenus = MENU_ITEMS.filter(m => m.caseId === state.activeCaseId);
-      const selectedIds = getSelectedMenuIds(state.activeCaseId);
+      const filteredMenus = getFilteredMenuItems();
+      const selectedIds = getSelectedMenuIds();
 
       filteredMenus.forEach(item => {
         const isChecked = selectedIds.includes(item.id);
@@ -1121,12 +1190,13 @@
       const tbody = document.getElementById('checklistTableBody');
       tbody.innerHTML = '';
 
-      const activeCase = CASE_FILTERS.find(c => c.id === state.activeCaseId) || CASE_FILTERS[0];
-      const caseMenus = MENU_ITEMS.filter(m => m.caseId === activeCase.id);
-      const selectedIds = getSelectedMenuIds(activeCase.id);
+      const bizLabel = BUSINESS_TYPE_LABELS[state.activeCaseId] || BUSINESS_TYPE_LABELS.local;
+      const catLabel = PRODUCT_CATEGORY_LABELS[state.activeProductCategory] || PRODUCT_CATEGORY_LABELS.cosmetic;
+      const caseMenus = getFilteredMenuItems();
+      const selectedIds = getSelectedMenuIds();
       const activeMenus = caseMenus.filter(m => selectedIds.includes(m.id));
 
-      document.getElementById('docCaseSubtitle').textContent = activeCase.bannerText;
+      document.getElementById('docCaseSubtitle').textContent = `ករណី៖ ${bizLabel} (${catLabel})`;
       if (activeMenus.length === 0) {
         document.getElementById('docPartSubtitle').textContent = 'ផ្នែក៖ មិនទាន់បានជ្រើសរើស';
       } else if (activeMenus.length === 1) {
@@ -1138,13 +1208,13 @@
 
       const navSub = document.getElementById('navCaseSubtitle');
       if (navSub) {
-        navSub.textContent = `អង្គភាពសម្របសម្រួលសហគ្រាសធុនតូច និងមធ្យម (អ.ស.ត.ម.) — ${activeCase.label}`;
+        navSub.textContent = `អង្គភាពសម្របសម្រួលសហគ្រាសធុនតូច និងមធ្យម (អ.ស.ត.ម.) — ${bizLabel} (${catLabel})`;
       }
 
       if (activeMenus.length === 0) {
         const emptyRow = document.createElement('tr');
         emptyRow.innerHTML = `
-          <td colspan="2" class="border border-gray-300 px-4 py-8 text-center text-gray-500 text-xs sm:text-sm">
+          <td colspan="3" class="border border-gray-300 px-4 py-8 text-center text-gray-500 text-xs sm:text-sm">
             សូមធីកជ្រើសរើសយ៉ាងតិច ១ ផ្នែកនៅម៉ឺនុយខាងឆ្វេង ដើម្បីបង្ហាញបញ្ជីឯកសារតម្រូវ។
           </td>
         `;
@@ -1160,7 +1230,7 @@
         const secRow = document.createElement('tr');
         secRow.className = 'section-header-row bg-[#CCFBF1]';
         secRow.innerHTML = `
-          <td colspan="2" class="border border-gray-300 px-3 py-2 font-bold text-[#115E59] text-xs sm:text-[13px]">
+          <td colspan="3" class="border border-gray-300 px-3 py-2 font-bold text-[#115E59] text-xs sm:text-[13px]">
             ${sec.title}
           </td>
         `;
@@ -1170,6 +1240,7 @@
         sec.items.forEach((text, idx) => {
           const isSystem = text.includes('[ប្រព័ន្ធ]');
           const recvKey = `${sec.id}-${idx}-recv`;
+          const conditionText = getItemCondition(text);
 
           const tr = document.createElement('tr');
           tr.className = 'hover:bg-gray-50/80 transition-colors';
@@ -1179,6 +1250,9 @@
               isSystem ? 'text-[#1D4ED8] font-bold' : 'text-[#111827] font-normal'
             }">
               ${text}
+            </td>
+            <td class="border border-gray-300 px-2.5 py-2 text-[11px] sm:text-xs text-gray-600 leading-snug">
+              ${conditionText}
             </td>
             <td class="border border-gray-300 px-2 py-2 text-center">
               <input
@@ -1218,13 +1292,17 @@
     // =========================================================================
     // 4. INTERACTIONS & EVENT HANDLERS
     // =========================================================================
-    function selectCase(caseId) {
-      if (state.activeCaseId === caseId) return;
-      state.activeCaseId = caseId;
-      if (getSelectedMenuIds(caseId).length === 0) {
-        const firstMenu = MENU_ITEMS.find(m => m.caseId === caseId);
+    function handleFilterChange() {
+      const bizSelect = document.getElementById('businessTypeSelect');
+      const catSelect = document.getElementById('productCategorySelect');
+      if (bizSelect) state.activeCaseId = bizSelect.value;
+      if (catSelect) state.activeProductCategory = catSelect.value;
+
+      const key = getFilterKey();
+      if (getSelectedMenuIds().length === 0) {
+        const firstMenu = getFilteredMenuItems()[0];
         if (firstMenu) {
-          state.selectedByCase[caseId] = [firstMenu.id];
+          state.selectedByCase[key] = [firstMenu.id];
         }
       }
       saveState();
@@ -1233,14 +1311,14 @@
     }
 
     function toggleMenu(menuId, isChecked) {
-      const caseId = state.activeCaseId;
-      const current = new Set(getSelectedMenuIds(caseId));
+      const key = getFilterKey();
+      const current = new Set(getSelectedMenuIds());
       if (isChecked) {
         current.add(menuId);
       } else {
         current.delete(menuId);
       }
-      state.selectedByCase[caseId] = [...current];
+      state.selectedByCase[key] = [...current];
       saveState();
       renderSidebar();
       renderChecklistTable();
